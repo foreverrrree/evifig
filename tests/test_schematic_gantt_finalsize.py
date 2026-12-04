@@ -66,6 +66,20 @@ def test_clipped_text_fails():
     plt.close(fig)
 
 
+def test_undrawn_tick_labels_are_not_audited():
+    # The locator keeps ticks at 40 and 1.2 beyond these limits; matplotlib never draws them.
+    fig, ax = plt.subplots(figsize=(89 / 25.4, 60 / 25.4))
+    ax.step([0, 10, 36], [1.0, 0.6, 0.4], where="post")
+    ax.set_xlim(-1.8, 37.7)
+    ax.set_ylim(0, 1.02)
+    fig.tight_layout()
+    rep = audit_final_size(fig)
+    assert not any(f["check"] in ("clipped", "text_overlap") for f in rep["findings"]), rep["findings"]
+    texts = [f["text"] for f in audit_final_size(fig, placed_width_mm=40)["findings"]]
+    assert "40" not in texts and "1.2" not in texts
+    plt.close(fig)
+
+
 def test_inset_and_mini_trend():
     fig, ax = mm_canvas(100, 40)
     sub = inset_mm(fig, ax, 10, 8, 50, 25)

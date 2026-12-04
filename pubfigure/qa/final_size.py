@@ -24,10 +24,34 @@ from matplotlib.image import AxesImage
 from matplotlib.text import Text
 
 
+def _undrawn_tick_labels(fig):
+    """Tick labels matplotlib keeps but does not draw.
+
+    The locator usually places a tick or two beyond the view limits (40 on an axis that
+    ends at 37.7). Their labels are visible Text artists that are never drawn, so they
+    must not be reported as clipped or overlapping.
+    """
+    skip = set()
+    for ax in fig.axes:
+        for axis in (ax.xaxis, ax.yaxis):
+            ticks = axis.get_major_ticks() + axis.get_minor_ticks()
+            lo, hi = sorted(axis.get_view_interval())
+            eps = (hi - lo) * 1e-9
+            drawn_axis = ax.axison and axis.get_visible()
+            for tick in ticks:
+                loc = tick.get_loc()
+                if not drawn_axis or not tick.get_visible() or loc is None or not (lo - eps <= loc <= hi + eps):
+                    skip.update((id(tick.label1), id(tick.label2)))
+    return skip
+
+
 def _texts(fig):
     out = []
+    skip = _undrawn_tick_labels(fig)
     for t in fig.findobj(Text):
         if not t.get_visible() or not t.get_text().strip():
+            continue
+        if id(t) in skip:
             continue
         if t.axes is not None and not t.axes.get_visible():
             continue
