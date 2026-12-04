@@ -1,0 +1,21 @@
+journal: Generic Biomedical
+verified:
+  date: null
+  status: internal_default
+figure:
+  width_single_mm: 90
+  width_double_mm: 180
+  max_height_mm: 180
+font:
+  family: DejaVu Sans
+  body_pt: 7
+  panel_label_pt: 8
+  minimum_pt: 5
+line:
+  axis_pt: 0.5
+  data_pt: 0.8
+  min_pt: 0.25
+output:
+  vector_preferred: true
+  editable_text: true
+  raster_dpi: 300

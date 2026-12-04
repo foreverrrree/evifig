@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pubfigure"
+version = "0.5.0"
+description = "Agent-friendly compiler for publication-quality biomedical figures"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "Sung-Woo Kang"}]
+requires-python = ">=3.10"
+dependencies = [
+  "matplotlib>=3.8",
+  "numpy>=1.26",
+  "pandas>=2.0",
+  "PyYAML>=6.0",
+  "python-docx>=1.1",
+  "pypdf>=5.0",
+  "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+stats = [
+  "scipy>=1.11",
+  "scikit-learn>=1.4",
+  "lifelines>=0.28",
+]
+dev = [
+  "pytest>=8",
+]
+
+[project.scripts]
+pubfigure = "pubfigure.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pubfigure*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+"pubfigure.journal" = ["*.yaml"]
+"pubfigure.archetypes" = ["*.yaml"]

@@ -1,0 +1,10 @@
+archetype: nma
+recommended_roles:
+  - network_geometry
+  - relative_effects
+  - ranking_distribution
+  - inconsistency
+rules:
+  - Do not make rankings the sole evidence display.
+  - Show uncertainty in treatment rankings where possible.
+  - Distinguish direct, indirect, and network estimates when relevant.

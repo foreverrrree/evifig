@@ -1,0 +1,1 @@
+**Fig. 1 | Example treatment effects.** a, Forest plot showing effect estimates and 95% confidence intervals for the overall analysis and prespecified subgroups. The vertical dashed line indicates the null value (risk ratio = 1).

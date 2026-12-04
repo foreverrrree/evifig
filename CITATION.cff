@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use PubFigure, please cite it as below."
+title: "PubFigure: an agent-friendly compiler for publication-quality biomedical figures"
+type: software
+authors:
+  - family-names: Kang
+    given-names: Sung-Woo
+    orcid: "https://orcid.org/0000-0002-2633-8136"
+    affiliation: "College of Korean Medicine, Kyung Hee University"
+version: 0.5.0
+date-released: 2026-12-04
+license: Apache-2.0
+repository-code: "https://github.com/foreverrrree/pubfigure"

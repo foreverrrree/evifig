@@ -1,0 +1,18 @@
+journal: Nature Medicine
+verified:
+  date: "2026-09-19"
+  status: verified_official
+sources:
+  submission_guidelines: "https://www.nature.com/nm/submission-guidelines"
+  initial_formatting: "https://www.nature.com/nm/submission-guidelines/initial-formatting"
+  content_types: "https://www.nature.com/nm/content"
+inherits: nature
+editorial:
+  article_display_items_max: 6
+  initial_submission_special_formatting_required: false
+output:
+  vector_preferred: true
+  editable_text: true
+notes:
+  - "Nature Medicine uses Nature Portfolio formatting requirements after acceptance in principle."
+  - "Article format currently allows up to six display items."

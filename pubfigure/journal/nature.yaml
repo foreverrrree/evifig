@@ -1,0 +1,39 @@
+journal: Nature
+verified:
+  date: "2026-09-19"
+  status: verified_official
+sources:
+  final_submission: "https://www.nature.com/nature/for-authors/final-submission"
+  initial_submission: "https://www.nature.com/nature/for-authors/initial-submission"
+  formatting_guide: "https://www.nature.com/nature/for-authors/formatting-guide"
+notes:
+  - "Final-submission artwork dimensions are canonical here."
+  - "Initial-submission guidance also gives approximate 90/180 mm preparation guidance."
+figure:
+  width_single_mm: 89
+  width_double_mm: 183
+  intermediate_width_mm: [120, 136]
+  max_height_mm: 170
+font:
+  preferred: ["Helvetica", "Arial"]
+  fallback: "DejaVu Sans"
+  body_min_pt: 5
+  body_max_pt: 7
+  body_pt: 6
+  panel_label_pt: 8
+  panel_label_bold: true
+line:
+  min_pt: 0.25
+  max_pt: 1.0
+  axis_pt: 0.5
+  data_pt: 0.8
+color:
+  mode: RGB
+  avoid_red_green_contrast: true
+  rainbow_colormap: false
+output:
+  vector_preferred: true
+  editable_layers: true
+  editable_text: true
+  raster_min_dpi: 300
+  accepted_vector: ["ai", "eps", "pdf", "ps", "svg"]

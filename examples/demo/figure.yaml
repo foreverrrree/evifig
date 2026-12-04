@@ -1,0 +1,35 @@
+figure_id: fig_demo
+title: Example treatment effects
+scientific_claim:
+  primary:
+    statement: Treatment was associated with a larger response estimate than control.
+study_design:
+  type: systematic_review
+panels:
+  a:
+    role: primary_effect
+    plot: forest
+    source: results.csv
+    columns:
+      label: label
+      estimate: estimate
+      lower: lower
+      upper: upper
+    null: 1.0
+    ratio: true
+    xlabel: Risk ratio (95% CI)
+    semantic_color: intervention
+journal:
+  target: nature
+size:
+  width: single
+  height_mm: 65
+reviewer_risks:
+  - heterogeneity
+  - subgroup overinterpretation
+prohibited_encodings:
+  - 3d
+  - rainbow_colormap
+  - red_green_only
+output:
+  stem: output/fig_demo

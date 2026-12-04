@@ -1,0 +1,10 @@
+archetype: cohort
+recommended_roles:
+  - cohort_construction
+  - incidence_or_absolute_risk
+  - adjusted_effect
+  - subgroup
+  - sensitivity
+rules:
+  - State the analysis population and time origin.
+  - Distinguish descriptive incidence from adjusted association.

@@ -1,0 +1,11 @@
+archetype: rct
+recommended_roles:
+  - study_design
+  - primary_effect
+  - longitudinal_response
+  - responder_analysis
+  - subgroup_or_sensitivity
+  - safety
+rules:
+  - Primary endpoint must visually dominate secondary endpoints.
+  - Do not compare within-group P values as evidence of between-group difference.

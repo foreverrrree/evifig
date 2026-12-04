@@ -1,0 +1,26 @@
+journal: JAMA
+verified:
+  date: "2026-09-19"
+  status: verified_official
+sources:
+  instructions_for_authors: "https://jamanetwork.com/journals/jama/pages/instructions-for-authors"
+figure:
+  width_single_mm: 88
+  width_double_mm: 178
+  max_height_mm: 180
+font:
+  family: Arial
+  body_pt: 8
+  panel_label_pt: 9
+  minimum_pt: 7
+line:
+  axis_pt: 0.5
+  data_pt: 0.8
+  min_pt: 0.25
+output:
+  vector_preferred: true
+  editable_text: true
+  raster_dpi: 300
+notes:
+  - "JAMA explicitly prefers vector files for plotted data and does not use statistical-software-native formats for publication."
+  - "Exact production dimensions here are conservative internal defaults; verify the current table of figure requirements before final submission."

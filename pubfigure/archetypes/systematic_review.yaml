@@ -1,0 +1,10 @@
+archetype: systematic_review
+recommended_roles:
+  - evidence_map
+  - primary_forest
+  - secondary_forest
+  - heterogeneity_or_subgroup
+  - publication_bias
+rules:
+  - Keep the null line explicit.
+  - Do not overemphasize funnel plots when study counts are small.

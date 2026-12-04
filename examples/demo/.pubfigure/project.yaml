@@ -1,0 +1,9 @@
+project: Demo systematic review
+journal: Nature
+semantic_colors:
+  control: gray
+  intervention: blue
+terminology:
+  use:
+    - intervention
+    - control
