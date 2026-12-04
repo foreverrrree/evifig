@@ -12,6 +12,10 @@
 - `forest_table_plot` raises its bottom margin when the tick labels and x label would come within
   1 mm of the canvas edge. At 45 mm tall the x label was cut off by up to 0.35 mm, depending on
   the matplotlib version. Figures with room to spare are unchanged.
+- The manuscript reader finds the Results section under a Markdown heading (`## Results`,
+  `# RESULTS`, `### Results ###`) and stops at `## Discussion` or `## Conclusion`. Before, only a
+  plain or underlined heading worked, and a `## Results` manuscript was scanned whole, abstract and
+  discussion included.
 - README in Korean, Simplified Chinese and Japanese, with a gallery and worked examples.
 - `examples/gallery/`: one script per plot type, a multi-panel figure, a protocol schematic, a
   timeline and a final-size audit demo. `examples/gallery/make_images.py` rebuilds `docs/images/`.

@@ -183,9 +183,10 @@ pubfigure paper manuscript.docx \
 `RR`、`OR`、`HR`、`MD`、`SMD`、`AUC` の後に続く数値と、あればその後の `95% CI a–b` を探します。二つの限界値の間は
 ハイフン、en dash、em dash、`to`、カンマのどれでもかまいません。
 
-読むのは Results の節だけです。`Results` とだけ書かれた行から始まり、`Discussion` か `Conclusion` の行で止まります。
-Markdown の原稿なら見出しをただの一行にするか、[`examples/paper/manuscript.md`](examples/paper/manuscript.md) のように
-下にダッシュの行を引いてください。`## Results` は見出しとして認識されず、その場合は原稿全体を読みます。
+読むのは Results の節だけです。`Results` の見出しから始まり、`Discussion` か `Conclusion` の見出しで止まります。
+見出しは、その語だけを書いた行、`## Results` のような Markdown の見出し、
+[`examples/paper/manuscript.md`](examples/paper/manuscript.md) のように下にダッシュの行を引いた行のどれでも認識します。
+そうした見出しがなければ原稿全体を読みます。
 
 推定値が `MATCHED` になるのは、同じ指標の列の中で、推定値と本文に書かれた信頼区間の限界値がすべて一致する行がちょうど
 一つあるときです。一致の基準は絶対誤差 0.005 または相対誤差 0.5% 以内です。そのような行が二つ以上なら `AMBIGUOUS`、

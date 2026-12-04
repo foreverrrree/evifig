@@ -179,8 +179,9 @@ pubfigure paper manuscript.docx \
 PubFigure 查找 `RR`、`OR`、`HR`、`MD`、`SMD`、`AUC` 后面的数字，以及紧随其后的 `95% CI a–b`（如果有）。两个界值之间可以是连字符、
 en dash、em dash、`to` 或逗号。
 
-只读取 Results 部分：从只写着 `Results` 的一行开始，到 `Discussion` 或 `Conclusion` 一行结束。Markdown 稿件请把标题写成单独一行，或像
-[`examples/paper/manuscript.md`](examples/paper/manuscript.md) 那样在下面加一行短横线。`## Results` 不会被识别为标题，这时会扫描全文。
+只读取 Results 部分：从 `Results` 标题开始，到 `Discussion` 或 `Conclusion` 标题结束。只写着这个词的一行、`## Results` 这样的
+Markdown 标题，以及像 [`examples/paper/manuscript.md`](examples/paper/manuscript.md) 那样下面加一行短横线的标题都能识别。
+找不到这样的标题时会扫描全文。
 
 估计值标为 `MATCHED` 的条件是：在同一指标的列中，恰好有一行的估计值和正文报告的置信区间界值都吻合，吻合标准为绝对误差 0.005 或相对误差
 0.5% 以内。符合的行有两行以上时为 `AMBIGUOUS`，一行都没有时为 `NOT_FOUND`。

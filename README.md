@@ -186,10 +186,10 @@ generic `estimate` column is drawn as a ratio, so negative mean differences in i
 
 PubFigure looks for `RR`, `OR`, `HR`, `MD`, `SMD` or `AUC`, a number, and optionally
 `95% CI a–b` (a hyphen, en dash, em dash, `to` or comma between the limits). It reads only the
-Results section, which starts at a line containing just `Results` and stops at `Discussion` or
-`Conclusion`. In Markdown, write the heading as a plain line or underline it with dashes, as
-[`examples/paper/manuscript.md`](examples/paper/manuscript.md) does; a `## Results` line is not
-recognised, and the whole text is then scanned.
+Results section, which starts at a `Results` heading and stops at `Discussion` or `Conclusion`.
+The heading can be a line holding just the word, a Markdown heading such as `## Results`, or a line
+underlined with dashes as in [`examples/paper/manuscript.md`](examples/paper/manuscript.md). If
+there is no such heading, the whole text is scanned.
 
 An estimate is `MATCHED` when exactly one row in a column for the same measure has the same
 estimate and the same reported limits, each within 0.005 absolute or 0.5% relative. Two or more

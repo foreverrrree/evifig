@@ -1,4 +1,5 @@
 from pathlib import Path
+import pytest
 import pandas as pd
 from pubfigure.paper.claims import detect_study_type, extract_numeric_claims
 from pubfigure.paper.results import classify_table
@@ -14,6 +15,25 @@ def test_claim_and_study_detection():
     assert claims[0]["measure"] == "RR"
     assert claims[0]["estimate"] == 1.54
     assert claims[0]["lower"] == 1.31
+
+@pytest.mark.parametrize("results,discussion", [
+    ("## Results", "## Discussion"),
+    ("# RESULTS", "# Conclusions"),
+    ("### Results ###", "### Conclusion"),
+    ("Results\n-------", "Discussion\n----------"),
+    ("Results", "Discussion"),
+])
+def test_results_section_headings(results, discussion):
+    text = (f"# Abstract\n\nPooled RR 9.99 (95% CI 9.01–9.99).\n\n{results}\n\n"
+            f"Response improved (RR 1.54, 95% CI 1.31–1.82).\n\n{discussion}\n\n"
+            "Earlier trials reported RR 2.10 (95% CI 1.50–2.90).\n")
+    claims = extract_numeric_claims(text)
+    assert [c["estimate"] for c in claims] == [1.54]
+
+def test_hash_inside_results_text_is_not_a_heading():
+    text = ("## Results\n\nRR 1.54 (95% CI 1.31–1.82).\n\n#Discussion of the subgroups\n\n"
+            "RR 1.46 (95% CI 1.22–1.75).\n\n## Discussion\n\nRR 2.10 (95% CI 1.50–2.90).\n")
+    assert [c["estimate"] for c in extract_numeric_claims(text)] == [1.54, 1.46]
 
 def test_result_schema_forest():
     df = pd.DataFrame({"study":["A"],"rr":[1.2],"lower":[1.0],"upper":[1.4]})

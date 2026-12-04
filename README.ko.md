@@ -187,10 +187,10 @@ pubfigure paper manuscript.docx \
 `RR`, `OR`, `HR`, `MD`, `SMD`, `AUC` 뒤에 오는 숫자와, 뒤따르는 `95% CI a–b`가 있으면 그것까지 찾습니다.
 두 한계 사이에는 하이픈, en dash, em dash, `to`, 쉼표 중 무엇이 와도 됩니다.
 
-읽는 범위는 Results 절뿐입니다. `Results` 한 단어만 있는 줄에서 시작해 `Discussion`이나 `Conclusion`
-줄에서 멈춥니다. Markdown 원고라면 제목을 그냥 한 줄로 쓰거나
-[`examples/paper/manuscript.md`](examples/paper/manuscript.md)처럼 아래에 대시 줄을 그으세요.
-`## Results`는 제목으로 알아보지 못하고, 그러면 원고 전체를 훑습니다.
+읽는 범위는 Results 절뿐입니다. `Results` 제목에서 시작해 `Discussion`이나 `Conclusion` 제목에서 멈춥니다.
+제목은 그 단어 하나만 있는 줄, `## Results` 같은 Markdown 제목,
+[`examples/paper/manuscript.md`](examples/paper/manuscript.md)처럼 아래에 대시 줄을 그은 줄 모두 알아봅니다.
+이런 제목이 없으면 원고 전체를 훑습니다.
 
 추정치가 `MATCHED`가 되려면 같은 지표의 열에서 추정치와 본문에 적힌 신뢰구간 한계가 모두 맞는 행이
 정확히 하나여야 합니다. 맞는다고 보는 기준은 절대 오차 0.005 또는 상대 오차 0.5% 이내입니다. 그런

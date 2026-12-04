@@ -24,12 +24,20 @@ def detect_study_type(text):
         return "diagnostic"
     return "unspecified"
 
+# A heading is a line holding only the word, as a plain line, a setext heading (underlined
+# on the next line) or a Markdown ATX heading ("## Results", optionally closed with "##").
+def _heading_re(words):
+    return re.compile(rf"(?im)^\s*(?:#{{1,6}}[ \t]+)?(?:{words})(?:[ \t]+#+)?\s*$")
+
+RESULTS_HEADING_RE = _heading_re("results?")
+STOP_HEADING_RE = _heading_re("discussion|conclusions?")
+
 def _results_slice(text):
-    m = re.search(r"(?im)^\s*results?\s*$", text)
+    m = RESULTS_HEADING_RE.search(text)
     if not m:
         return text
     tail = text[m.end():]
-    stop = re.search(r"(?im)^\s*(discussion|conclusion|conclusions)\s*$", tail)
+    stop = STOP_HEADING_RE.search(tail)
     return tail[:stop.start()] if stop else tail
 
 def extract_numeric_claims(text, context_chars=180):
