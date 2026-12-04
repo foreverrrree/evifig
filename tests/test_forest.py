@@ -17,3 +17,29 @@ def test_forest_table_layout():
     assert set(axes)=={"labels","effect","values","weights"}
     assert axes["effect"].get_xscale()=="log"
     fig.canvas.draw()
+
+
+def _xtick_labels(ax):
+    ax.figure.canvas.draw()
+    lo, hi = sorted(ax.get_xlim())
+    return [t.get_text() for t in ax.get_xticklabels() if lo <= t.get_position()[0] <= hi]
+
+
+def test_forest_plot_ratio_ticks_are_plain_numbers():
+    import matplotlib.pyplot as plt
+    from pubfigure.plots.forest import forest_plot
+    fig, ax = plt.subplots()
+    forest_plot(ax, ["Overall", "A", "B"], [1.54, 1.46, 1.72], [1.31, 1.22, 1.20], [1.82, 1.75, 2.46])
+    assert _xtick_labels(ax) == ["1", "1.25", "1.5", "2", "2.5"]
+    assert ax.get_xlim()[0] < 1 < ax.get_xlim()[1]
+    plt.close(fig)
+
+
+def test_forest_plot_wide_ratio_range_falls_back_without_mathtext():
+    import matplotlib.pyplot as plt
+    from pubfigure.plots.forest import forest_plot
+    fig, ax = plt.subplots()
+    forest_plot(ax, ["A", "B"], [0.05, 20], [0.01, 5], [0.2, 80])
+    labels = _xtick_labels(ax)
+    assert labels and not any("$" in s or "10^" in s for s in labels)
+    plt.close(fig)

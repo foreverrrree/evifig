@@ -15,6 +15,32 @@ def validate_forest_data(estimates, lower, upper, ratio=True):
         raise ValueError("ratio measures require strictly positive estimates and confidence limits")
     return estimates, lower, upper
 
+NICE_RATIO_TICKS = np.array([0.1,0.125,0.15,0.2,0.25,0.3,0.4,0.5,0.6,0.75,
+                             1,1.25,1.5,2,2.5,3,4,5,6,8,10],dtype=float)
+
+def set_ratio_axis(ax, lower, upper, null=1.0, max_ticks=6):
+    """Log x axis padded around the CIs and the null, labelled 1, 1.5, 2 rather than 10^0.
+
+    Ticks come from NICE_RATIO_TICKS when at least two fall inside the limits; otherwise
+    matplotlib's log locator is kept but its labels are written as plain numbers.
+    """
+    from matplotlib.ticker import FixedLocator, FuncFormatter, NullFormatter, NullLocator
+    ax.set_xscale("log")
+    lo=min(float(np.min(lower)),float(null)); hi=max(float(np.max(upper)),float(null))
+    log_lo,log_hi=np.log(lo),np.log(hi); pad=max((log_hi-log_lo)*0.12,0.045)
+    xlo,xhi=np.exp(log_lo-pad),np.exp(log_hi+pad); ax.set_xlim(xlo,xhi)
+    plain=FuncFormatter(lambda x,pos: f"{x:g}")
+    ticks=NICE_RATIO_TICKS[(NICE_RATIO_TICKS>=xlo)&(NICE_RATIO_TICKS<=xhi)]
+    if len(ticks)>max_ticks:
+        ids=np.linspace(0,len(ticks)-1,max_ticks).round().astype(int); ticks=ticks[np.unique(ids)]
+    if len(ticks)>=2:
+        ax.xaxis.set_major_locator(FixedLocator(ticks))
+        ax.xaxis.set_minor_locator(NullLocator())
+    else:
+        ax.xaxis.set_minor_formatter(NullFormatter())
+    ax.xaxis.set_major_formatter(plain)
+    return ax
+
 def forest_plot(ax, labels, estimates, lower, upper, null=1.0, ratio=True,
                 marker="s", color=None, xlabel=None):
     estimates, lower, upper = validate_forest_data(estimates, lower, upper, ratio=ratio)
@@ -24,7 +50,7 @@ def forest_plot(ax, labels, estimates, lower, upper, null=1.0, ratio=True,
                 color=color, markerfacecolor=color, markeredgecolor=color)
     ax.axvline(null, lw=0.6, ls="--", color="0.45")
     ax.set_yticks(y, labels)
-    if ratio: ax.set_xscale("log")
+    if ratio: set_ratio_axis(ax, lower, upper, null)
     if xlabel: ax.set_xlabel(xlabel)
     ax.margins(y=0.15)
     return ax
@@ -33,7 +59,6 @@ def forest_table_plot(labels, estimates, lower, upper, *, null=1.0, ratio=True,
                       xlabel=None, effect_label="Effect (95% CI)", weights=None,
                       weight_label="Weight", color="#0072B2", marker="s",
                       figsize=(7.2, 3.6), decimals=2, panel_label=None):
-    from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
     labels=[str(x) for x in labels]
     estimates,lower,upper=validate_forest_data(estimates,lower,upper,ratio=ratio)
     n=len(labels)
@@ -58,19 +83,7 @@ def forest_table_plot(labels, estimates, lower, upper, *, null=1.0, ratio=True,
     ax_effect.axvline(null,lw=0.6,ls="--",color="0.5",zorder=0)
 
     if ratio:
-        ax_effect.set_xscale("log")
-        lo=min(float(np.min(lower)),float(null)); hi=max(float(np.max(upper)),float(null))
-        log_lo,log_hi=np.log(lo),np.log(hi); pad=max((log_hi-log_lo)*0.12,0.045)
-        xlo,xhi=np.exp(log_lo-pad),np.exp(log_hi+pad); ax_effect.set_xlim(xlo,xhi)
-        nice=np.array([0.1,0.125,0.15,0.2,0.25,0.3,0.4,0.5,0.6,0.75,
-                       1,1.25,1.5,2,2.5,3,4,5,6,8,10],dtype=float)
-        ticks=nice[(nice>=xlo)&(nice<=xhi)]
-        if len(ticks)>6:
-            ids=np.linspace(0,len(ticks)-1,6).round().astype(int); ticks=ticks[np.unique(ids)]
-        if len(ticks)>=2:
-            ax_effect.xaxis.set_major_locator(FixedLocator(ticks))
-            ax_effect.xaxis.set_major_formatter(FuncFormatter(lambda x,pos: f"{x:g}"))
-            ax_effect.xaxis.set_minor_locator(NullLocator())
+        set_ratio_axis(ax_effect, lower, upper, null)
     else:
         lo=min(float(np.min(lower)),float(null)); hi=max(float(np.max(upper)),float(null))
         span=max(hi-lo,1e-9); ax_effect.set_xlim(lo-0.08*span,hi+0.08*span)
