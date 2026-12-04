@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+- `audit_final_size` no longer reports tick labels that matplotlib keeps beyond the view limits
+  but never draws (40 on an axis that ends at 37.7). Ordinary plots with axes used to fail as
+  `clipped` because of them.
+- `forest_plot` labels its log axis 1, 1.25, 1.5, 2, 2.5 like `forest_table_plot`, instead of
+  10^0 and 2 x 10^0. Contract-built forest panels change the same way.
+- `pubfigure.__version__` is 0.5.0, so `source_manifest.json` records the installed version
+  (it said 0.4.0). A test keeps it equal to `pyproject.toml`.
+- README in Korean, Simplified Chinese and Japanese, with a gallery and worked examples.
+- `examples/gallery/`: one script per plot type, a multi-panel figure, a protocol schematic, a
+  timeline and a final-size audit demo. `examples/gallery/make_images.py` rebuilds `docs/images/`.
+- `examples/paper/`: a fictional manuscript with one mistyped confidence limit, to show
+  `pubfigure paper` reporting `NOT_FOUND`.
+- `tests/test_examples.py` runs every gallery script and the worked example.
+
 ## 0.5.0 (2026-12-04)
 
 - `pubfigure.qa.final_size`: final-size audit that scales fonts by the placed width and checks the
