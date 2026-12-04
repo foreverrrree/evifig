@@ -9,6 +9,9 @@
   10^0 and 2 x 10^0. Contract-built forest panels change the same way.
 - `pubfigure.__version__` is 0.5.0, so `source_manifest.json` records the installed version
   (it said 0.4.0). A test keeps it equal to `pyproject.toml`.
+- `forest_table_plot` raises its bottom margin when the tick labels and x label would come within
+  1 mm of the canvas edge. At 45 mm tall the x label was cut off by up to 0.35 mm, depending on
+  the matplotlib version. Figures with room to spare are unchanged.
 - README in Korean, Simplified Chinese and Japanese, with a gallery and worked examples.
 - `examples/gallery/`: one script per plot type, a multi-panel figure, a protocol schematic, a
   timeline and a final-size audit demo. `examples/gallery/make_images.py` rebuilds `docs/images/`.

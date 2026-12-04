@@ -43,3 +43,14 @@ def test_forest_plot_wide_ratio_range_falls_back_without_mathtext():
     labels = _xtick_labels(ax)
     assert labels and not any("$" in s or "10^" in s for s in labels)
     plt.close(fig)
+
+
+def test_forest_table_keeps_xlabel_inside_short_figures():
+    import matplotlib.pyplot as plt
+    from pubfigure.qa import audit_final_size
+    args = (["Overall", "A", "B"], [1.54, 1.46, 1.72], [1.31, 1.22, 1.20], [1.82, 1.75, 2.46])
+    short, axes = forest_table_plot(*args, xlabel="Risk ratio (95% CI)", figsize=(120 / 25.4, 40 / 25.4))
+    assert not any(f["check"] == "clipped" for f in audit_final_size(short)["findings"])
+    tall, tall_axes = forest_table_plot(*args, xlabel="Risk ratio (95% CI)", figsize=(120 / 25.4, 91 / 25.4))
+    assert tall_axes["effect"].get_position().y0 == pytest.approx(0.18)  # unchanged when there is room
+    plt.close(short); plt.close(tall)

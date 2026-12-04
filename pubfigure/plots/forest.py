@@ -109,7 +109,14 @@ def forest_table_plot(labels, estimates, lower, upper, *, null=1.0, ratio=True,
         for yi,w in zip(y,weights): ax_weight.text(1,yi,f"{w:.1f}%",va="center",ha="right")
         ax_weight.text(1,header_y,weight_label,va="bottom",ha="right",fontweight="bold")
 
-    fig.subplots_adjust(left=0.035,right=0.99,top=0.94,bottom=0.18)
+    bottom=0.18
+    fig.subplots_adjust(left=0.035,right=0.99,top=0.94,bottom=bottom)
+    # In a short figure 18% of the height is too little for tick labels and the x label;
+    # raise the bottom margin just enough to keep them 1 mm inside the canvas.
+    fig.canvas.draw()
+    below=fig.dpi/25.4*1.0-ax_effect.get_tightbbox(fig.canvas.get_renderer()).y0
+    if below>0:
+        fig.subplots_adjust(bottom=bottom+below/fig.bbox.height)
     axes={"labels":ax_label,"effect":ax_effect,"values":ax_values}
     if ax_weight is not None: axes["weights"]=ax_weight
     return fig,axes
