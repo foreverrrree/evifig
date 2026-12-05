@@ -7,7 +7,7 @@ authors:
     given-names: Sung-Woo
     orcid: "https://orcid.org/0000-0002-2633-8136"
     affiliation: "College of Korean Medicine, Kyung Hee University"
-version: 0.5.1
+version: 0.6.0
 date-released: 2026-12-05
 license: Apache-2.0
 repository-code: "https://github.com/foreverrrree/evifig"
