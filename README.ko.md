@@ -8,6 +8,7 @@
 [English](README.md) | 한국어 | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
 [![tests](https://github.com/foreverrrree/evifig/actions/workflows/tests.yml/badge.svg)](https://github.com/foreverrrree/evifig/actions/workflows/tests.yml)
+[![PyPI](https://img.shields.io/pypi/v/evifig.svg)](https://pypi.org/project/evifig/)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![Cite](https://img.shields.io/badge/cite-CITATION.cff-2ea44f.svg)](CITATION.cff)
@@ -31,6 +32,10 @@ EviFig는 원고(DOCX, PDF, TXT, Markdown)와 그 옆에 있는 결과 표를 �
 통계 분석은 하지 않습니다. 본문의 숫자를 결과 파일에서 찾지 못하면 그 사실을 보고할 뿐, 숫자를
 고치지 않습니다.
 
+같은 패키지에 임상 논문에서 자주 쓰는 그림을 그리는 함수 32개가 들어 있습니다. 위험 대상자 수 표가 붙은
+Kaplan–Meier 곡선부터 비뚤림 위험 그림, funnel plot, 보정 곡선과 의사결정 곡선, volcano plot, 그리고
+숫자가 맞지 않으면 그리기를 거부하는 PRISMA와 CONSORT 흐름도까지 있습니다.
+
 위 그림도 EviFig의 schematic 함수로 그렸고([examples/gallery/overview.py](examples/gallery/overview.py)),
 최종 크기 검사를 통과했습니다.
 
@@ -50,11 +55,16 @@ EviFig는 원고(DOCX, PDF, TXT, Markdown)와 그 옆에 있는 결과 표를 �
 ## 설치
 
 ```bash
+pip install evifig
+evifig doctor
+```
+
+EviFig 자체를 고치려면 저장소를 내려받아 설치합니다.
+
+```bash
 git clone https://github.com/foreverrrree/evifig.git
 cd evifig
 pip install -e ".[dev]"
-
-evifig doctor
 ```
 
 Python 3.10 이상이 필요합니다. `evifig doctor`는 실행에 필요한 패키지 일곱 개(matplotlib, numpy,
@@ -223,21 +233,92 @@ output/paper-demo/
 
 ## 갤러리
 
-그림을 누르면 그 그림을 그린 스크립트가 열립니다. 스크립트는 저장소 최상위 폴더에서 실행하며,
-`output/gallery/`에 PDF, SVG, PNG를 씁니다. *시뮬레이션*이라고 적은 그림은 시드를 고정한 난수
-데이터를 써서 배치만 보여 줍니다.
+그림을 누르면 그 그림을 그린 스크립트가 열립니다. 스크립트는 저장소 최상위 폴더에서 실행하며, 최종 크기
+검사를 통과해야 `output/gallery/`에 PDF, SVG, PNG를 저장합니다. *시뮬레이션*이라고 적은 그림은 시드를
+고정한 난수 데이터를 쓰고, *예시*라고 적은 숫자와 판정은 지어낸 것입니다. 둘 다 배치만 보여 줍니다.
+
+### 체계적 문헌고찰과 메타분석
 
 <table>
   <tr>
     <td align="center" width="33%"><a href="examples/gallery/forest_table.py"><img src="docs/images/forest_table.png" width="270" alt="표가 붙은 forest plot"></a><br><sub>표가 붙은 forest plot</sub></td>
-    <td align="center" width="33%"><a href="examples/gallery/kaplan_meier.py"><img src="docs/images/kaplan_meier.png" width="270" alt="Kaplan–Meier 곡선"></a><br><sub>Kaplan–Meier 곡선 (시뮬레이션)</sub></td>
-    <td align="center" width="33%"><a href="examples/gallery/roc.py"><img src="docs/images/roc.png" width="270" alt="ROC 곡선"></a><br><sub>ROC 곡선 (시뮬레이션)</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/funnel.py"><img src="docs/images/funnel.png" width="270" alt="Funnel plot"></a><br><sub>유의성 등고선을 넣은 funnel plot (시뮬레이션)</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/network.py"><img src="docs/images/network.png" width="270" alt="네트워크 그림"></a><br><sub>비교 네트워크 (예시)</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="examples/gallery/longitudinal.py"><img src="docs/images/longitudinal.png" width="270" alt="시점별 추정치"></a><br><sub>시점별 평균과 95% CI (시뮬레이션)</sub></td>
-    <td align="center"><a href="examples/gallery/distribution.py"><img src="docs/images/distribution.png" width="270" alt="분포 그림"></a><br><sub>관측값 전체와 상자 그림 (시뮬레이션)</sub></td>
-    <td align="center"><a href="examples/gallery/heatmap.py"><img src="docs/images/heatmap.png" width="270" alt="상관 열지도"></a><br><sub>상관 열지도 (시뮬레이션)</sub></td>
+    <td align="center" colspan="3"><a href="examples/gallery/rob_traffic_light.py"><img src="docs/images/rob_traffic_light.png" width="560" alt="비뚤림 위험 신호등 그림"></a><br><sub>RoB 2 비뚤림 위험 신호등 그림 (예시)</sub></td>
   </tr>
+  <tr>
+    <td align="center" colspan="3"><a href="examples/gallery/rob_summary.py"><img src="docs/images/rob_summary.png" width="640" alt="비뚤림 위험 요약"></a><br><sub>영역별 비뚤림 위험 (예시)</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3"><a href="examples/gallery/prisma.py"><img src="docs/images/prisma.png" width="820" alt="PRISMA 2020 흐름도"></a><br><sub>PRISMA 2020 흐름도 (예시 숫자)</sub></td>
+  </tr>
+</table>
+
+### 임상시험과 코호트
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="examples/gallery/kaplan_meier.py"><img src="docs/images/kaplan_meier.png" width="270" alt="Kaplan–Meier 곡선"></a><br><sub>Kaplan–Meier 곡선 (시뮬레이션)</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/km_risk_table.py"><img src="docs/images/km_risk_table.png" width="270" alt="위험 대상자 수가 붙은 Kaplan–Meier 곡선"></a><br><sub>95% 신뢰대, 중도절단 표시, 위험 대상자 수 (시뮬레이션)</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/cumulative_incidence.py"><img src="docs/images/cumulative_incidence.png" width="270" alt="누적 발생률"></a><br><sub>경쟁 사건이 있을 때의 누적 발생률 (시뮬레이션)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="examples/gallery/waterfall.py"><img src="docs/images/waterfall.png" width="270" alt="Waterfall plot"></a><br><sub>RECIST 반응별 waterfall plot (시뮬레이션)</sub></td>
+    <td align="center"><a href="examples/gallery/swimmer.py"><img src="docs/images/swimmer.png" width="270" alt="Swimmer plot"></a><br><sub>Swimmer plot (시뮬레이션)</sub></td>
+    <td align="center"><a href="examples/gallery/longitudinal.py"><img src="docs/images/longitudinal.png" width="270" alt="시점별 추정치"></a><br><sub>시점별 평균과 95% CI (시뮬레이션)</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3"><a href="examples/gallery/consort.py"><img src="docs/images/consort.png" width="640" alt="CONSORT 2010 흐름도"></a><br><sub>CONSORT 2010 흐름도 (예시 숫자)</sub></td>
+  </tr>
+</table>
+
+### 연속형 결과와 범주형 결과
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="examples/gallery/mean_error.py"><img src="docs/images/mean_error.png" width="270" alt="평균과 신뢰구간을 표시한 점 그림"></a><br><sub>관측값 전체, 평균, 95% CI (시뮬레이션)</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/distribution.py"><img src="docs/images/distribution.png" width="270" alt="분포 그림"></a><br><sub>관측값 전체와 상자 그림 (시뮬레이션)</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/violin.py"><img src="docs/images/violin.png" width="270" alt="바이올린 그림"></a><br><sub>중앙값과 사분위수를 표시한 바이올린 그림 (시뮬레이션)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="examples/gallery/paired.py"><img src="docs/images/paired.png" width="270" alt="짝지은 측정 그림"></a><br><sub>짝지은 측정값 (시뮬레이션)</sub></td>
+    <td align="center"><a href="examples/gallery/spaghetti.py"><img src="docs/images/spaghetti.png" width="270" alt="Spaghetti plot"></a><br><sub>개인별 궤적과 군별 평균 (시뮬레이션)</sub></td>
+    <td align="center"><a href="examples/gallery/histogram.py"><img src="docs/images/histogram.png" width="270" alt="히스토그램"></a><br><sub>겹쳐 그린 히스토그램 (시뮬레이션)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="examples/gallery/grouped_bar.py"><img src="docs/images/grouped_bar.png" width="270" alt="묶음 막대그래프"></a><br><sub>백분율과 Wilson 95% CI (시뮬레이션)</sub></td>
+    <td align="center" colspan="2"><a href="examples/gallery/stacked_bar.py"><img src="docs/images/stacked_bar.png" width="560" alt="누적 막대그래프"></a><br><sub>Likert 응답, 100% 누적 (시뮬레이션)</sub></td>
+  </tr>
+</table>
+
+### 일치도, 예측 모형, 오믹스
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="examples/gallery/correlation.py"><img src="docs/images/correlation.png" width="270" alt="상관 그림"></a><br><sub>최소제곱 직선을 넣은 상관 그림 (시뮬레이션)</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/bland_altman.py"><img src="docs/images/bland_altman.png" width="270" alt="Bland–Altman 그림"></a><br><sub>Bland–Altman 일치도 (시뮬레이션)</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/heatmap.py"><img src="docs/images/heatmap.png" width="270" alt="상관 열지도"></a><br><sub>값을 적은 상관 열지도 (시뮬레이션)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="examples/gallery/roc.py"><img src="docs/images/roc.png" width="270" alt="ROC 곡선"></a><br><sub>ROC 곡선 (시뮬레이션)</sub></td>
+    <td align="center"><a href="examples/gallery/pr_curve.py"><img src="docs/images/pr_curve.png" width="270" alt="정밀도-재현율 곡선"></a><br><sub>정밀도-재현율 곡선 (시뮬레이션)</sub></td>
+    <td align="center"><a href="examples/gallery/calibration.py"><img src="docs/images/calibration.png" width="270" alt="보정 그림"></a><br><sub>위험 십분위수별 보정 (시뮬레이션)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="examples/gallery/decision_curve.py"><img src="docs/images/decision_curve.png" width="270" alt="의사결정 곡선"></a><br><sub>의사결정 곡선 분석 (시뮬레이션)</sub></td>
+    <td align="center"><a href="examples/gallery/volcano.py"><img src="docs/images/volcano.png" width="270" alt="Volcano plot"></a><br><sub>유의한 유전자에 이름을 붙인 volcano plot (시뮬레이션)</sub></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3"><a href="examples/gallery/manhattan.py"><img src="docs/images/manhattan.png" width="820" alt="Manhattan plot"></a><br><sub>Manhattan plot (시뮬레이션)</sub></td>
+  </tr>
+</table>
+
+### 여러 패널로 된 그림과 도식
+
+<table>
   <tr>
     <td align="center" colspan="3"><a href="examples/gallery/multipanel.py"><img src="docs/images/multipanel.png" width="820" alt="패널 세 개짜리 그림"></a><br><sub>패널 a~c로 된 두 단 폭 그림 (b, c는 시뮬레이션)</sub></td>
   </tr>
@@ -293,22 +374,31 @@ export_figure(fig, "output/gallery/forest_table")  # writes .pdf, .svg and .png
 값은 유한해야 하며, 비 지표는 양수여야 합니다. 가중치 열을 넣으려면 `weights=`를, 평균차라면
 `ratio=False, null=0`을 넘기세요.
 
-### Kaplan–Meier 곡선
+### 위험 대상자 수 표가 붙은 Kaplan–Meier 곡선
 
 `time`, `event`(사건이면 1, 중도절단이면 0), `arm`은 길이가 같은 배열입니다.
 
 ```python
-fig, ax = plt.subplots(figsize=(mm_to_inch(89), mm_to_inch(60)))
-kaplan_meier_plot(ax, time, event, groups=arm,
-                  colors=[colors["control"], colors["intervention"]])
+fig, (ax, ax_risk) = plt.subplots(2, 1, sharex=True, figsize=(mm_to_inch(89), mm_to_inch(80)),
+                                  gridspec_kw={"height_ratios": [4, 1]})
+pal = [colors["control"], colors["intervention"]]
+kaplan_meier_plot(ax, time, event, groups=arm, colors=pal, ci=True, censor_marks=True)
+ax.set_xticks(range(0, 37, 6))
 ax.set_xlabel("Months since randomization")
+ax.tick_params(axis="x", labelbottom=True)
+number_at_risk_table(ax_risk, time, arm, colors=pal)
 ```
 
-<img src="docs/images/kaplan_meier.png" width="420" alt="Kaplan–Meier 곡선">
+<img src="docs/images/km_risk_table.png" width="420" alt="위험 대상자 수가 붙은 Kaplan–Meier 곡선">
 
-전체 스크립트: [`examples/gallery/kaplan_meier.py`](examples/gallery/kaplan_meier.py). 곡선은
-product-limit 추정치를 계단 모양으로 그린 것입니다. 신뢰대와 위험 대상자 수(number at risk) 표는
-아직 없습니다.
+`ci=True`는 시점별 95% 신뢰대를 칠합니다(log(−log) 척도에서 Greenwood 분산을 쓰므로 0과 1 사이를
+벗어나지 않습니다). `censor_marks=True`는 중도절단 시점마다 눈금을 찍고, `number_at_risk_table`은 위
+곡선의 x 눈금마다 아직 위험에 노출된 사람 수를 셉니다. 다른 사건(흔히 사망)이 먼저 일어나 관심 사건이
+더는 일어날 수 없게 되면 1 − KM은 발생률을 부풀립니다. 이때는 `cumulative_incidence_plot`을 쓰세요. 사건
+코드 0(중도절단), 1, 2를 받아 Aalen–Johansen 추정치를 그립니다. 전체 스크립트:
+[`kaplan_meier.py`](examples/gallery/kaplan_meier.py),
+[`km_risk_table.py`](examples/gallery/km_risk_table.py),
+[`cumulative_incidence.py`](examples/gallery/cumulative_incidence.py).
 
 ### ROC 곡선
 
@@ -355,15 +445,130 @@ ax.set_ylabel("Biomarker level (arbitrary units)")
 
 ### 열지도
 
-상관계수라면 `vmin`과 `vmax`를 -1과 1로 고정하세요. 그래야 흰색이 0을 뜻합니다.
+상관계수라면 `vmin`과 `vmax`를 -1과 1로 고정하세요. 그래야 흰색이 0을 뜻합니다. `annotate=True`는 칸마다
+값을 적는데, 칸 색에 따라 검은 글자와 흰 글자 중 하나를 고릅니다. `mask`는 반복되는 삼각형을 가립니다.
 
 ```python
-heatmap_plot(ax, corr, row_labels=names, col_labels=names, cmap="RdBu_r", vmin=-1, vmax=1)
+upper = np.triu(np.ones_like(corr, dtype=bool), k=1)
+heatmap_plot(ax, corr, row_labels=names, col_labels=names, cmap="RdBu_r", vmin=-1, vmax=1,
+             annotate=True, mask=upper, colorbar_label="Pearson r")
 ```
 
 <img src="docs/images/heatmap.png" width="380" alt="상관 열지도">
 
 전체 스크립트: [`examples/gallery/heatmap.py`](examples/gallery/heatmap.py).
+
+### 비뚤림 위험
+
+```python
+studies = ["Study A", "Study B", "Study C"]
+judgements = [                 # D1 to D5, then overall
+    ["Low", "Low", "Low", "Low", "Low", "Low"],
+    ["Low", "Some concerns", "Low", "Low", "Low", "Some concerns"],
+    ["High", "Some concerns", "Low", "Low", "Some concerns", "High"],
+]
+fig, ax = rob_traffic_light_plot(studies, judgements, tool="rob2")
+
+fig2, ax2 = plt.subplots(figsize=(mm_to_inch(150), mm_to_inch(50)))
+rob_summary_plot(ax2, judgements, tool="rob2")
+```
+
+<img src="docs/images/rob_traffic_light.png" width="560" alt="비뚤림 위험 신호등 그림">
+
+`tool`은 `"rob2"`, `"robins-i"`, `"rob1"`(초기 Cochrane 도구), `"quadas2"` 중 하나입니다. 도구에 따라
+영역 이름과 쓸 수 있는 판정이 정해지므로, RoB 2 표에 "Serious" 같은 ROBINS-I 판정이 들어 있으면 그대로
+그리지 않고 오류를 냅니다. 대소문자는 가리지 않습니다. 원마다 색과 함께 기호(+, −, ×, !, ?)가 들어가서
+흑백으로 인쇄해도 읽힙니다. 신호등 그림은 밀리미터 단위로 배치되고 연구 이름 길이에 맞춰 크기가
+정해집니다. 갤러리의 시험 여덟 개는 오른쪽 영역 설명까지 넣어 폭이 119 mm입니다. `rob_summary_plot`은
+같은 표를 받고, `weights=`로 연구마다 가중치(예: 메타분석 가중치)를 줄 수 있습니다.
+
+### 숫자를 검사하는 PRISMA, CONSORT 흐름도
+
+```python
+fig, ax, problems = prisma_flow(
+    identified={"Databases": 1846, "Registers": 112},
+    removed={"Duplicate records removed": 512,
+             "Records marked as ineligible by automation tools": 0,
+             "Records removed for other reasons": 6},
+    screened=1440, excluded_screening=1302,
+    sought=138, not_retrieved=4,
+    assessed=134,
+    excluded_reports={"Not randomised": 41, "Wrong population": 22, "Wrong comparator": 17,
+                      "No usable outcome data": 15, "Duplicate publication": 9},
+    included_studies=31, included_reports=34,
+    other={"identified": {"Websites": 9, "Citation searching": 37},
+           "sought": 14, "not_retrieved": 1, "assessed": 13,
+           "excluded_reports": {"Not randomised": 6, "Wrong population": 3}},
+)
+```
+
+<img src="docs/images/prisma.png" width="100%" alt="PRISMA 2020 흐름도">
+
+`prisma_flow`는 그리기 전에 검색된 레코드 수에서 제거된 레코드 수를 뺀 값이 선별한 레코드 수와 같은지
+확인하고, 같은 방식으로 포함된 연구의 보고서까지 내려가며 검사합니다. 선별한 레코드 수에 1,441을 넣으면
+다음 상자도 맞지 않게 되어, 그림 대신 이런 오류가 납니다.
+
+```text
+ValueError: flow diagram counts do not add up:
+  records screened: 1,441 but 1,440 expected
+  reports sought for retrieval: 138 but 139 expected
+```
+
+`strict=False`를 주면 그래도 그림을 그리고 문제 목록을 돌려줍니다. 상자 크기는 글자에 맞춰지고, 그림이
+`max_width_mm`(기본 183 mm)에 들어갈 때까지 긴 줄을 줄바꿈합니다. `consort_flow`는 무작위배정 임상시험에
+같은 검사를 합니다. 적격성을 평가한 수에서 제외한 수를 빼면 무작위배정한 수가 되어야 하고, 군별 인원을
+더하면 무작위배정한 수가 되어야 하며, 군마다 분석한 수와 분석에서 제외한 수를 더하면 배정한 수가 되어야
+합니다. 전체 스크립트: [`prisma.py`](examples/gallery/prisma.py),
+[`consort.py`](examples/gallery/consort.py).
+
+### Funnel plot
+
+```python
+funnel_plot(ax, rr, se, ratio=True, contours=True, xlabel="Risk ratio")
+```
+
+<img src="docs/images/funnel.png" width="400" alt="Funnel plot">
+
+비 지표는 추정치를 원래 척도로 넣고, 표준오차는 메타분석 소프트웨어가 보고하는 대로 로그 비의 표준오차를
+넣습니다. `pooled=`에는 메타분석에서 얻은 통합 추정치를 넘기세요. 넘기지 않으면 역분산 고정효과 추정치를
+쓰고 `pooled_source`와 함께 돌려주므로, 범례에 삼각형의 중심이 무엇인지 적을 수 있습니다.
+`contours=True`는 연구 하나가 P < 0.10, 0.05, 0.01에 이르는 영역을 칠합니다.
+
+### 예측 모형
+
+```python
+calibration_plot(ax1, outcome, predicted, bins=10)
+decision_curve_plot(ax2, outcome, {"Full model": predicted, "Simple score": weaker})
+pr_curve_plot(ax3, truth, {"Model A": score_a, "Model B": score_b})
+```
+
+<img src="docs/images/calibration.png" width="300" alt="보정 그림"> <img src="docs/images/decision_curve.png" width="420" alt="의사결정 곡선">
+
+보정 그림은 환자를 예측 위험의 십분위수로 묶고, 관찰된 비율을 Wilson 95% 구간과 함께 보여 줍니다. 회색
+띠는 예측 위험의 분포이고, Brier 점수는 그림 안에 적힙니다. 의사결정 곡선은 순이익 TP/n − FP/n × pt/(1 −
+pt)를 모두 치료하는 경우, 아무도 치료하지 않는 경우와 비교합니다. 평균 정밀도(average precision)는
+scikit-learn과 같은 정의를 쓰고, 점수에 동점이 있어도 두 값이 같은지 테스트로 확인합니다.
+
+### 이름표가 겹치지 않는 volcano plot
+
+```python
+fig = plt.figure(figsize=(mm_to_inch(89), mm_to_inch(75)))
+ax = fig.add_axes([0.14, 0.13, 0.82, 0.74])       # lay out first, then label
+out = volcano_plot(ax, log2fc, p, labels=names, fc_threshold=1.0, p_threshold=1e-4,
+                   label_top=10)
+print(out["up"], out["down"], out["skipped"])     # skipped: labels with no free spot
+```
+
+<img src="docs/images/volcano.png" width="400" alt="Volcano plot">
+
+이름표는 점 주변에서 처음 찾은 빈자리에 놓입니다. 자리가 없는 이름표는 다른 이름표 위에 겹쳐 그리지 않고
+빼서 `skipped`에 담습니다. 나중에 축을 옮기면 간격이 달라지므로 배치를 먼저 정한 뒤 호출하세요.
+`manhattan_plot`은 염색체가 `chr10`으로 적혀 있든 `10`으로 적혀 있든 1부터 22, X, Y, MT 순서로 놓고,
+겹칠 염색체 이름은 숨깁니다.
+
+갤러리의 나머지 그림(평균 점 그림, 짝지은 선, 바이올린, 히스토그램, spaghetti plot, 묶음 막대와 누적
+막대, 상관, Bland–Altman, waterfall, swimmer, 네트워크)도 위 함수들처럼 `ax`를 먼저, 데이터 배열을
+그다음에 받습니다. 갤러리 스크립트는 하나하나가 그대로 실행되는 완전한 프로그램입니다.
 
 ### 여러 패널로 된 그림
 
@@ -487,7 +692,13 @@ for width in (180, 157):
 
 | 모듈 | 함수 |
 | --- | --- |
-| `evifig.plots` | `forest_plot`, `forest_table_plot`, `kaplan_meier_plot`, `roc_plot`, `longitudinal_plot`, `distribution_plot`, `heatmap_plot`, `label_panels`, `gantt_plot` |
+| `evifig.plots` (효과 추정과 문헌고찰) | `forest_plot`, `forest_table_plot`, `funnel_plot`, `network_plot`, `rob_traffic_light_plot`, `rob_summary_plot`, `prisma_flow`, `consort_flow` |
+| `evifig.plots` (생존 분석) | `kaplan_meier_plot`, `number_at_risk_table`, `cumulative_incidence_plot`, `km_table`, `cumulative_incidence` |
+| `evifig.plots` (군 비교) | `mean_error_plot`, `distribution_plot`, `violin_plot`, `paired_plot`, `histogram_plot`, `longitudinal_plot`, `spaghetti_plot`, `grouped_bar_plot`, `stacked_bar_plot` |
+| `evifig.plots` (연관성) | `correlation_plot`, `bland_altman_plot`, `heatmap_plot` |
+| `evifig.plots` (진단과 예측) | `roc_plot`, `pr_curve_plot`, `calibration_plot`, `decision_curve_plot`, `pr_curve`, `calibration_table`, `net_benefit` |
+| `evifig.plots` (종양학과 오믹스) | `waterfall_plot`, `swimmer_plot`, `volcano_plot`, `manhattan_plot` |
+| `evifig.plots` (배치) | `label_panels`, `place_labels`, `gantt_plot`, `mean_interval`, `wilson_interval` |
 | `evifig.plots` (schematic) | `mm_canvas`, `box`, `arrow`, `panel_label`, `icon`, `image_panel`, `inset_mm`, `mini_trend` |
 | `evifig.qa` | `run_qa` (최소 글자 크기, 잘림, 높이, SVG 글자 편집 가능 여부, PDF), `audit_final_size`, `require_final_size` |
 | `evifig.journal` | `load_profile("nature" \| "nature_medicine" \| "jama" \| "nejm" \| "generic_biomedical")` |
@@ -561,6 +772,36 @@ evifig new fig2 --journal jama --type rct    # fig2.yaml 생성
 `prohibited_encodings`에는 `truncated_y_axis`, `3d`, `rainbow_colormap`, `barplot_for_continuous_raw_data`,
 `red_green_only`를 쓸 수 있습니다.
 
+패널의 `plot`에는 `forest`, `distribution`, `longitudinal`, `roc`, `heatmap` 말고도 아래 종류를 쓸 수
+있습니다. `columns`는 역할마다 패널의 `source` 표에서 어느 열을 쓸지 정하며, 대괄호 안의 역할은 생략해도
+됩니다. `xlabel`과 `ylabel`은 모든 패널에서 쓸 수 있습니다.
+
+| `plot` | `columns` | 그 밖의 키 |
+| --- | --- | --- |
+| `survival` | time, event, [group] | `ci`, `censor_marks` |
+| `cumulative_incidence` | time, event, [group] | `cause` |
+| `mean_error` | group, value | `error` (`ci95`, `sd`, `sem`), `order` |
+| `violin` | group, value | `order`, `show_points` |
+| `paired` | before, after | `labels` |
+| `histogram` | value, [group] | `bins`, `density` |
+| `spaghetti` | subject, time, value, [group] | |
+| `grouped_bar` | category, group, value, [lower, upper] | |
+| `stacked_bar` | category, segment, value | `percent`, `segment_order` |
+| `correlation` | x, y | `method` (`pearson`, `spearman`) |
+| `bland_altman` | a, b | `percent` |
+| `waterfall` | value, [category] | `order` |
+| `volcano` | log2fc, p, [label] | `fc_threshold`, `p_threshold`, `label_top` |
+| `manhattan` | chrom, pos, p | `threshold`, `suggestive` |
+| `pr_curve` | truth, score | |
+| `calibration` | truth, prob | `bins`, `strategy` |
+| `decision_curve` | truth, prob | `label` |
+| `funnel` | estimate, se | `ratio`, `pooled`, `contours` |
+| `rob_summary` | judgements (열 이름 목록), [weight] | `tool`, `overall`, `domains` |
+| `network` | a, b, [k] | `edge_labels` |
+
+신호등 그림, swimmer plot, 흐름도 두 가지는 중첩된 입력을 받으므로 계약서가 아니라 Python에서
+호출합니다.
+
 ## 저널 프로필
 
 | 프로필 | 1단 / 2단 폭 (mm) | 최대 높이 (mm) | 글자 크기 | 출처 상태 |
@@ -632,7 +873,7 @@ python examples/gallery/make_images.py     # docs/images의 그림 다시 만들
   author  = {Kang, Sung-Woo},
   title   = {{EviFig: an agent-friendly compiler for publication-quality biomedical figures}},
   year    = {2026},
-  version = {0.5.1},
+  version = {0.6.0},
   url     = {https://github.com/foreverrrree/evifig},
   license = {Apache-2.0}
 }

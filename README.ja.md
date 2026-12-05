@@ -8,6 +8,7 @@
 [English](README.md) | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | 日本語
 
 [![tests](https://github.com/foreverrrree/evifig/actions/workflows/tests.yml/badge.svg)](https://github.com/foreverrrree/evifig/actions/workflows/tests.yml)
+[![PyPI](https://img.shields.io/pypi/v/evifig.svg)](https://pypi.org/project/evifig/)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![Cite](https://img.shields.io/badge/cite-CITATION.cff-2ea44f.svg)](CITATION.cff)
@@ -30,6 +31,8 @@ EviFig は論文原稿（DOCX、PDF、TXT、Markdown）と、その横に置か�
 
 統計解析は行いません。本文の数値が結果ファイルに見つからなければ、そのことを報告するだけで、数値には手を加えません。
 
+同じパッケージには、臨床論文でよく使う図を描く関数が 32 個入っています。number at risk の表が付いた Kaplan–Meier 曲線から、バイアスリスクの図、ファンネルプロット、キャリブレーション曲線と決定曲線、ボルケーノプロット、そして数が合わなければ描画を拒む PRISMA と CONSORT のフロー図まであります。
+
 上の流れ図も EviFig の schematic 関数で描いたもので（[examples/gallery/overview.py](examples/gallery/overview.py)）、
 最終サイズ検査を通っています。
 
@@ -49,11 +52,16 @@ EviFig は論文原稿（DOCX、PDF、TXT、Markdown）と、その横に置か�
 ## インストール
 
 ```bash
+pip install evifig
+evifig doctor
+```
+
+EviFig 自体に手を入れる場合は、クローンしたリポジトリからインストールします。
+
+```bash
 git clone https://github.com/foreverrrree/evifig.git
 cd evifig
 pip install -e ".[dev]"
-
-evifig doctor
 ```
 
 Python 3.10 以上が必要です。`evifig doctor` は実行に必要な七つのパッケージ（matplotlib、numpy、pandas、PyYAML、
@@ -219,21 +227,90 @@ output/paper-demo/
 
 ## ギャラリー
 
-画像をクリックすると、その図を描いたスクリプトが開きます。スクリプトはリポジトリの最上位フォルダで実行し、
-`output/gallery/` に PDF、SVG、PNG を書き出します。*シミュレーション* と書いた図はシードを固定した乱数データで、
-レイアウトを見せるためのものです。
+画像をクリックすると、その図を描いたスクリプトが開きます。スクリプトはリポジトリの最上位フォルダで実行し、最終サイズ検査を通ってから `output/gallery/` に PDF、SVG、PNG を書き出します。*シミュレーション* と書いた図はシードを固定した乱数データを使い、*例示* と書いた数や判定は作ったものです。どちらもレイアウトを見せるためのものです。
+
+### システマティックレビューとメタアナリシス
 
 <table>
   <tr>
     <td align="center" width="33%"><a href="examples/gallery/forest_table.py"><img src="docs/images/forest_table.png" width="270" alt="数値表付きのフォレストプロット"></a><br><sub>数値表付きのフォレストプロット</sub></td>
-    <td align="center" width="33%"><a href="examples/gallery/kaplan_meier.py"><img src="docs/images/kaplan_meier.png" width="270" alt="Kaplan–Meier 曲線"></a><br><sub>Kaplan–Meier 曲線（シミュレーション）</sub></td>
-    <td align="center" width="33%"><a href="examples/gallery/roc.py"><img src="docs/images/roc.png" width="270" alt="ROC 曲線"></a><br><sub>ROC 曲線（シミュレーション）</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/funnel.py"><img src="docs/images/funnel.png" width="270" alt="ファンネルプロット"></a><br><sub>有意性の等高線付きファンネルプロット（シミュレーション）</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/network.py"><img src="docs/images/network.png" width="270" alt="ネットワーク図"></a><br><sub>比較のネットワーク（例示）</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="examples/gallery/longitudinal.py"><img src="docs/images/longitudinal.png" width="270" alt="経時変化の推定値"></a><br><sub>時点ごとの平均と 95% CI（シミュレーション）</sub></td>
-    <td align="center"><a href="examples/gallery/distribution.py"><img src="docs/images/distribution.png" width="270" alt="分布図"></a><br><sub>全観測値と箱ひげ図（シミュレーション）</sub></td>
-    <td align="center"><a href="examples/gallery/heatmap.py"><img src="docs/images/heatmap.png" width="270" alt="相関ヒートマップ"></a><br><sub>相関ヒートマップ（シミュレーション）</sub></td>
+    <td align="center" colspan="3"><a href="examples/gallery/rob_traffic_light.py"><img src="docs/images/rob_traffic_light.png" width="560" alt="バイアスリスクの信号機図"></a><br><sub>RoB 2 のバイアスリスク信号機図（例示）</sub></td>
   </tr>
+  <tr>
+    <td align="center" colspan="3"><a href="examples/gallery/rob_summary.py"><img src="docs/images/rob_summary.png" width="640" alt="バイアスリスクの要約図"></a><br><sub>領域ごとのバイアスリスク（例示）</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3"><a href="examples/gallery/prisma.py"><img src="docs/images/prisma.png" width="820" alt="PRISMA 2020 フロー図"></a><br><sub>PRISMA 2020 フロー図（例示の数）</sub></td>
+  </tr>
+</table>
+
+### 臨床試験とコホート研究
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="examples/gallery/kaplan_meier.py"><img src="docs/images/kaplan_meier.png" width="270" alt="Kaplan–Meier 曲線"></a><br><sub>Kaplan–Meier 曲線（シミュレーション）</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/km_risk_table.py"><img src="docs/images/km_risk_table.png" width="270" alt="number at risk 付きの Kaplan–Meier 曲線"></a><br><sub>95% 信頼帯、打ち切りの印、number at risk（シミュレーション）</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/cumulative_incidence.py"><img src="docs/images/cumulative_incidence.png" width="270" alt="累積発生率"></a><br><sub>競合イベントがある場合の累積発生率（シミュレーション）</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="examples/gallery/waterfall.py"><img src="docs/images/waterfall.png" width="270" alt="ウォーターフォールプロット"></a><br><sub>RECIST の効果判定で色分けしたウォーターフォールプロット（シミュレーション）</sub></td>
+    <td align="center"><a href="examples/gallery/swimmer.py"><img src="docs/images/swimmer.png" width="270" alt="スイマープロット"></a><br><sub>スイマープロット（シミュレーション）</sub></td>
+    <td align="center"><a href="examples/gallery/longitudinal.py"><img src="docs/images/longitudinal.png" width="270" alt="経時変化の推定値"></a><br><sub>時点ごとの平均と 95% CI（シミュレーション）</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3"><a href="examples/gallery/consort.py"><img src="docs/images/consort.png" width="640" alt="CONSORT 2010 フロー図"></a><br><sub>CONSORT 2010 フロー図（例示の数）</sub></td>
+  </tr>
+</table>
+
+### 連続量とカテゴリの結果
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="examples/gallery/mean_error.py"><img src="docs/images/mean_error.png" width="270" alt="平均と信頼区間付きのドットプロット"></a><br><sub>全観測値、平均、95% CI（シミュレーション）</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/distribution.py"><img src="docs/images/distribution.png" width="270" alt="分布図"></a><br><sub>全観測値と箱ひげ図（シミュレーション）</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/violin.py"><img src="docs/images/violin.png" width="270" alt="バイオリンプロット"></a><br><sub>中央値と四分位を示したバイオリンプロット（シミュレーション）</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="examples/gallery/paired.py"><img src="docs/images/paired.png" width="270" alt="対応のある測定の図"></a><br><sub>対応のある測定値（シミュレーション）</sub></td>
+    <td align="center"><a href="examples/gallery/spaghetti.py"><img src="docs/images/spaghetti.png" width="270" alt="スパゲッティプロット"></a><br><sub>個人ごとの推移と群平均（シミュレーション）</sub></td>
+    <td align="center"><a href="examples/gallery/histogram.py"><img src="docs/images/histogram.png" width="270" alt="ヒストグラム"></a><br><sub>重ねたヒストグラム（シミュレーション）</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="examples/gallery/grouped_bar.py"><img src="docs/images/grouped_bar.png" width="270" alt="グループ化棒グラフ"></a><br><sub>割合と Wilson 95% CI（シミュレーション）</sub></td>
+    <td align="center" colspan="2"><a href="examples/gallery/stacked_bar.py"><img src="docs/images/stacked_bar.png" width="560" alt="積み上げ棒グラフ"></a><br><sub>リッカート尺度の回答、100% 積み上げ（シミュレーション）</sub></td>
+  </tr>
+</table>
+
+### 一致度、予測モデル、オミクス
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="examples/gallery/correlation.py"><img src="docs/images/correlation.png" width="270" alt="相関図"></a><br><sub>最小二乗直線付きの相関図（シミュレーション）</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/bland_altman.py"><img src="docs/images/bland_altman.png" width="270" alt="Bland–Altman プロット"></a><br><sub>Bland–Altman による一致度（シミュレーション）</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/heatmap.py"><img src="docs/images/heatmap.png" width="270" alt="相関ヒートマップ"></a><br><sub>値を書き込んだ相関ヒートマップ（シミュレーション）</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="examples/gallery/roc.py"><img src="docs/images/roc.png" width="270" alt="ROC 曲線"></a><br><sub>ROC 曲線（シミュレーション）</sub></td>
+    <td align="center"><a href="examples/gallery/pr_curve.py"><img src="docs/images/pr_curve.png" width="270" alt="適合率–再現率曲線"></a><br><sub>適合率–再現率曲線（シミュレーション）</sub></td>
+    <td align="center"><a href="examples/gallery/calibration.py"><img src="docs/images/calibration.png" width="270" alt="キャリブレーションプロット"></a><br><sub>リスク十分位ごとのキャリブレーション（シミュレーション）</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="examples/gallery/decision_curve.py"><img src="docs/images/decision_curve.png" width="270" alt="決定曲線"></a><br><sub>決定曲線分析（シミュレーション）</sub></td>
+    <td align="center"><a href="examples/gallery/volcano.py"><img src="docs/images/volcano.png" width="270" alt="ボルケーノプロット"></a><br><sub>有意な遺伝子に名前を付けたボルケーノプロット（シミュレーション）</sub></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3"><a href="examples/gallery/manhattan.py"><img src="docs/images/manhattan.png" width="820" alt="マンハッタンプロット"></a><br><sub>マンハッタンプロット（シミュレーション）</sub></td>
+  </tr>
+</table>
+
+### マルチパネル図と模式図
+
+<table>
   <tr>
     <td align="center" colspan="3"><a href="examples/gallery/multipanel.py"><img src="docs/images/multipanel.png" width="820" alt="三パネルの図"></a><br><sub>パネル a から c までの 2 段幅の図（b と c はシミュレーション）</sub></td>
   </tr>
@@ -288,21 +365,24 @@ export_figure(fig, "output/gallery/forest_table")  # writes .pdf, .svg and .png
 `forest_table_plot` は描く前に入力を検査します。どの行も lower ≤ estimate ≤ upper を満たし、値は有限で、比の指標なら
 正でなければなりません。重みの列を加えるには `weights=` を、平均差なら `ratio=False, null=0` を渡します。
 
-### Kaplan–Meier 曲線
+### number at risk の表が付いた Kaplan–Meier 曲線
 
 `time`、`event`（イベントなら 1、打ち切りなら 0）、`arm` は同じ長さの配列です。
 
 ```python
-fig, ax = plt.subplots(figsize=(mm_to_inch(89), mm_to_inch(60)))
-kaplan_meier_plot(ax, time, event, groups=arm,
-                  colors=[colors["control"], colors["intervention"]])
+fig, (ax, ax_risk) = plt.subplots(2, 1, sharex=True, figsize=(mm_to_inch(89), mm_to_inch(80)),
+                                  gridspec_kw={"height_ratios": [4, 1]})
+pal = [colors["control"], colors["intervention"]]
+kaplan_meier_plot(ax, time, event, groups=arm, colors=pal, ci=True, censor_marks=True)
+ax.set_xticks(range(0, 37, 6))
 ax.set_xlabel("Months since randomization")
+ax.tick_params(axis="x", labelbottom=True)
+number_at_risk_table(ax_risk, time, arm, colors=pal)
 ```
 
-<img src="docs/images/kaplan_meier.png" width="420" alt="Kaplan–Meier 曲線">
+<img src="docs/images/km_risk_table.png" width="420" alt="number at risk 付きの Kaplan–Meier 曲線">
 
-スクリプト全体：[`examples/gallery/kaplan_meier.py`](examples/gallery/kaplan_meier.py)。曲線は積極限推定値を階段状に描いたものです。
-信頼帯と number at risk の表はまだありません。
+`ci=True` は各時点の 95% 信頼帯を塗ります（log(−log) スケールで Greenwood 分散を使うので、0 と 1 の間に収まります）。`censor_marks=True` は打ち切りの時点ごとに目盛りを付け、`number_at_risk_table` は上の曲線の x 目盛りごとに、まだリスクにさらされている人数を数えます。別のイベント（多くは死亡）が先に起きて、調べたいイベントが起こりえなくなる場合、1 − KM は発生率を過大に見積もります。そのときは `cumulative_incidence_plot` を使ってください。イベントのコード 0（打ち切り）、1、2 を受け取り、Aalen–Johansen 推定値を描きます。スクリプト全体：[`kaplan_meier.py`](examples/gallery/kaplan_meier.py)、[`km_risk_table.py`](examples/gallery/km_risk_table.py)、[`cumulative_incidence.py`](examples/gallery/cumulative_incidence.py)。
 
 ### ROC 曲線
 
@@ -348,15 +428,106 @@ ax.set_ylabel("Biomarker level (arbitrary units)")
 
 ### ヒートマップ
 
-相関係数なら `vmin` と `vmax` を -1 と 1 に固定してください。そうすると白が 0 を表します。
+相関係数なら `vmin` と `vmax` を -1 と 1 に固定してください。そうすると白が 0 を表します。`annotate=True` はセルごとに値を書き込み、セルの色に応じて黒か白の文字を選びます。`mask` は重複する三角形を隠します。
 
 ```python
-heatmap_plot(ax, corr, row_labels=names, col_labels=names, cmap="RdBu_r", vmin=-1, vmax=1)
+upper = np.triu(np.ones_like(corr, dtype=bool), k=1)
+heatmap_plot(ax, corr, row_labels=names, col_labels=names, cmap="RdBu_r", vmin=-1, vmax=1,
+             annotate=True, mask=upper, colorbar_label="Pearson r")
 ```
 
 <img src="docs/images/heatmap.png" width="380" alt="相関ヒートマップ">
 
 スクリプト全体：[`examples/gallery/heatmap.py`](examples/gallery/heatmap.py)。
+
+### バイアスリスク
+
+```python
+studies = ["Study A", "Study B", "Study C"]
+judgements = [                 # D1 to D5, then overall
+    ["Low", "Low", "Low", "Low", "Low", "Low"],
+    ["Low", "Some concerns", "Low", "Low", "Low", "Some concerns"],
+    ["High", "Some concerns", "Low", "Low", "Some concerns", "High"],
+]
+fig, ax = rob_traffic_light_plot(studies, judgements, tool="rob2")
+
+fig2, ax2 = plt.subplots(figsize=(mm_to_inch(150), mm_to_inch(50)))
+rob_summary_plot(ax2, judgements, tool="rob2")
+```
+
+<img src="docs/images/rob_traffic_light.png" width="560" alt="バイアスリスクの信号機図">
+
+`tool` は `"rob2"`、`"robins-i"`、`"rob1"`（初期の Cochrane ツール）、`"quadas2"` のいずれかです。ツールによって領域の名前と使える判定が決まるので、RoB 2 の表に "Serious" のような ROBINS-I の判定が入っていれば、そのまま描かずにエラーになります。大文字と小文字は区別しません。どの円にも色に加えて記号（+、−、×、!、?）が入るので、白黒で印刷しても読めます。信号機図はミリメートル単位で配置され、研究名の長さに合わせて大きさが決まります。ギャラリーの 8 試験では、右側の領域の説明を含めて幅 119 mm です。`rob_summary_plot` は同じ表を受け取り、`weights=` で研究ごとに重み（たとえばメタアナリシスでの重み）を付けられます。
+
+### 数を検査する PRISMA と CONSORT のフロー図
+
+```python
+fig, ax, problems = prisma_flow(
+    identified={"Databases": 1846, "Registers": 112},
+    removed={"Duplicate records removed": 512,
+             "Records marked as ineligible by automation tools": 0,
+             "Records removed for other reasons": 6},
+    screened=1440, excluded_screening=1302,
+    sought=138, not_retrieved=4,
+    assessed=134,
+    excluded_reports={"Not randomised": 41, "Wrong population": 22, "Wrong comparator": 17,
+                      "No usable outcome data": 15, "Duplicate publication": 9},
+    included_studies=31, included_reports=34,
+    other={"identified": {"Websites": 9, "Citation searching": 37},
+           "sought": 14, "not_retrieved": 1, "assessed": 13,
+           "excluded_reports": {"Not randomised": 6, "Wrong population": 3}},
+)
+```
+
+<img src="docs/images/prisma.png" width="100%" alt="PRISMA 2020 フロー図">
+
+`prisma_flow` は描画の前に、特定したレコード数から除いたレコード数を引くとスクリーニングしたレコード数になるかを確かめ、同じように組み入れた研究の報告まで順に検査します。スクリーニングしたレコード数を 1,441 にすると次のボックスも合わなくなり、図の代わりに次のエラーが出ます。
+
+```text
+ValueError: flow diagram counts do not add up:
+  records screened: 1,441 but 1,440 expected
+  reports sought for retrieval: 138 but 139 expected
+```
+
+`strict=False` なら図はそのまま描き、問題の一覧を返します。ボックスの大きさは文字に合わせて決まり、図が `max_width_mm`（既定は 183 mm）に収まるまで長い行を折り返します。`consort_flow` はランダム化試験について同じ検査をします。適格性を評価した数から除外した数を引くとランダム化した数になること、各群を足すとランダム化した数になること、各群で解析した数と解析から除いた数を足すと割り付けた数になることを確かめます。スクリプト全体：[`prisma.py`](examples/gallery/prisma.py)、[`consort.py`](examples/gallery/consort.py)。
+
+### ファンネルプロット
+
+```python
+funnel_plot(ax, rr, se, ratio=True, contours=True, xlabel="Risk ratio")
+```
+
+<img src="docs/images/funnel.png" width="400" alt="ファンネルプロット">
+
+比の指標では、推定値を元のスケールで、標準誤差をメタアナリシスのソフトウェアが出すとおり対数比の標準誤差で渡します。`pooled=` にはメタアナリシスで得た統合推定値を渡してください。渡さなければ逆分散の固定効果推定値を使い、`pooled_source` と一緒に返すので、三角形が何を中心にしているかを凡例に書けます。`contours=True` は、1 つの研究が P < 0.10、0.05、0.01 に届く領域を塗ります。
+
+### 予測モデル
+
+```python
+calibration_plot(ax1, outcome, predicted, bins=10)
+decision_curve_plot(ax2, outcome, {"Full model": predicted, "Simple score": weaker})
+pr_curve_plot(ax3, truth, {"Model A": score_a, "Model B": score_b})
+```
+
+<img src="docs/images/calibration.png" width="300" alt="キャリブレーションプロット"> <img src="docs/images/decision_curve.png" width="420" alt="決定曲線">
+
+キャリブレーションプロットは患者を予測リスクの十分位でまとめ、観察された割合を Wilson 95% 区間とともに示します。灰色の帯は予測リスクの分布で、Brier スコアは図の中に書かれます。決定曲線は純便益 TP/n − FP/n × pt/(1 − pt) を、全員を治療する場合、誰も治療しない場合と比べます。平均適合率（average precision）は scikit-learn と同じ定義で、スコアに同点があっても両者が一致することをテストで確かめています。
+
+### ラベルが重ならないボルケーノプロット
+
+```python
+fig = plt.figure(figsize=(mm_to_inch(89), mm_to_inch(75)))
+ax = fig.add_axes([0.14, 0.13, 0.82, 0.74])       # lay out first, then label
+out = volcano_plot(ax, log2fc, p, labels=names, fc_threshold=1.0, p_threshold=1e-4,
+                   label_top=10)
+print(out["up"], out["down"], out["skipped"])     # skipped: labels with no free spot
+```
+
+<img src="docs/images/volcano.png" width="400" alt="ボルケーノプロット">
+
+ラベルは点のまわりで最初に見つかった空きに置かれます。空きがないラベルはほかのラベルに重ねて描かず、省いて `skipped` に入れます。あとで軸を動かすと間隔が変わるので、レイアウトを決めてから呼び出してください。`manhattan_plot` は染色体が `chr10` と書かれていても `10` と書かれていても 1 から 22、X、Y、MT の順に並べ、重なる染色体名は隠します。
+
+ギャラリーのほかの図（平均のドットプロット、対応のある線、バイオリン、ヒストグラム、スパゲッティプロット、グループ化棒と積み上げ棒、相関、Bland–Altman、ウォーターフォール、スイマー、ネットワーク）も、上の関数と同じく最初に `ax`、次にデータの配列を受け取ります。ギャラリーのスクリプトはどれもそのまま動く完全なプログラムです。
 
 ### マルチパネル図
 
@@ -479,7 +650,13 @@ for width in (180, 157):
 
 | モジュール | 関数 |
 | --- | --- |
-| `evifig.plots` | `forest_plot`, `forest_table_plot`, `kaplan_meier_plot`, `roc_plot`, `longitudinal_plot`, `distribution_plot`, `heatmap_plot`, `label_panels`, `gantt_plot` |
+| `evifig.plots`（効果とレビュー） | `forest_plot`, `forest_table_plot`, `funnel_plot`, `network_plot`, `rob_traffic_light_plot`, `rob_summary_plot`, `prisma_flow`, `consort_flow` |
+| `evifig.plots`（生存時間） | `kaplan_meier_plot`, `number_at_risk_table`, `cumulative_incidence_plot`, `km_table`, `cumulative_incidence` |
+| `evifig.plots`（群の比較） | `mean_error_plot`, `distribution_plot`, `violin_plot`, `paired_plot`, `histogram_plot`, `longitudinal_plot`, `spaghetti_plot`, `grouped_bar_plot`, `stacked_bar_plot` |
+| `evifig.plots`（関連） | `correlation_plot`, `bland_altman_plot`, `heatmap_plot` |
+| `evifig.plots`（診断と予測） | `roc_plot`, `pr_curve_plot`, `calibration_plot`, `decision_curve_plot`, `pr_curve`, `calibration_table`, `net_benefit` |
+| `evifig.plots`（腫瘍学とオミクス） | `waterfall_plot`, `swimmer_plot`, `volcano_plot`, `manhattan_plot` |
+| `evifig.plots`（レイアウト） | `label_panels`, `place_labels`, `gantt_plot`, `mean_interval`, `wilson_interval` |
 | `evifig.plots`（schematic） | `mm_canvas`, `box`, `arrow`, `panel_label`, `icon`, `image_panel`, `inset_mm`, `mini_trend` |
 | `evifig.qa` | `run_qa`（最小文字サイズ、はみ出し、高さ、SVG 文字の編集可否、PDF）、`audit_final_size`、`require_final_size` |
 | `evifig.journal` | `load_profile("nature" \| "nature_medicine" \| "jama" \| "nejm" \| "generic_biomedical")` |
@@ -550,6 +727,33 @@ evifig new fig2 --journal jama --type rct    # fig2.yaml を作成
 主張の文、研究の種類、投稿先ジャーナル、パネルの `role` か `plot` のどれかが欠けていると検証で落ちます。
 `prohibited_encodings` には `truncated_y_axis`、`3d`、`rainbow_colormap`、`barplot_for_continuous_raw_data`、`red_green_only` を書けます。
 
+パネルの `plot` には、`forest`、`distribution`、`longitudinal`、`roc`、`heatmap` のほかに下の種類も書けます。`columns` は役割ごとにパネルの `source` 表のどの列を使うかを指定し、角括弧の中の役割は省略できます。`xlabel` と `ylabel` はどのパネルでも使えます。
+
+| `plot` | `columns` | その他のキー |
+| --- | --- | --- |
+| `survival` | time, event, [group] | `ci`, `censor_marks` |
+| `cumulative_incidence` | time, event, [group] | `cause` |
+| `mean_error` | group, value | `error` (`ci95`, `sd`, `sem`), `order` |
+| `violin` | group, value | `order`, `show_points` |
+| `paired` | before, after | `labels` |
+| `histogram` | value, [group] | `bins`, `density` |
+| `spaghetti` | subject, time, value, [group] | |
+| `grouped_bar` | category, group, value, [lower, upper] | |
+| `stacked_bar` | category, segment, value | `percent`, `segment_order` |
+| `correlation` | x, y | `method` (`pearson`, `spearman`) |
+| `bland_altman` | a, b | `percent` |
+| `waterfall` | value, [category] | `order` |
+| `volcano` | log2fc, p, [label] | `fc_threshold`, `p_threshold`, `label_top` |
+| `manhattan` | chrom, pos, p | `threshold`, `suggestive` |
+| `pr_curve` | truth, score | |
+| `calibration` | truth, prob | `bins`, `strategy` |
+| `decision_curve` | truth, prob | `label` |
+| `funnel` | estimate, se | `ratio`, `pooled`, `contours` |
+| `rob_summary` | judgements（列名のリスト）, [weight] | `tool`, `overall`, `domains` |
+| `network` | a, b, [k] | `edge_labels` |
+
+信号機図、スイマープロット、2 種類のフロー図は入れ子の入力を取るので、契約書ではなく Python から呼び出します。
+
 ## ジャーナルプロファイル
 
 | プロファイル | 1 段 / 2 段の幅 (mm) | 最大の高さ (mm) | 文字サイズ | 出典の状態 |
@@ -619,7 +823,7 @@ python examples/gallery/make_images.py     # docs/images の画像を作り直�
   author  = {Kang, Sung-Woo},
   title   = {{EviFig: an agent-friendly compiler for publication-quality biomedical figures}},
   year    = {2026},
-  version = {0.5.1},
+  version = {0.6.0},
   url     = {https://github.com/foreverrrree/evifig},
   license = {Apache-2.0}
 }

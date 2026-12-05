@@ -13,7 +13,11 @@ from evifig.paper import run_paper_pipeline  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 GALLERY = ["overview", "forest_table", "kaplan_meier", "roc", "longitudinal", "distribution",
-           "heatmap", "multipanel", "schematic", "gantt"]
+           "heatmap", "multipanel", "schematic", "gantt",
+           "mean_error", "paired", "violin", "histogram", "spaghetti", "grouped_bar",
+           "stacked_bar", "correlation", "bland_altman", "km_risk_table", "cumulative_incidence", "waterfall",
+           "swimmer", "volcano", "manhattan", "pr_curve", "calibration", "decision_curve",
+           "funnel", "rob_traffic_light", "rob_summary", "network", "prisma", "consort"]
 
 
 @pytest.fixture

@@ -32,3 +32,15 @@ Never invent missing data or statistics, silently modify analyses, use significa
 the dominant message, truncate axes merely to magnify effects, use 3D or rainbow colormaps,
 encode critical distinctions only by red vs green, rasterize vector text unnecessarily, or
 claim journal compliance without a current sourced profile.
+
+## Plot types
+
+A contract panel's `plot` is one of `forest`, `survival`, `cumulative_incidence`, `roc`,
+`longitudinal`, `distribution`, `heatmap`, `mean_error`, `violin`, `paired`, `histogram`,
+`spaghetti`, `grouped_bar`, `stacked_bar`, `correlation`, `bland_altman`, `waterfall`, `volcano`,
+`manhattan`, `pr_curve`, `calibration`, `decision_curve`, `funnel`, `rob_summary` or `network`.
+The README's "Figure contracts" section lists the columns each one needs. Risk-of-bias traffic
+lights, swimmer plots and PRISMA or CONSORT diagrams take nested inputs: call
+`rob_traffic_light_plot`, `swimmer_plot`, `prisma_flow` or `consort_flow` from Python, and pass
+the counts exactly as reported. If a flow diagram raises because the counts do not add up, report
+the mismatch to the user instead of changing a number.

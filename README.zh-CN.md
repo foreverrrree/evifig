@@ -8,6 +8,7 @@
 [English](README.md) | [한국어](README.ko.md) | 简体中文 | [日本語](README.ja.md)
 
 [![tests](https://github.com/foreverrrree/evifig/actions/workflows/tests.yml/badge.svg)](https://github.com/foreverrrree/evifig/actions/workflows/tests.yml)
+[![PyPI](https://img.shields.io/pypi/v/evifig.svg)](https://pypi.org/project/evifig/)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![Cite](https://img.shields.io/badge/cite-CITATION.cff-2ea44f.svg)](CITATION.cff)
@@ -28,6 +29,8 @@ EviFig 同时读取论文稿件（DOCX、PDF、TXT 或 Markdown）和放在它�
 
 EviFig 不做统计分析。正文里的数字如果在结果文件中找不到，它会报告出来，不会去改数字。
 
+同一个包里还有 32 个绘图函数，覆盖临床论文最常用的图：从带风险人数表的 Kaplan–Meier 曲线，到偏倚风险图、漏斗图、校准曲线和决策曲线、火山图，以及数字对不上就拒绝绘制的 PRISMA 和 CONSORT 流程图。
+
 上面这张流程图本身也是用 EviFig 的示意图函数画的（[examples/gallery/overview.py](examples/gallery/overview.py)），并通过了终稿尺寸检查。
 
 ## 目录
@@ -46,11 +49,16 @@ EviFig 不做统计分析。正文里的数字如果在结果文件中找不到�
 ## 安装
 
 ```bash
+pip install evifig
+evifig doctor
+```
+
+如果要修改 EviFig 本身，请从克隆的仓库安装：
+
+```bash
 git clone https://github.com/foreverrrree/evifig.git
 cd evifig
 pip install -e ".[dev]"
-
-evifig doctor
 ```
 
 需要 Python 3.10 或更高版本。`evifig doctor` 会检查七个运行依赖（matplotlib、numpy、pandas、PyYAML、
@@ -213,20 +221,90 @@ output/paper-demo/
 
 ## 示例图库
 
-点击图片可打开生成它的脚本。脚本在仓库根目录运行，输出 PDF、SVG、PNG 到 `output/gallery/`。标注*模拟数据*的图使用固定种子的随机数据，
-只用来展示版式。
+点击图片可打开生成它的脚本。脚本在仓库根目录运行，先通过终稿尺寸检查，再把 PDF、SVG、PNG 写到 `output/gallery/`。标注*模拟数据*的图使用固定种子的随机数据，标注*示例*的计数和判定是编造的，两者都只用来展示版式。
+
+### 系统综述与荟萃分析
 
 <table>
   <tr>
     <td align="center" width="33%"><a href="examples/gallery/forest_table.py"><img src="docs/images/forest_table.png" width="270" alt="带数值表的森林图"></a><br><sub>带数值表的森林图</sub></td>
-    <td align="center" width="33%"><a href="examples/gallery/kaplan_meier.py"><img src="docs/images/kaplan_meier.png" width="270" alt="Kaplan–Meier 曲线"></a><br><sub>Kaplan–Meier 曲线（模拟数据）</sub></td>
-    <td align="center" width="33%"><a href="examples/gallery/roc.py"><img src="docs/images/roc.png" width="270" alt="ROC 曲线"></a><br><sub>ROC 曲线（模拟数据）</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/funnel.py"><img src="docs/images/funnel.png" width="270" alt="漏斗图"></a><br><sub>带显著性等高线的漏斗图（模拟数据）</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/network.py"><img src="docs/images/network.png" width="270" alt="网络图"></a><br><sub>比较网络（示例）</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="examples/gallery/longitudinal.py"><img src="docs/images/longitudinal.png" width="270" alt="随时间变化的估计值"></a><br><sub>各时间点均值与 95% CI（模拟数据）</sub></td>
-    <td align="center"><a href="examples/gallery/distribution.py"><img src="docs/images/distribution.png" width="270" alt="分布图"></a><br><sub>全部观测值加箱线图（模拟数据）</sub></td>
-    <td align="center"><a href="examples/gallery/heatmap.py"><img src="docs/images/heatmap.png" width="270" alt="相关热图"></a><br><sub>相关系数热图（模拟数据）</sub></td>
+    <td align="center" colspan="3"><a href="examples/gallery/rob_traffic_light.py"><img src="docs/images/rob_traffic_light.png" width="560" alt="偏倚风险交通灯图"></a><br><sub>RoB 2 偏倚风险交通灯图（示例）</sub></td>
   </tr>
+  <tr>
+    <td align="center" colspan="3"><a href="examples/gallery/rob_summary.py"><img src="docs/images/rob_summary.png" width="640" alt="偏倚风险汇总图"></a><br><sub>各领域的偏倚风险（示例）</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3"><a href="examples/gallery/prisma.py"><img src="docs/images/prisma.png" width="820" alt="PRISMA 2020 流程图"></a><br><sub>PRISMA 2020 流程图（示例计数）</sub></td>
+  </tr>
+</table>
+
+### 临床试验与队列研究
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="examples/gallery/kaplan_meier.py"><img src="docs/images/kaplan_meier.png" width="270" alt="Kaplan–Meier 曲线"></a><br><sub>Kaplan–Meier 曲线（模拟数据）</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/km_risk_table.py"><img src="docs/images/km_risk_table.png" width="270" alt="带风险人数的 Kaplan–Meier 曲线"></a><br><sub>95% 置信带、删失标记和风险人数（模拟数据）</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/cumulative_incidence.py"><img src="docs/images/cumulative_incidence.png" width="270" alt="累积发生率"></a><br><sub>存在竞争事件时的累积发生率（模拟数据）</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="examples/gallery/waterfall.py"><img src="docs/images/waterfall.png" width="270" alt="瀑布图"></a><br><sub>按 RECIST 疗效着色的瀑布图（模拟数据）</sub></td>
+    <td align="center"><a href="examples/gallery/swimmer.py"><img src="docs/images/swimmer.png" width="270" alt="泳道图"></a><br><sub>泳道图（模拟数据）</sub></td>
+    <td align="center"><a href="examples/gallery/longitudinal.py"><img src="docs/images/longitudinal.png" width="270" alt="随时间变化的估计值"></a><br><sub>各时间点均值与 95% CI（模拟数据）</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3"><a href="examples/gallery/consort.py"><img src="docs/images/consort.png" width="640" alt="CONSORT 2010 流程图"></a><br><sub>CONSORT 2010 流程图（示例计数）</sub></td>
+  </tr>
+</table>
+
+### 连续型和分类结局
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="examples/gallery/mean_error.py"><img src="docs/images/mean_error.png" width="270" alt="带均值和置信区间的点图"></a><br><sub>全部观测值、均值和 95% CI（模拟数据）</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/distribution.py"><img src="docs/images/distribution.png" width="270" alt="分布图"></a><br><sub>全部观测值加箱线图（模拟数据）</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/violin.py"><img src="docs/images/violin.png" width="270" alt="小提琴图"></a><br><sub>标出中位数和四分位数的小提琴图（模拟数据）</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="examples/gallery/paired.py"><img src="docs/images/paired.png" width="270" alt="配对图"></a><br><sub>配对测量（模拟数据）</sub></td>
+    <td align="center"><a href="examples/gallery/spaghetti.py"><img src="docs/images/spaghetti.png" width="270" alt="意大利面图"></a><br><sub>个体轨迹与组均值（模拟数据）</sub></td>
+    <td align="center"><a href="examples/gallery/histogram.py"><img src="docs/images/histogram.png" width="270" alt="直方图"></a><br><sub>叠加的直方图（模拟数据）</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="examples/gallery/grouped_bar.py"><img src="docs/images/grouped_bar.png" width="270" alt="分组柱状图"></a><br><sub>百分比及 Wilson 95% CI（模拟数据）</sub></td>
+    <td align="center" colspan="2"><a href="examples/gallery/stacked_bar.py"><img src="docs/images/stacked_bar.png" width="560" alt="堆积柱状图"></a><br><sub>Likert 量表回答，100% 堆积（模拟数据）</sub></td>
+  </tr>
+</table>
+
+### 一致性、预测模型与组学
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="examples/gallery/correlation.py"><img src="docs/images/correlation.png" width="270" alt="相关散点图"></a><br><sub>带最小二乘拟合线的相关散点图（模拟数据）</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/bland_altman.py"><img src="docs/images/bland_altman.png" width="270" alt="Bland–Altman 图"></a><br><sub>Bland–Altman 一致性（模拟数据）</sub></td>
+    <td align="center" width="33%"><a href="examples/gallery/heatmap.py"><img src="docs/images/heatmap.png" width="270" alt="相关热图"></a><br><sub>标注数值的相关热图（模拟数据）</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="examples/gallery/roc.py"><img src="docs/images/roc.png" width="270" alt="ROC 曲线"></a><br><sub>ROC 曲线（模拟数据）</sub></td>
+    <td align="center"><a href="examples/gallery/pr_curve.py"><img src="docs/images/pr_curve.png" width="270" alt="精确率–召回率曲线"></a><br><sub>精确率–召回率曲线（模拟数据）</sub></td>
+    <td align="center"><a href="examples/gallery/calibration.py"><img src="docs/images/calibration.png" width="270" alt="校准图"></a><br><sub>按风险十分位的校准图（模拟数据）</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="examples/gallery/decision_curve.py"><img src="docs/images/decision_curve.png" width="270" alt="决策曲线"></a><br><sub>决策曲线分析（模拟数据）</sub></td>
+    <td align="center"><a href="examples/gallery/volcano.py"><img src="docs/images/volcano.png" width="270" alt="火山图"></a><br><sub>标出显著基因名的火山图（模拟数据）</sub></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3"><a href="examples/gallery/manhattan.py"><img src="docs/images/manhattan.png" width="820" alt="曼哈顿图"></a><br><sub>曼哈顿图（模拟数据）</sub></td>
+  </tr>
+</table>
+
+### 多面板图与示意图
+
+<table>
   <tr>
     <td align="center" colspan="3"><a href="examples/gallery/multipanel.py"><img src="docs/images/multipanel.png" width="820" alt="三面板图"></a><br><sub>双栏宽的 a 到 c 三面板图（b、c 为模拟数据）</sub></td>
   </tr>
@@ -279,20 +357,24 @@ export_figure(fig, "output/gallery/forest_table")  # writes .pdf, .svg and .png
 `forest_table_plot` 在绘图前先检查输入：每一行都要满足 lower ≤ estimate ≤ upper，数值必须有限，比值类指标必须为正。
 需要权重列时传入 `weights=`，均值差则传入 `ratio=False, null=0`。
 
-### Kaplan–Meier 曲线
+### 带风险人数表的 Kaplan–Meier 曲线
 
 `time`、`event`（发生事件为 1，删失为 0）和 `arm` 是等长数组。
 
 ```python
-fig, ax = plt.subplots(figsize=(mm_to_inch(89), mm_to_inch(60)))
-kaplan_meier_plot(ax, time, event, groups=arm,
-                  colors=[colors["control"], colors["intervention"]])
+fig, (ax, ax_risk) = plt.subplots(2, 1, sharex=True, figsize=(mm_to_inch(89), mm_to_inch(80)),
+                                  gridspec_kw={"height_ratios": [4, 1]})
+pal = [colors["control"], colors["intervention"]]
+kaplan_meier_plot(ax, time, event, groups=arm, colors=pal, ci=True, censor_marks=True)
+ax.set_xticks(range(0, 37, 6))
 ax.set_xlabel("Months since randomization")
+ax.tick_params(axis="x", labelbottom=True)
+number_at_risk_table(ax_risk, time, arm, colors=pal)
 ```
 
-<img src="docs/images/kaplan_meier.png" width="420" alt="Kaplan–Meier 曲线">
+<img src="docs/images/km_risk_table.png" width="420" alt="带风险人数的 Kaplan–Meier 曲线">
 
-完整脚本：[`examples/gallery/kaplan_meier.py`](examples/gallery/kaplan_meier.py)。曲线是以阶梯形式画出的乘积极限估计，目前还没有置信带和风险人数表（number at risk）。
+`ci=True` 会画出逐点 95% 置信带（在 log(−log) 尺度上使用 Greenwood 方差，所以不会超出 0 到 1），`censor_marks=True` 在每个删失时间画一个刻度，`number_at_risk_table` 统计上方曲线每个 x 刻度处仍处于风险中的人数。如果另一种事件（常见的是死亡）先发生，使所研究的事件不可能再发生，1 − KM 会高估发生率。这时请用 `cumulative_incidence_plot`：它接受事件编码 0（删失）、1、2，画出 Aalen–Johansen 估计。完整脚本：[`kaplan_meier.py`](examples/gallery/kaplan_meier.py)、[`km_risk_table.py`](examples/gallery/km_risk_table.py)、[`cumulative_incidence.py`](examples/gallery/cumulative_incidence.py)。
 
 ### ROC 曲线
 
@@ -338,15 +420,106 @@ ax.set_ylabel("Biomarker level (arbitrary units)")
 
 ### 热图
 
-画相关系数时把 `vmin` 和 `vmax` 固定为 -1 和 1，白色才代表 0。
+画相关系数时把 `vmin` 和 `vmax` 固定为 -1 和 1，白色才代表 0。`annotate=True` 会在每个格子里写出数值，并按格子颜色选用黑字或白字；`mask` 用来隐藏重复的那一半三角。
 
 ```python
-heatmap_plot(ax, corr, row_labels=names, col_labels=names, cmap="RdBu_r", vmin=-1, vmax=1)
+upper = np.triu(np.ones_like(corr, dtype=bool), k=1)
+heatmap_plot(ax, corr, row_labels=names, col_labels=names, cmap="RdBu_r", vmin=-1, vmax=1,
+             annotate=True, mask=upper, colorbar_label="Pearson r")
 ```
 
 <img src="docs/images/heatmap.png" width="380" alt="相关热图">
 
 完整脚本：[`examples/gallery/heatmap.py`](examples/gallery/heatmap.py)。
+
+### 偏倚风险
+
+```python
+studies = ["Study A", "Study B", "Study C"]
+judgements = [                 # D1 to D5, then overall
+    ["Low", "Low", "Low", "Low", "Low", "Low"],
+    ["Low", "Some concerns", "Low", "Low", "Low", "Some concerns"],
+    ["High", "Some concerns", "Low", "Low", "Some concerns", "High"],
+]
+fig, ax = rob_traffic_light_plot(studies, judgements, tool="rob2")
+
+fig2, ax2 = plt.subplots(figsize=(mm_to_inch(150), mm_to_inch(50)))
+rob_summary_plot(ax2, judgements, tool="rob2")
+```
+
+<img src="docs/images/rob_traffic_light.png" width="560" alt="偏倚风险交通灯图">
+
+`tool` 可以是 `"rob2"`、`"robins-i"`、`"rob1"`（最初的 Cochrane 工具）或 `"quadas2"`。它决定领域名称和允许的判定，所以 RoB 2 表里出现 "Serious" 这类 ROBINS-I 用语时会直接报错，而不是照样画出来。大小写不影响。每个圆圈除了颜色还带一个符号（+、−、×、!、?），黑白打印也能看懂。交通灯图按毫米排版，尺寸随研究名称的长短而定；图库里的八项试验连同右侧的领域说明宽 119 mm。`rob_summary_plot` 接受同一张表，`weights=` 可以给每项研究加权，例如用它在荟萃分析中的权重。
+
+### 会核对数字的 PRISMA 和 CONSORT 流程图
+
+```python
+fig, ax, problems = prisma_flow(
+    identified={"Databases": 1846, "Registers": 112},
+    removed={"Duplicate records removed": 512,
+             "Records marked as ineligible by automation tools": 0,
+             "Records removed for other reasons": 6},
+    screened=1440, excluded_screening=1302,
+    sought=138, not_retrieved=4,
+    assessed=134,
+    excluded_reports={"Not randomised": 41, "Wrong population": 22, "Wrong comparator": 17,
+                      "No usable outcome data": 15, "Duplicate publication": 9},
+    included_studies=31, included_reports=34,
+    other={"identified": {"Websites": 9, "Citation searching": 37},
+           "sought": 14, "not_retrieved": 1, "assessed": 13,
+           "excluded_reports": {"Not randomised": 6, "Wrong population": 3}},
+)
+```
+
+<img src="docs/images/prisma.png" width="100%" alt="PRISMA 2020 流程图">
+
+绘图之前，`prisma_flow` 会检查检索到的记录数减去移除的记录数是否等于筛选的记录数，并依次核对到纳入研究的报告。把筛选的记录数写成 1,441，下一个框也会对不上，于是得到的不是图，而是：
+
+```text
+ValueError: flow diagram counts do not add up:
+  records screened: 1,441 but 1,440 expected
+  reports sought for retrieval: 138 but 139 expected
+```
+
+`strict=False` 时照样画图，并返回问题清单。框的大小取决于其中的文字，长行会自动换行，直到整张图不超过 `max_width_mm`（默认 183 mm）。`consort_flow` 对随机试验做同样的检查：评估人数减去排除人数必须等于随机人数，各组人数相加必须等于随机人数，每组的分析人数加上排除于分析之外的人数必须等于分配人数。完整脚本：[`prisma.py`](examples/gallery/prisma.py)、[`consort.py`](examples/gallery/consort.py)。
+
+### 漏斗图
+
+```python
+funnel_plot(ax, rr, se, ratio=True, contours=True, xlabel="Risk ratio")
+```
+
+<img src="docs/images/funnel.png" width="400" alt="漏斗图">
+
+比值类指标的估计值按原始尺度给出，标准误则给对数比值的标准误，与荟萃分析软件的输出一致。`pooled=` 传入你的荟萃分析得到的合并估计。不传时使用逆方差固定效应估计，并通过 `pooled_source` 一并返回，这样图例可以说明三角形以什么为中心。`contours=True` 会给单项研究达到 P < 0.10、0.05、0.01 的区域上色。
+
+### 预测模型
+
+```python
+calibration_plot(ax1, outcome, predicted, bins=10)
+decision_curve_plot(ax2, outcome, {"Full model": predicted, "Simple score": weaker})
+pr_curve_plot(ax3, truth, {"Model A": score_a, "Model B": score_b})
+```
+
+<img src="docs/images/calibration.png" width="300" alt="校准图"> <img src="docs/images/decision_curve.png" width="420" alt="决策曲线">
+
+校准图按预测风险的十分位分组，显示观察到的比例及其 Wilson 95% 区间；灰色条带是预测风险的分布，Brier 分数写在图上。决策曲线显示净获益 TP/n − FP/n × pt/(1 − pt)，并与全部治疗、全不治疗两种策略比较。平均精确率（average precision）采用 scikit-learn 的定义，有测试检查得分并列时两者结果一致。
+
+### 标签互不重叠的火山图
+
+```python
+fig = plt.figure(figsize=(mm_to_inch(89), mm_to_inch(75)))
+ax = fig.add_axes([0.14, 0.13, 0.82, 0.74])       # lay out first, then label
+out = volcano_plot(ax, log2fc, p, labels=names, fc_threshold=1.0, p_threshold=1e-4,
+                   label_top=10)
+print(out["up"], out["down"], out["skipped"])     # skipped: labels with no free spot
+```
+
+<img src="docs/images/volcano.png" width="400" alt="火山图">
+
+每个标签放在它的点周围第一个空位上。找不到位置的标签不会压在别的标签上，而是被省略并列入 `skipped`。之后再移动坐标轴会改变间距，所以请先定好版式再调用。`manhattan_plot` 不管染色体写成 `chr10` 还是 `10`，都按 1 到 22、X、Y、MT 排序，并隐藏会重叠的染色体名。
+
+图库里的其他图（均值点图、配对连线图、小提琴图、直方图、意大利面图、分组和堆积柱状图、相关散点图、Bland–Altman 图、瀑布图、泳道图、网络图）和上面的函数一样，先接受 `ax`，再接受数据数组。每个图库脚本都是可以直接运行的完整程序。
 
 ### 多面板图
 
@@ -465,7 +638,13 @@ for width in (180, 157):
 
 | 模块 | 函数 |
 | --- | --- |
-| `evifig.plots` | `forest_plot`, `forest_table_plot`, `kaplan_meier_plot`, `roc_plot`, `longitudinal_plot`, `distribution_plot`, `heatmap_plot`, `label_panels`, `gantt_plot` |
+| `evifig.plots`（效应与综述） | `forest_plot`, `forest_table_plot`, `funnel_plot`, `network_plot`, `rob_traffic_light_plot`, `rob_summary_plot`, `prisma_flow`, `consort_flow` |
+| `evifig.plots`（生存分析） | `kaplan_meier_plot`, `number_at_risk_table`, `cumulative_incidence_plot`, `km_table`, `cumulative_incidence` |
+| `evifig.plots`（组间比较） | `mean_error_plot`, `distribution_plot`, `violin_plot`, `paired_plot`, `histogram_plot`, `longitudinal_plot`, `spaghetti_plot`, `grouped_bar_plot`, `stacked_bar_plot` |
+| `evifig.plots`（关联） | `correlation_plot`, `bland_altman_plot`, `heatmap_plot` |
+| `evifig.plots`（诊断与预测） | `roc_plot`, `pr_curve_plot`, `calibration_plot`, `decision_curve_plot`, `pr_curve`, `calibration_table`, `net_benefit` |
+| `evifig.plots`（肿瘤学与组学） | `waterfall_plot`, `swimmer_plot`, `volcano_plot`, `manhattan_plot` |
+| `evifig.plots`（排版） | `label_panels`, `place_labels`, `gantt_plot`, `mean_interval`, `wilson_interval` |
 | `evifig.plots`（示意图） | `mm_canvas`, `box`, `arrow`, `panel_label`, `icon`, `image_panel`, `inset_mm`, `mini_trend` |
 | `evifig.qa` | `run_qa`（最小字号、裁切、高度、SVG 文字可编辑、PDF），`audit_final_size`，`require_final_size` |
 | `evifig.journal` | `load_profile("nature" \| "nature_medicine" \| "jama" \| "nejm" \| "generic_biomedical")` |
@@ -536,6 +715,33 @@ evifig new fig2 --journal jama --type rct    # 生成 fig2.yaml
 缺少结论陈述、研究类型、目标期刊，或者某个面板缺少 `role`、`plot` 时，校验失败。`prohibited_encodings` 可用的值有
 `truncated_y_axis`、`3d`、`rainbow_colormap`、`barplot_for_continuous_raw_data`、`red_green_only`。
 
+除了 `forest`、`distribution`、`longitudinal`、`roc`、`heatmap`，面板的 `plot` 还可以是下表中的类型。`columns` 把每个角色对应到面板 `source` 表中的一列，方括号里的角色可以省略。`xlabel` 和 `ylabel` 对所有面板都有效。
+
+| `plot` | `columns` | 其他键 |
+| --- | --- | --- |
+| `survival` | time, event, [group] | `ci`, `censor_marks` |
+| `cumulative_incidence` | time, event, [group] | `cause` |
+| `mean_error` | group, value | `error` (`ci95`, `sd`, `sem`), `order` |
+| `violin` | group, value | `order`, `show_points` |
+| `paired` | before, after | `labels` |
+| `histogram` | value, [group] | `bins`, `density` |
+| `spaghetti` | subject, time, value, [group] | |
+| `grouped_bar` | category, group, value, [lower, upper] | |
+| `stacked_bar` | category, segment, value | `percent`, `segment_order` |
+| `correlation` | x, y | `method` (`pearson`, `spearman`) |
+| `bland_altman` | a, b | `percent` |
+| `waterfall` | value, [category] | `order` |
+| `volcano` | log2fc, p, [label] | `fc_threshold`, `p_threshold`, `label_top` |
+| `manhattan` | chrom, pos, p | `threshold`, `suggestive` |
+| `pr_curve` | truth, score | |
+| `calibration` | truth, prob | `bins`, `strategy` |
+| `decision_curve` | truth, prob | `label` |
+| `funnel` | estimate, se | `ratio`, `pooled`, `contours` |
+| `rob_summary` | judgements（列名列表）, [weight] | `tool`, `overall`, `domains` |
+| `network` | a, b, [k] | `edge_labels` |
+
+交通灯图、泳道图和两种流程图需要嵌套的输入，所以要从 Python 调用，不能写进契约。
+
 ## 期刊配置
 
 | 配置 | 单栏 / 双栏宽度 (mm) | 最大高度 (mm) | 字号 | 来源状态 |
@@ -602,7 +808,7 @@ python examples/gallery/make_images.py     # 重新生成 docs/images 中的图�
   author  = {Kang, Sung-Woo},
   title   = {{EviFig: an agent-friendly compiler for publication-quality biomedical figures}},
   year    = {2026},
-  version = {0.5.1},
+  version = {0.6.0},
   url     = {https://github.com/foreverrrree/evifig},
   license = {Apache-2.0}
 }

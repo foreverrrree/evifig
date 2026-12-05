@@ -5,17 +5,18 @@
 Publication figures compiled from a biomedical manuscript and its result files,
 with each reported estimate traced to a source row.
 
-English | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
+English | [한국어](https://github.com/foreverrrree/evifig/blob/main/README.ko.md) | [简体中文](https://github.com/foreverrrree/evifig/blob/main/README.zh-CN.md) | [日本語](https://github.com/foreverrrree/evifig/blob/main/README.ja.md)
 
 [![tests](https://github.com/foreverrrree/evifig/actions/workflows/tests.yml/badge.svg)](https://github.com/foreverrrree/evifig/actions/workflows/tests.yml)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
-[![Cite](https://img.shields.io/badge/cite-CITATION.cff-2ea44f.svg)](CITATION.cff)
+[![PyPI](https://img.shields.io/pypi/v/evifig.svg)](https://pypi.org/project/evifig/)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/foreverrrree/evifig/blob/main/LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://github.com/foreverrrree/evifig/blob/main/pyproject.toml)
+[![Cite](https://img.shields.io/badge/cite-CITATION.cff-2ea44f.svg)](https://github.com/foreverrrree/evifig/blob/main/CITATION.cff)
 
 </div>
 
 <p align="center">
-  <img src="docs/images/overview.png" width="100%" alt="EviFig pipeline: the manuscript and result files are read, reported estimates are cross-checked against source rows, a figure contract is written, the figure is rendered to PDF, SVG and PNG, QA runs, and everything goes to review.">
+  <img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/overview.png" width="100%" alt="EviFig pipeline: the manuscript and result files are read, reported estimates are cross-checked against source rows, a figure contract is written, the figure is rendered to PDF, SVG and PNG, QA runs, and everything goes to review.">
 </p>
 
 EviFig reads a manuscript (DOCX, PDF, TXT or Markdown) together with the result tables that sit
@@ -29,8 +30,12 @@ timelines that grant applications ask for.
 It does not run your statistics. When a number in the text cannot be found in your result files,
 EviFig reports it and leaves it alone.
 
+The same package has 32 plot functions for the figures clinical papers use most, from Kaplan–Meier
+curves with numbers at risk to risk-of-bias plots, funnel plots, calibration and decision curves,
+volcano plots, and PRISMA and CONSORT diagrams that refuse to draw counts that do not add up.
+
 The diagram above was drawn with EviFig's own schematic functions
-([examples/gallery/overview.py](examples/gallery/overview.py)) and passed its final-size audit.
+([examples/gallery/overview.py](https://github.com/foreverrrree/evifig/blob/main/examples/gallery/overview.py)) and passed its final-size audit.
 
 ## Contents
 
@@ -48,11 +53,16 @@ The diagram above was drawn with EviFig's own schematic functions
 ## Installation
 
 ```bash
+pip install evifig
+evifig doctor
+```
+
+To work on EviFig itself, install from a clone:
+
+```bash
 git clone https://github.com/foreverrrree/evifig.git
 cd evifig
 pip install -e ".[dev]"
-
-evifig doctor
 ```
 
 EviFig needs Python 3.10 or newer. `evifig doctor` checks the seven runtime dependencies
@@ -84,7 +94,7 @@ That is the default workflow, and you do not write any YAML for it. EviFig will:
 
 ### Worked example
 
-[`examples/paper/`](examples/paper) holds a fictional manuscript and one result table. The
+[`examples/paper/`](https://github.com/foreverrrree/evifig/tree/main/examples/paper) holds a fictional manuscript and one result table. The
 manuscript reports three risk ratios. One upper confidence limit was mistyped on purpose: the
 text says 2.64, the table says 2.46.
 
@@ -122,7 +132,7 @@ It prints a summary (shortened here):
 | RR 1.72, 95% CI 1.20–2.64 | `NOT_FOUND` | none (the table has 1.20–2.46) |
 
 <p align="center">
-  <img src="docs/images/paper_fig_auto_01.png" width="380" alt="Forest plot generated automatically from subgroup_effects.csv">
+  <img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/paper_fig_auto_01.png" width="380" alt="Forest plot generated automatically from subgroup_effects.csv">
 </p>
 
 The figure above is `fig_auto_01.png`, drawn from the table rather than from the text, so it shows
@@ -188,7 +198,7 @@ EviFig looks for `RR`, `OR`, `HR`, `MD`, `SMD` or `AUC`, a number, and optionall
 `95% CI a–b` (a hyphen, en dash, em dash, `to` or comma between the limits). It reads only the
 Results section, which starts at a `Results` heading and stops at `Discussion` or `Conclusion`.
 The heading can be a line holding just the word, a Markdown heading such as `## Results`, or a line
-underlined with dashes as in [`examples/paper/manuscript.md`](examples/paper/manuscript.md). If
+underlined with dashes as in [`examples/paper/manuscript.md`](https://github.com/foreverrrree/evifig/blob/main/examples/paper/manuscript.md). If
 there is no such heading, the whole text is scanned.
 
 An estimate is `MATCHED` when exactly one row in a column for the same measure has the same
@@ -223,29 +233,101 @@ output/paper-demo/
 
 ## Gallery
 
-Each image links to the script that drew it. Scripts run from the repository root and write PDF,
-SVG and PNG to `output/gallery/`. Panels marked *simulated* use seeded random data and show
-layout only.
+Each image links to the script that drew it. Scripts run from the repository root, write PDF, SVG
+and PNG to `output/gallery/`, and pass the final-size audit before they save anything. Panels
+marked *simulated* use seeded random data; *illustrative* counts and judgements are made up. Both
+show layout only.
+
+### Systematic reviews and meta-analyses
 
 <table>
   <tr>
-    <td align="center" width="33%"><a href="examples/gallery/forest_table.py"><img src="docs/images/forest_table.png" width="270" alt="Forest plot with table"></a><br><sub>Forest plot with table</sub></td>
-    <td align="center" width="33%"><a href="examples/gallery/kaplan_meier.py"><img src="docs/images/kaplan_meier.png" width="270" alt="Kaplan–Meier curves"></a><br><sub>Kaplan–Meier curves (simulated)</sub></td>
-    <td align="center" width="33%"><a href="examples/gallery/roc.py"><img src="docs/images/roc.png" width="270" alt="ROC curve"></a><br><sub>ROC curve (simulated)</sub></td>
+    <td align="center" width="33%"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/forest_table.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/forest_table.png" width="270" alt="Forest plot with table"></a><br><sub>Forest plot with table</sub></td>
+    <td align="center" width="33%"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/funnel.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/funnel.png" width="270" alt="Funnel plot"></a><br><sub>Contour-enhanced funnel plot (simulated)</sub></td>
+    <td align="center" width="33%"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/network.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/network.png" width="270" alt="Network plot"></a><br><sub>Network of comparisons (illustrative)</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="examples/gallery/longitudinal.py"><img src="docs/images/longitudinal.png" width="270" alt="Longitudinal estimates"></a><br><sub>Means with 95% CI over time (simulated)</sub></td>
-    <td align="center"><a href="examples/gallery/distribution.py"><img src="docs/images/distribution.png" width="270" alt="Distribution plot"></a><br><sub>Every observation plus box plot (simulated)</sub></td>
-    <td align="center"><a href="examples/gallery/heatmap.py"><img src="docs/images/heatmap.png" width="270" alt="Correlation heatmap"></a><br><sub>Correlation heatmap (simulated)</sub></td>
+    <td align="center" colspan="3"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/rob_traffic_light.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/rob_traffic_light.png" width="560" alt="Risk-of-bias traffic light"></a><br><sub>Risk of bias, RoB 2 traffic light (illustrative)</sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="3"><a href="examples/gallery/multipanel.py"><img src="docs/images/multipanel.png" width="820" alt="Three-panel figure"></a><br><sub>Double-column figure with panels a to c (b and c simulated)</sub></td>
+    <td align="center" colspan="3"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/rob_summary.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/rob_summary.png" width="640" alt="Risk-of-bias summary"></a><br><sub>Risk of bias by domain (illustrative)</sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="3"><a href="examples/gallery/schematic.py"><img src="docs/images/schematic.png" width="820" alt="Protocol schematic"></a><br><sub>Protocol schematic in millimetres</sub></td>
+    <td align="center" colspan="3"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/prisma.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/prisma.png" width="820" alt="PRISMA 2020 flow diagram"></a><br><sub>PRISMA 2020 flow diagram (illustrative counts)</sub></td>
+  </tr>
+</table>
+
+### Trials and cohorts
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/kaplan_meier.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/kaplan_meier.png" width="270" alt="Kaplan–Meier curves"></a><br><sub>Kaplan–Meier curves (simulated)</sub></td>
+    <td align="center" width="33%"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/km_risk_table.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/km_risk_table.png" width="270" alt="Kaplan–Meier with numbers at risk"></a><br><sub>With 95% bands, censoring and numbers at risk (simulated)</sub></td>
+    <td align="center" width="33%"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/cumulative_incidence.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/cumulative_incidence.png" width="270" alt="Cumulative incidence"></a><br><sub>Cumulative incidence with a competing event (simulated)</sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="3"><a href="examples/gallery/gantt.py"><img src="docs/images/gantt.png" width="640" alt="Project timeline"></a><br><sub>Project timeline</sub></td>
+    <td align="center"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/waterfall.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/waterfall.png" width="270" alt="Waterfall plot"></a><br><sub>Waterfall plot by RECIST response (simulated)</sub></td>
+    <td align="center"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/swimmer.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/swimmer.png" width="270" alt="Swimmer plot"></a><br><sub>Swimmer plot (simulated)</sub></td>
+    <td align="center"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/longitudinal.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/longitudinal.png" width="270" alt="Longitudinal estimates"></a><br><sub>Means with 95% CI over time (simulated)</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/consort.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/consort.png" width="640" alt="CONSORT 2010 flow diagram"></a><br><sub>CONSORT 2010 flow diagram (illustrative counts)</sub></td>
+  </tr>
+</table>
+
+### Continuous and categorical outcomes
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/mean_error.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/mean_error.png" width="270" alt="Dot plot with mean and CI"></a><br><sub>Every observation, mean and 95% CI (simulated)</sub></td>
+    <td align="center" width="33%"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/distribution.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/distribution.png" width="270" alt="Distribution plot"></a><br><sub>Every observation plus box plot (simulated)</sub></td>
+    <td align="center" width="33%"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/violin.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/violin.png" width="270" alt="Violin plot"></a><br><sub>Violins with median and quartiles (simulated)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/paired.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/paired.png" width="270" alt="Paired plot"></a><br><sub>Paired measurements (simulated)</sub></td>
+    <td align="center"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/spaghetti.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/spaghetti.png" width="270" alt="Spaghetti plot"></a><br><sub>Individual trajectories and arm means (simulated)</sub></td>
+    <td align="center"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/histogram.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/histogram.png" width="270" alt="Histogram"></a><br><sub>Overlaid histograms (simulated)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/grouped_bar.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/grouped_bar.png" width="270" alt="Grouped bar chart"></a><br><sub>Percentages with Wilson 95% CIs (simulated)</sub></td>
+    <td align="center" colspan="2"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/stacked_bar.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/stacked_bar.png" width="560" alt="Stacked bar chart"></a><br><sub>Likert responses, 100% stacked (simulated)</sub></td>
+  </tr>
+</table>
+
+### Agreement, prediction and omics
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/correlation.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/correlation.png" width="270" alt="Correlation plot"></a><br><sub>Correlation with least-squares line (simulated)</sub></td>
+    <td align="center" width="33%"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/bland_altman.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/bland_altman.png" width="270" alt="Bland–Altman plot"></a><br><sub>Bland–Altman agreement (simulated)</sub></td>
+    <td align="center" width="33%"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/heatmap.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/heatmap.png" width="270" alt="Correlation heatmap"></a><br><sub>Correlation heatmap with values (simulated)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/roc.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/roc.png" width="270" alt="ROC curve"></a><br><sub>ROC curve (simulated)</sub></td>
+    <td align="center"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/pr_curve.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/pr_curve.png" width="270" alt="Precision–recall curve"></a><br><sub>Precision–recall curves (simulated)</sub></td>
+    <td align="center"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/calibration.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/calibration.png" width="270" alt="Calibration plot"></a><br><sub>Calibration by risk decile (simulated)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/decision_curve.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/decision_curve.png" width="270" alt="Decision curve"></a><br><sub>Decision curve analysis (simulated)</sub></td>
+    <td align="center"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/volcano.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/volcano.png" width="270" alt="Volcano plot"></a><br><sub>Volcano plot with named hits (simulated)</sub></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/manhattan.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/manhattan.png" width="820" alt="Manhattan plot"></a><br><sub>Manhattan plot (simulated)</sub></td>
+  </tr>
+</table>
+
+### Multi-panel figures and diagrams
+
+<table>
+  <tr>
+    <td align="center" colspan="3"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/multipanel.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/multipanel.png" width="820" alt="Three-panel figure"></a><br><sub>Double-column figure with panels a to c (b and c simulated)</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/schematic.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/schematic.png" width="820" alt="Protocol schematic"></a><br><sub>Protocol schematic in millimetres</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3"><a href="https://github.com/foreverrrree/evifig/blob/main/examples/gallery/gantt.py"><img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/gantt.png" width="640" alt="Project timeline"></a><br><sub>Project timeline</sub></td>
   </tr>
 </table>
 
@@ -263,7 +345,7 @@ colors = apply_style(load_profile("nature"))   # returns the semantic palette
 
 ### Forest plot with a results table
 
-The data are [`examples/demo/results.csv`](examples/demo/results.csv), a four-column table
+The data are [`examples/demo/results.csv`](https://github.com/foreverrrree/evifig/blob/main/examples/demo/results.csv), a four-column table
 (`label`, `estimate`, `lower`, `upper`). This is the whole script.
 
 ```python
@@ -287,27 +369,37 @@ require_final_size(fig)  # raises on text below 5 pt, clipping or overlaps
 export_figure(fig, "output/gallery/forest_table")  # writes .pdf, .svg and .png
 ```
 
-<img src="docs/images/forest_table.png" width="560" alt="Forest plot with table">
+<img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/forest_table.png" width="560" alt="Forest plot with table">
 
 `forest_table_plot` validates its input before drawing: every row must satisfy
 lower ≤ estimate ≤ upper, values must be finite, and ratio measures must be positive. Pass
 `weights=` to add a weight column, or `ratio=False, null=0` for mean differences.
 
-### Kaplan–Meier curves
+### Kaplan–Meier curves with numbers at risk
 
 `time`, `event` (1 for an event, 0 for censoring) and `arm` are arrays of equal length.
 
 ```python
-fig, ax = plt.subplots(figsize=(mm_to_inch(89), mm_to_inch(60)))
-kaplan_meier_plot(ax, time, event, groups=arm,
-                  colors=[colors["control"], colors["intervention"]])
+fig, (ax, ax_risk) = plt.subplots(2, 1, sharex=True, figsize=(mm_to_inch(89), mm_to_inch(80)),
+                                  gridspec_kw={"height_ratios": [4, 1]})
+pal = [colors["control"], colors["intervention"]]
+kaplan_meier_plot(ax, time, event, groups=arm, colors=pal, ci=True, censor_marks=True)
+ax.set_xticks(range(0, 37, 6))
 ax.set_xlabel("Months since randomization")
+ax.tick_params(axis="x", labelbottom=True)
+number_at_risk_table(ax_risk, time, arm, colors=pal)
 ```
 
-<img src="docs/images/kaplan_meier.png" width="420" alt="Kaplan–Meier curves">
+<img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/km_risk_table.png" width="420" alt="Kaplan–Meier curves with numbers at risk">
 
-Full script: [`examples/gallery/kaplan_meier.py`](examples/gallery/kaplan_meier.py). The curve is
-the product-limit estimate drawn as steps; there are no confidence bands or number-at-risk table yet.
+`ci=True` shades the pointwise 95% band (Greenwood variance on the log(−log) scale, which keeps it
+between 0 and 1), `censor_marks=True` ticks each censoring time, and `number_at_risk_table` counts
+who is still at risk at each x tick of the curves above it. When another event, often death, stops
+the one you study from happening, 1 − KM overstates the incidence. Use `cumulative_incidence_plot`
+then: it takes event codes 0 (censored), 1, 2 and draws the Aalen–Johansen estimate.
+Full scripts: [`kaplan_meier.py`](https://github.com/foreverrrree/evifig/blob/main/examples/gallery/kaplan_meier.py),
+[`km_risk_table.py`](https://github.com/foreverrrree/evifig/blob/main/examples/gallery/km_risk_table.py),
+[`cumulative_incidence.py`](https://github.com/foreverrrree/evifig/blob/main/examples/gallery/cumulative_incidence.py).
 
 ### ROC curve
 
@@ -315,10 +407,10 @@ the product-limit estimate drawn as steps; there are no confidence bands or numb
 ax, auc = roc_plot(ax, truth, score, color=colors["intervention"])   # truth is 0 or 1
 ```
 
-<img src="docs/images/roc.png" width="280" alt="ROC curve">
+<img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/roc.png" width="280" alt="ROC curve">
 
 `roc_plot` returns the axes and the trapezoidal AUC, and writes the AUC into the legend.
-Full script: [`examples/gallery/roc.py`](examples/gallery/roc.py).
+Full script: [`examples/gallery/roc.py`](https://github.com/foreverrrree/evifig/blob/main/examples/gallery/roc.py).
 
 ### Estimates over time
 
@@ -333,9 +425,9 @@ ax.set(xlabel="Week", ylabel="Symptom score, mean (95% CI)", xticks=weeks)
 ax.legend(frameon=False)
 ```
 
-<img src="docs/images/longitudinal.png" width="420" alt="Longitudinal estimates">
+<img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/longitudinal.png" width="420" alt="Longitudinal estimates">
 
-Full script: [`examples/gallery/longitudinal.py`](examples/gallery/longitudinal.py).
+Full script: [`examples/gallery/longitudinal.py`](https://github.com/foreverrrree/evifig/blob/main/examples/gallery/longitudinal.py).
 
 ### Distributions
 
@@ -348,21 +440,139 @@ distribution_plot(ax, groups, values,
 ax.set_ylabel("Biomarker level (arbitrary units)")
 ```
 
-<img src="docs/images/distribution.png" width="340" alt="Distribution plot">
+<img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/distribution.png" width="340" alt="Distribution plot">
 
-Full script: [`examples/gallery/distribution.py`](examples/gallery/distribution.py).
+Full script: [`examples/gallery/distribution.py`](https://github.com/foreverrrree/evifig/blob/main/examples/gallery/distribution.py).
 
 ### Heatmap
 
-Fix `vmin` and `vmax` for correlations, so that white means zero.
+Fix `vmin` and `vmax` for correlations, so that white means zero. `annotate=True` writes each value
+in its cell, in black or white depending on the cell colour, and `mask` hides the repeated triangle.
 
 ```python
-heatmap_plot(ax, corr, row_labels=names, col_labels=names, cmap="RdBu_r", vmin=-1, vmax=1)
+upper = np.triu(np.ones_like(corr, dtype=bool), k=1)
+heatmap_plot(ax, corr, row_labels=names, col_labels=names, cmap="RdBu_r", vmin=-1, vmax=1,
+             annotate=True, mask=upper, colorbar_label="Pearson r")
 ```
 
-<img src="docs/images/heatmap.png" width="380" alt="Correlation heatmap">
+<img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/heatmap.png" width="380" alt="Correlation heatmap">
 
-Full script: [`examples/gallery/heatmap.py`](examples/gallery/heatmap.py).
+Full script: [`examples/gallery/heatmap.py`](https://github.com/foreverrrree/evifig/blob/main/examples/gallery/heatmap.py).
+
+### Risk of bias
+
+```python
+studies = ["Study A", "Study B", "Study C"]
+judgements = [                 # D1 to D5, then overall
+    ["Low", "Low", "Low", "Low", "Low", "Low"],
+    ["Low", "Some concerns", "Low", "Low", "Low", "Some concerns"],
+    ["High", "Some concerns", "Low", "Low", "Some concerns", "High"],
+]
+fig, ax = rob_traffic_light_plot(studies, judgements, tool="rob2")
+
+fig2, ax2 = plt.subplots(figsize=(mm_to_inch(150), mm_to_inch(50)))
+rob_summary_plot(ax2, judgements, tool="rob2")
+```
+
+<img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/rob_traffic_light.png" width="560" alt="Risk-of-bias traffic light">
+
+`tool` is `"rob2"`, `"robins-i"`, `"rob1"` (the original Cochrane tool) or `"quadas2"`. It fixes
+the domain names and the judgements allowed, so a ROBINS-I word such as "Serious" in a RoB 2 table
+raises an error instead of being drawn. Case does not matter. Every circle carries a symbol (+, −,
+×, !, ?) as well as a colour, so the plot still reads in greyscale. The traffic light is laid out
+in millimetres and sizes itself to the study names; with the domain key on the right it is 119 mm
+wide for the eight trials in the gallery. `rob_summary_plot` takes the same table, and `weights=`
+weights each study, for example by its meta-analysis weight.
+
+### PRISMA and CONSORT diagrams that check their numbers
+
+```python
+fig, ax, problems = prisma_flow(
+    identified={"Databases": 1846, "Registers": 112},
+    removed={"Duplicate records removed": 512,
+             "Records marked as ineligible by automation tools": 0,
+             "Records removed for other reasons": 6},
+    screened=1440, excluded_screening=1302,
+    sought=138, not_retrieved=4,
+    assessed=134,
+    excluded_reports={"Not randomised": 41, "Wrong population": 22, "Wrong comparator": 17,
+                      "No usable outcome data": 15, "Duplicate publication": 9},
+    included_studies=31, included_reports=34,
+    other={"identified": {"Websites": 9, "Citation searching": 37},
+           "sought": 14, "not_retrieved": 1, "assessed": 13,
+           "excluded_reports": {"Not randomised": 6, "Wrong population": 3}},
+)
+```
+
+<img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/prisma.png" width="100%" alt="PRISMA 2020 flow diagram">
+
+Before drawing, `prisma_flow` checks that records identified minus records removed equals records
+screened, and so on down to the reports of included studies. Type 1,441 for records screened and
+the next box stops adding up too, so you get this instead of a figure:
+
+```text
+ValueError: flow diagram counts do not add up:
+  records screened: 1,441 but 1,440 expected
+  reports sought for retrieval: 138 but 139 expected
+```
+
+`strict=False` draws the diagram anyway and returns the problems. Boxes take their size from their
+text, and long lines wrap until the diagram fits `max_width_mm` (183 mm by default). `consort_flow`
+does the same for a randomised trial: assessed minus excluded must equal randomised, the arms must
+add up to the number randomised, and in each arm analysed plus excluded from analysis must equal
+allocated. Full scripts: [`prisma.py`](https://github.com/foreverrrree/evifig/blob/main/examples/gallery/prisma.py),
+[`consort.py`](https://github.com/foreverrrree/evifig/blob/main/examples/gallery/consort.py).
+
+### Funnel plot
+
+```python
+funnel_plot(ax, rr, se, ratio=True, contours=True, xlabel="Risk ratio")
+```
+
+<img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/funnel.png" width="400" alt="Funnel plot">
+
+For ratio measures give the estimates on their own scale and the standard errors of the log ratio,
+as meta-analysis software reports them. Pass `pooled=` with the estimate from your meta-analysis.
+Without it, the inverse-variance fixed-effect estimate is used and returned with
+`pooled_source`, so the legend can say what the triangle is centred on. `contours=True` shades
+where a single study would reach P < 0.10, 0.05 and 0.01.
+
+### Prediction models
+
+```python
+calibration_plot(ax1, outcome, predicted, bins=10)
+decision_curve_plot(ax2, outcome, {"Full model": predicted, "Simple score": weaker})
+pr_curve_plot(ax3, truth, {"Model A": score_a, "Model B": score_b})
+```
+
+<img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/calibration.png" width="300" alt="Calibration plot"> <img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/decision_curve.png" width="420" alt="Decision curve">
+
+The calibration plot groups patients by risk decile and shows the observed proportion with a
+Wilson 95% interval; the grey strip is the spread of predicted risks, and the Brier score is
+printed on the plot. The decision curve shows net benefit, TP/n − FP/n × pt/(1 − pt), against
+treating everyone and treating no one. Average precision uses the scikit-learn definition, and a
+test checks that the two agree when scores are tied.
+
+### Volcano plot with labels that do not collide
+
+```python
+fig = plt.figure(figsize=(mm_to_inch(89), mm_to_inch(75)))
+ax = fig.add_axes([0.14, 0.13, 0.82, 0.74])       # lay out first, then label
+out = volcano_plot(ax, log2fc, p, labels=names, fc_threshold=1.0, p_threshold=1e-4,
+                   label_top=10)
+print(out["up"], out["down"], out["skipped"])     # skipped: labels with no free spot
+```
+
+<img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/volcano.png" width="400" alt="Volcano plot">
+
+Each label goes to the first free spot around its point. A label with no room is left out and
+listed in `skipped`, never drawn over another one. Fix the layout before calling, because moving
+the axes afterwards changes the spacing. `manhattan_plot` orders chromosomes 1 to 22, X, Y, MT
+whether they are written `chr10` or `10`, and hides chromosome names that would overlap.
+
+The other plots in the gallery (dot plots of means, paired lines, violins, histograms, spaghetti
+plots, grouped and stacked bars, correlation, Bland–Altman, waterfall, swimmer, network) take an
+`ax` first and data arrays after, like the ones above. Each gallery script is a complete program.
 
 ### Multi-panel figure
 
@@ -389,9 +599,9 @@ report = run_qa(fig=fig, profile=profile, svg_path=outputs["svg"], pdf_path=outp
 print(report["overall_status"])   # PASS
 ```
 
-<img src="docs/images/multipanel.png" width="100%" alt="Three-panel figure">
+<img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/multipanel.png" width="100%" alt="Three-panel figure">
 
-Full script: [`examples/gallery/multipanel.py`](examples/gallery/multipanel.py).
+Full script: [`examples/gallery/multipanel.py`](https://github.com/foreverrrree/evifig/blob/main/examples/gallery/multipanel.py).
 
 ### Protocol schematic, checked at the width it will be printed
 
@@ -428,11 +638,11 @@ report = require_final_size(fig, placed_width_mm=157)
 print(report["status"], report["min_effective_pt"], "pt at 157 mm")   # PASS 5.23 pt at 157 mm
 ```
 
-<img src="docs/images/schematic.png" width="100%" alt="Protocol schematic">
+<img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/schematic.png" width="100%" alt="Protocol schematic">
 
 `box` remembers the text it holds, so the audit fails if a label spills out of its box.
 `mini_trend` draws a hypothesis sketch with no y scale, so it implies no values.
-Full script: [`examples/gallery/schematic.py`](examples/gallery/schematic.py).
+Full script: [`examples/gallery/schematic.py`](https://github.com/foreverrrree/evifig/blob/main/examples/gallery/schematic.py).
 
 ### Project timeline
 
@@ -449,15 +659,15 @@ gantt_plot(ax, tasks, n_periods=6, groups=["Year 1", "Year 2", "Year 3"],
            milestones=[(1, "Approval"), (4, "Last visit"), (6, "Final report")])
 ```
 
-<img src="docs/images/gantt.png" width="100%" alt="Project timeline">
+<img src="https://raw.githubusercontent.com/foreverrrree/evifig/main/docs/images/gantt.png" width="100%" alt="Project timeline">
 
 Periods here are half-years. Grid lines stay in the header so no stroke crosses bar text, and text
 on a bar turns white only when white passes a 4.5:1 contrast check against the bar colour.
-Full script: [`examples/gallery/gantt.py`](examples/gallery/gantt.py).
+Full script: [`examples/gallery/gantt.py`](https://github.com/foreverrrree/evifig/blob/main/examples/gallery/gantt.py).
 
 ### What the final-size audit reports
 
-[`examples/gallery/final_size_qa.py`](examples/gallery/final_size_qa.py) builds a figure with two
+[`examples/gallery/final_size_qa.py`](https://github.com/foreverrrree/evifig/blob/main/examples/gallery/final_size_qa.py) builds a figure with two
 problems: 5.5 pt text that will be printed at 157 mm, and a label too long for its box.
 
 ```python
@@ -486,8 +696,14 @@ icons touching text, and warns when a figure uses more than six distinct hues.
 
 | Module | Functions |
 | --- | --- |
-| `evifig.plots` | `forest_plot`, `forest_table_plot`, `kaplan_meier_plot`, `roc_plot`, `longitudinal_plot`, `distribution_plot`, `heatmap_plot`, `label_panels`, `gantt_plot` |
-| `evifig.plots` (schematic) | `mm_canvas`, `box`, `arrow`, `panel_label`, `icon`, `image_panel`, `inset_mm`, `mini_trend` |
+| `evifig.plots`, effects and reviews | `forest_plot`, `forest_table_plot`, `funnel_plot`, `network_plot`, `rob_traffic_light_plot`, `rob_summary_plot`, `prisma_flow`, `consort_flow` |
+| `evifig.plots`, time to event | `kaplan_meier_plot`, `number_at_risk_table`, `cumulative_incidence_plot`, `km_table`, `cumulative_incidence` |
+| `evifig.plots`, groups | `mean_error_plot`, `distribution_plot`, `violin_plot`, `paired_plot`, `histogram_plot`, `longitudinal_plot`, `spaghetti_plot`, `grouped_bar_plot`, `stacked_bar_plot` |
+| `evifig.plots`, association | `correlation_plot`, `bland_altman_plot`, `heatmap_plot` |
+| `evifig.plots`, diagnosis and prediction | `roc_plot`, `pr_curve_plot`, `calibration_plot`, `decision_curve_plot`, `pr_curve`, `calibration_table`, `net_benefit` |
+| `evifig.plots`, oncology and omics | `waterfall_plot`, `swimmer_plot`, `volcano_plot`, `manhattan_plot` |
+| `evifig.plots`, layout | `label_panels`, `place_labels`, `gantt_plot`, `mean_interval`, `wilson_interval` |
+| `evifig.plots`, schematic | `mm_canvas`, `box`, `arrow`, `panel_label`, `icon`, `image_panel`, `inset_mm`, `mini_trend` |
 | `evifig.qa` | `run_qa` (font floor, clipping, height, editable SVG text, PDF), `audit_final_size`, `require_final_size` |
 | `evifig.journal` | `load_profile("nature" \| "nature_medicine" \| "jama" \| "nejm" \| "generic_biomedical")` |
 | `evifig.styles` | `apply_style`, `mm_to_inch`, `SEMANTIC_COLORS` |
@@ -503,7 +719,7 @@ its provenance record. No icons are bundled.
 
 A contract is a YAML file that states the scientific claim before any plotting happens. The paper
 pipeline writes one per figure; you can also write them by hand when you need exact control.
-This is [`examples/demo/figure.yaml`](examples/demo/figure.yaml):
+This is [`examples/demo/figure.yaml`](https://github.com/foreverrrree/evifig/blob/main/examples/demo/figure.yaml):
 
 ```yaml
 figure_id: fig_demo
@@ -560,6 +776,36 @@ Validation fails when the claim statement, study type, journal target, or a pane
 `plot` is missing. `prohibited_encodings` accepts `truncated_y_axis`, `3d`, `rainbow_colormap`,
 `barplot_for_continuous_raw_data` and `red_green_only`.
 
+Besides `forest`, `distribution`, `longitudinal`, `roc` and `heatmap`, a panel's `plot` can be one
+of the types below. `columns` maps each role to a column of the panel's `source` table; roles in
+brackets are optional. `xlabel` and `ylabel` work on every panel.
+
+| `plot` | `columns` | Other keys |
+| --- | --- | --- |
+| `survival` | time, event, [group] | `ci`, `censor_marks` |
+| `cumulative_incidence` | time, event, [group] | `cause` |
+| `mean_error` | group, value | `error` (`ci95`, `sd`, `sem`), `order` |
+| `violin` | group, value | `order`, `show_points` |
+| `paired` | before, after | `labels` |
+| `histogram` | value, [group] | `bins`, `density` |
+| `spaghetti` | subject, time, value, [group] | |
+| `grouped_bar` | category, group, value, [lower, upper] | |
+| `stacked_bar` | category, segment, value | `percent`, `segment_order` |
+| `correlation` | x, y | `method` (`pearson`, `spearman`) |
+| `bland_altman` | a, b | `percent` |
+| `waterfall` | value, [category] | `order` |
+| `volcano` | log2fc, p, [label] | `fc_threshold`, `p_threshold`, `label_top` |
+| `manhattan` | chrom, pos, p | `threshold`, `suggestive` |
+| `pr_curve` | truth, score | |
+| `calibration` | truth, prob | `bins`, `strategy` |
+| `decision_curve` | truth, prob | `label` |
+| `funnel` | estimate, se | `ratio`, `pooled`, `contours` |
+| `rob_summary` | judgements (a list of columns), [weight] | `tool`, `overall`, `domains` |
+| `network` | a, b, [k] | `edge_labels` |
+
+The traffic-light plot, the swimmer plot and the two flow diagrams take nested inputs, so they are
+called from Python rather than from a contract.
+
 ## Journal profiles
 
 | Profile | Single / double column (mm) | Max height (mm) | Text size | Source status |
@@ -570,7 +816,7 @@ Validation fails when the claim statement, study type, journal target, or a pane
 | `nejm` | 89 / 178 | 180 | at least 7 pt | partly official, checked 2026-09-19; dimensions are internal defaults |
 | `generic_biomedical` | 90 / 180 | 180 | at least 5 pt | internal default |
 
-Each YAML file in [`evifig/journal/`](evifig/journal) records the official URLs it was
+Each YAML file in [`evifig/journal/`](https://github.com/foreverrrree/evifig/tree/main/evifig/journal) records the official URLs it was
 built from and the date they were read. Where the official page gives no production dimensions,
 the profile says so and the numbers are labelled as conservative defaults rather than journal
 requirements. Check the journal's current instructions before final submission.
@@ -590,9 +836,9 @@ The order of priorities, used for every design decision:
 
 ## Using EviFig with a coding agent
 
-The repository carries its own instructions for coding agents. [`AGENTS.md`](AGENTS.md) and
-[`CLAUDE.md`](CLAUDE.md) hold ten rules (no plotting before a contract, no invented numbers, render
-and run QA before calling a figure done), and [`skills/evifig/`](skills/evifig) is an agent
+The repository carries its own instructions for coding agents. [`AGENTS.md`](https://github.com/foreverrrree/evifig/blob/main/AGENTS.md) and
+[`CLAUDE.md`](https://github.com/foreverrrree/evifig/blob/main/CLAUDE.md) hold ten rules (no plotting before a contract, no invented numbers, render
+and run QA before calling a figure done), and [`skills/evifig/`](https://github.com/foreverrrree/evifig/tree/main/skills/evifig) is an agent
 skill with four role prompts: figure architect, skeptical statistical reviewer, graphics editor
 and reviser. Agents that read `AGENTS.md` pick the rules up when they work in this repository. For
 Claude Code in other projects, copy the skill:
@@ -624,14 +870,14 @@ README is tested on every push.
 ## Citation
 
 If EviFig helped you make figures for a paper or a grant, please cite it. GitHub's
-"Cite this repository" button reads [`CITATION.cff`](CITATION.cff).
+"Cite this repository" button reads [`CITATION.cff`](https://github.com/foreverrrree/evifig/blob/main/CITATION.cff).
 
 ```bibtex
 @software{kang_evifig,
   author  = {Kang, Sung-Woo},
   title   = {{EviFig: an agent-friendly compiler for publication-quality biomedical figures}},
   year    = {2026},
-  version = {0.5.1},
+  version = {0.6.0},
   url     = {https://github.com/foreverrrree/evifig},
   license = {Apache-2.0}
 }
@@ -639,7 +885,7 @@ If EviFig helped you make figures for a paper or a grant, please cite it. GitHub
 
 ## License
 
-Apache License 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+Apache License 2.0. See [`LICENSE`](https://github.com/foreverrrree/evifig/blob/main/LICENSE) and [`NOTICE`](https://github.com/foreverrrree/evifig/blob/main/NOTICE).
 
 ## Acknowledgements
 
