@@ -9,7 +9,7 @@ diagram. A diagram whose numbers do not add up raises ``ValueError``; pass
 """
 from matplotlib.patches import FancyBboxPatch
 
-from .schematic import MM_PER_PT, arrow, box, mm_canvas
+from .schematic import arrow, box, mm_canvas
 
 PHASE_FILL = "#D7E6F5"
 HEADER_FILL = "#F0C25E"
@@ -18,20 +18,35 @@ LINE = {"color": "#4D4D4D", "lw": 0.6, "zorder": 3, "solid_capstyle": "butt"}
 
 
 def _measurer(size, linespacing):
+    """Text width and height in mm, the largest over the resolutions the figure is drawn at.
+
+    Text extents depend on the dpi because glyphs snap to pixels: under matplotlib 3.10 a
+    six-line label is 12.0 mm tall at 72 dpi but 15.5 mm at 100 dpi. Taking the maximum over
+    72 dpi, the screen dpi and the export dpi keeps the text inside its box at each of them.
+    """
+    import matplotlib as mpl
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     from matplotlib.figure import Figure
-    fig = Figure(dpi=72)
-    FigureCanvasAgg(fig)
-    renderer = fig.canvas.get_renderer()
+    dpis = {72.0, float(mpl.rcParams["figure.dpi"])}
+    save = mpl.rcParams["savefig.dpi"]
+    dpis.add(float(save) if isinstance(save, (int, float)) else 300.0)
+    figs = []
+    for dpi in sorted(dpis):
+        fig = Figure(dpi=dpi)
+        FigureCanvasAgg(fig)
+        figs.append((fig, fig.canvas.get_renderer(), 25.4 / dpi))
     cache = {}
 
     def measure(text, weight="normal"):
         key = (text, weight)
         if key not in cache:
-            t = fig.text(0, 0, text, fontsize=size, linespacing=linespacing, fontweight=weight)
-            bb = t.get_window_extent(renderer)
-            t.remove()
-            cache[key] = (bb.width * MM_PER_PT, bb.height * MM_PER_PT)  # 72 dpi: px = pt
+            w = h = 0.0
+            for fig, renderer, mm_per_px in figs:
+                t = fig.text(0, 0, text, fontsize=size, linespacing=linespacing, fontweight=weight)
+                bb = t.get_window_extent(renderer)
+                t.remove()
+                w, h = max(w, bb.width * mm_per_px), max(h, bb.height * mm_per_px)
+            cache[key] = (w, h)
         return cache[key]
     return measure
 
