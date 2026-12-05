@@ -1,13 +1,13 @@
 <div align="center">
 
-# PubFigure
+# EviFig
 
 从生物医学论文稿件和结果文件生成投稿用图，
 并把正文里的每个效应估计值逐条对到原始结果表的行。
 
 [English](README.md) | [한국어](README.ko.md) | 简体中文 | [日本語](README.ja.md)
 
-[![tests](https://github.com/foreverrrree/pubfigure/actions/workflows/tests.yml/badge.svg)](https://github.com/foreverrrree/pubfigure/actions/workflows/tests.yml)
+[![tests](https://github.com/foreverrrree/evifig/actions/workflows/tests.yml/badge.svg)](https://github.com/foreverrrree/evifig/actions/workflows/tests.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![Cite](https://img.shields.io/badge/cite-CITATION.cff-2ea44f.svg)](CITATION.cff)
@@ -17,18 +17,18 @@
 > 本文是英文 [README](README.md) 的中文版。两者内容不一致时，以英文版为准。
 
 <p align="center">
-  <img src="docs/images/overview.png" width="100%" alt="PubFigure 流程：读取稿件和结果文件，把正文估计值与原始行核对，写出图表契约，渲染为 PDF、SVG、PNG，运行 QA，最后交给人工审阅。">
+  <img src="docs/images/overview.png" width="100%" alt="EviFig 流程：读取稿件和结果文件，把正文估计值与原始行核对，写出图表契约，渲染为 PDF、SVG、PNG，运行 QA，最后交给人工审阅。">
 </p>
 
-PubFigure 同时读取论文稿件（DOCX、PDF、TXT 或 Markdown）和放在它旁边的结果表，生成合作者和审稿人可以逐项核对的图：
+EviFig 同时读取论文稿件（DOCX、PDF、TXT 或 Markdown）和放在它旁边的结果表，生成合作者和审稿人可以逐项核对的图：
 文字可编辑的矢量 PDF 与 SVG；一份 YAML 契约，写明每个面板展示什么、数字来自哪个文件；一份 QA 报告；以及 Results
 部分出现的全部效应估计值清单，每一条都标出它对上的原始行。
 
 它面向临床研究和荟萃分析论文（RCT、队列研究、系统综述与荟萃分析、网状荟萃分析、诊断准确性研究），也能画基金申请书和研究方案里常用的研究设计示意图与进度表。
 
-PubFigure 不做统计分析。正文里的数字如果在结果文件中找不到，它会报告出来，不会去改数字。
+EviFig 不做统计分析。正文里的数字如果在结果文件中找不到，它会报告出来，不会去改数字。
 
-上面这张流程图本身也是用 PubFigure 的示意图函数画的（[examples/gallery/overview.py](examples/gallery/overview.py)），并通过了终稿尺寸检查。
+上面这张流程图本身也是用 EviFig 的示意图函数画的（[examples/gallery/overview.py](examples/gallery/overview.py)），并通过了终稿尺寸检查。
 
 ## 目录
 
@@ -46,14 +46,14 @@ PubFigure 不做统计分析。正文里的数字如果在结果文件中找不�
 ## 安装
 
 ```bash
-git clone https://github.com/foreverrrree/pubfigure.git
-cd pubfigure
+git clone https://github.com/foreverrrree/evifig.git
+cd evifig
 pip install -e ".[dev]"
 
-pubfigure doctor
+evifig doctor
 ```
 
-需要 Python 3.10 或更高版本。`pubfigure doctor` 会检查七个运行依赖（matplotlib、numpy、pandas、PyYAML、
+需要 Python 3.10 或更高版本。`evifig doctor` 会检查七个运行依赖（matplotlib、numpy、pandas、PyYAML、
 python-docx、pypdf、openpyxl），全部可以导入时输出 `"overall": "PASS"`。
 
 只有在示意图里使用图标时，才需要系统库 librsvg 和 cairo（Debian、Ubuntu 用 `apt install librsvg2-2`，macOS 用
@@ -62,10 +62,10 @@ python-docx、pypdf、openpyxl），全部可以导入时输出 `"overall": "PAS
 ## 快速开始：从稿件到图
 
 ```bash
-pubfigure paper /path/to/manuscript.docx --journal nature_medicine
+evifig paper /path/to/manuscript.docx --journal nature_medicine
 ```
 
-默认用法就是这一行，不需要手写 YAML。PubFigure 会依次：
+默认用法就是这一行，不需要手写 YAML。EviFig 会依次：
 
 1. 读取 DOCX、PDF、TXT 或 Markdown 稿件；
 2. 判断研究类型（RCT、队列、系统综述或荟萃分析、NMA、诊断研究）；
@@ -91,7 +91,7 @@ examples/paper/
 ```
 
 ```bash
-pubfigure paper examples/paper/manuscript.md --journal nature --output output/paper-demo
+evifig paper examples/paper/manuscript.md --journal nature --output output/paper-demo
 ```
 
 运行后输出一份摘要（此处有删节）：
@@ -127,17 +127,17 @@ pubfigure paper examples/paper/manuscript.md --journal nature --output output/pa
 命令就以退出码 2 结束：
 
 ```bash
-pubfigure paper examples/paper/manuscript.md --journal nature --output output/paper-demo --strict
+evifig paper examples/paper/manuscript.md --journal nature --output output/paper-demo --strict
 echo $?    # 2
 ```
 
 ### 指定结果文件
 
 ```bash
-pubfigure paper manuscript.docx \
+evifig paper manuscript.docx \
   --results analysis/ tables/ supplementary_results.xlsx \
   --journal jama \
-  --output pubfigure-paper
+  --output evifig-paper
 ```
 
 不给 `--results` 时，会查找稿件所在目录的文件，以及名为 `analysis`、`analyses`、`results`、`result`、`tables`、
@@ -176,7 +176,7 @@ pubfigure paper manuscript.docx \
 
 ### 从稿件中提取什么
 
-PubFigure 查找 `RR`、`OR`、`HR`、`MD`、`SMD`、`AUC` 后面的数字，以及紧随其后的 `95% CI a–b`（如果有）。两个界值之间可以是连字符、
+EviFig 查找 `RR`、`OR`、`HR`、`MD`、`SMD`、`AUC` 后面的数字，以及紧随其后的 `95% CI a–b`（如果有）。两个界值之间可以是连字符、
 en dash、em dash、`to` 或逗号。
 
 只读取 Results 部分：从 `Results` 标题开始，到 `Discussion` 或 `Conclusion` 标题结束。只写着这个词的一行、`## Results` 这样的
@@ -186,7 +186,7 @@ Markdown 标题，以及像 [`examples/paper/manuscript.md`](examples/paper/manu
 估计值标为 `MATCHED` 的条件是：在同一指标的列中，恰好有一行的估计值和正文报告的置信区间界值都吻合，吻合标准为绝对误差 0.005 或相对误差
 0.5% 以内。符合的行有两行以上时为 `AMBIGUOUS`，一行都没有时为 `NOT_FOUND`。
 
-如果没有识别出任何结果表，PubFigure 仍可以用稿件中写出的估计值拼出一张仅供审阅的森林图（`source_mode: manuscript_claims`）。
+如果没有识别出任何结果表，EviFig 仍可以用稿件中写出的估计值拼出一张仅供审阅的森林图（`source_mode: manuscript_claims`）。
 这类图不会被当作原始数据。
 
 ### 输出
@@ -243,8 +243,8 @@ output/paper-demo/
 所有示例都以同样两行开头。加载并应用期刊配置后，字号、线宽和配色随之确定，PDF 和 SVG 中的文字保持为文字，不会转成轮廓。
 
 ```python
-from pubfigure.journal import load_profile
-from pubfigure.styles import apply_style, mm_to_inch
+from evifig.journal import load_profile
+from evifig.styles import apply_style, mm_to_inch
 
 colors = apply_style(load_profile("nature"))   # returns the semantic palette
 ```
@@ -256,11 +256,11 @@ colors = apply_style(load_profile("nature"))   # returns the semantic palette
 ```python
 import pandas as pd
 
-from pubfigure.export import export_figure
-from pubfigure.journal import load_profile
-from pubfigure.plots import forest_table_plot
-from pubfigure.qa import require_final_size
-from pubfigure.styles import apply_style, mm_to_inch
+from evifig.export import export_figure
+from evifig.journal import load_profile
+from evifig.plots import forest_table_plot
+from evifig.qa import require_final_size
+from evifig.styles import apply_style, mm_to_inch
 
 apply_style(load_profile("nature"))
 df = pd.read_csv("examples/demo/results.csv")  # columns: label, estimate, lower, upper
@@ -465,14 +465,14 @@ for width in (180, 157):
 
 | 模块 | 函数 |
 | --- | --- |
-| `pubfigure.plots` | `forest_plot`, `forest_table_plot`, `kaplan_meier_plot`, `roc_plot`, `longitudinal_plot`, `distribution_plot`, `heatmap_plot`, `label_panels`, `gantt_plot` |
-| `pubfigure.plots`（示意图） | `mm_canvas`, `box`, `arrow`, `panel_label`, `icon`, `image_panel`, `inset_mm`, `mini_trend` |
-| `pubfigure.qa` | `run_qa`（最小字号、裁切、高度、SVG 文字可编辑、PDF），`audit_final_size`，`require_final_size` |
-| `pubfigure.journal` | `load_profile("nature" \| "nature_medicine" \| "jama" \| "nejm" \| "generic_biomedical")` |
-| `pubfigure.styles` | `apply_style`, `mm_to_inch`, `SEMANTIC_COLORS` |
-| `pubfigure.export` | `export_figure(fig, stem)`：保存 PDF、SVG、PNG |
-| `pubfigure.assets` | `IconLibrary`（检查许可证的图标库），`rasterize_svg` |
-| `pubfigure.paper` | `run_paper_pipeline`：`pubfigure paper` 的 Python 接口 |
+| `evifig.plots` | `forest_plot`, `forest_table_plot`, `kaplan_meier_plot`, `roc_plot`, `longitudinal_plot`, `distribution_plot`, `heatmap_plot`, `label_panels`, `gantt_plot` |
+| `evifig.plots`（示意图） | `mm_canvas`, `box`, `arrow`, `panel_label`, `icon`, `image_panel`, `inset_mm`, `mini_trend` |
+| `evifig.qa` | `run_qa`（最小字号、裁切、高度、SVG 文字可编辑、PDF），`audit_final_size`，`require_final_size` |
+| `evifig.journal` | `load_profile("nature" \| "nature_medicine" \| "jama" \| "nejm" \| "generic_biomedical")` |
+| `evifig.styles` | `apply_style`, `mm_to_inch`, `SEMANTIC_COLORS` |
+| `evifig.export` | `export_figure(fig, stem)`：保存 PDF、SVG、PNG |
+| `evifig.assets` | `IconLibrary`（检查许可证的图标库），`rasterize_svg` |
+| `evifig.paper` | `run_paper_pipeline`：`evifig paper` 的 Python 接口 |
 
 `IconLibrary` 读取一份清单（manifest），其中记录每个图标的文件、许可证、作者和来源。CC0、MIT、公有领域以外的许可证一律拒绝；
 `used()` 返回一张图实际用到的图标，可以写进来源记录。仓库本身不附带图标文件。
@@ -521,16 +521,16 @@ output:
 ```
 
 ```bash
-pubfigure plan  examples/demo/figure.yaml   # 校验并打印契约
-pubfigure qa    examples/demo/figure.yaml   # 渲染并打印 QA 报告
-pubfigure build examples/demo/figure.yaml   # 渲染、QA，并写出来源记录
+evifig plan  examples/demo/figure.yaml   # 校验并打印契约
+evifig qa    examples/demo/figure.yaml   # 渲染并打印 QA 报告
+evifig build examples/demo/figure.yaml   # 渲染、QA，并写出来源记录
 ```
 
 `build` 会在 `examples/demo/output/` 下写出 `fig_demo.pdf`、`.svg`、`.png`、`fig_demo_qa.json` 和
 `fig_demo_provenance.json`。新的契约可以从模板开始：
 
 ```bash
-pubfigure new fig2 --journal jama --type rct    # 生成 fig2.yaml
+evifig new fig2 --journal jama --type rct    # 生成 fig2.yaml
 ```
 
 缺少结论陈述、研究类型、目标期刊，或者某个面板缺少 `role`、`plot` 时，校验失败。`prohibited_encodings` 可用的值有
@@ -546,14 +546,14 @@ pubfigure new fig2 --journal jama --type rct    # 生成 fig2.yaml
 | `nejm` | 89 / 178 | 180 | 不小于 7 pt | 部分经官方核对（2026-09-19），尺寸为内部默认值 |
 | `generic_biomedical` | 90 / 180 | 180 | 不小于 5 pt | 内部默认值 |
 
-[`pubfigure/journal/`](pubfigure/journal) 下的每个 YAML 文件都记录了依据的官方网址和核对日期。官方页面没有给出制作尺寸时，配置里会注明，
+[`evifig/journal/`](evifig/journal) 下的每个 YAML 文件都记录了依据的官方网址和核对日期。官方页面没有给出制作尺寸时，配置里会注明，
 相应数字标为保守的默认值，而不是期刊要求。正式投稿前请再核对期刊当前的作者须知。
 
 ## 信任模型
 
 所有自动规划的图都标为 `review_required`。
 
-PubFigure 不会编造缺失的数据，不会在不告知的情况下重新计算分析结果，也不会假定检测到的每个结果都该放进正文。只有当一个估计值及其报告的界值
+EviFig 不会编造缺失的数据，不会在不告知的情况下重新计算分析结果，也不会假定检测到的每个结果都该放进正文。只有当一个估计值及其报告的界值
 在容差范围内与唯一一行原始数据吻合时，才标为 `MATCHED`。仅凭稿件正文生成的图标记为仅供审阅的候选图。
 
 每一项设计决定都按下面的优先顺序取舍：
@@ -565,23 +565,23 @@ PubFigure 不会编造缺失的数据，不会在不告知的情况下重新计�
 ## 与编程 Agent 配合使用
 
 仓库自带给编程 Agent 的说明。[`AGENTS.md`](AGENTS.md) 和 [`CLAUDE.md`](CLAUDE.md) 里有十条规则（没有契约不画图，不编造数字，
-完成渲染和 QA 之前不算完成等）；[`skills/pubfigure/`](skills/pubfigure) 是一个 Agent 技能，包含四个角色提示词：图表设计者、
+完成渲染和 QA 之前不算完成等）；[`skills/evifig/`](skills/evifig) 是一个 Agent 技能，包含四个角色提示词：图表设计者、
 挑剔的统计审稿人、图形编辑和修订者。会读取 `AGENTS.md` 的 Agent 在本仓库中工作时会自动遵守这些规则。要在其他项目里配合
 Claude Code 使用，复制这个技能即可：
 
 ```bash
-cp -r skills/pubfigure ~/.claude/skills/
+cp -r skills/evifig ~/.claude/skills/
 ```
 
 可以直接复制的提示词：
 
 | 目的 | 提示词 |
 | --- | --- |
-| 论文初查 | `按 Nature Medicine 标准对 manuscript.docx 运行 pubfigure paper，逐条解释 consistency_report.json 中 NOT_FOUND 的估计值。不要改任何数字。` |
-| 先设计再画图 | `按照 skills/pubfigure/prompts/architect.md，为 Figure 2（主要结局森林图和 Kaplan–Meier 曲线）写图表契约。先不要写绘图代码。` |
-| 统计审查 | `以 skills/pubfigure/prompts/scientific-qa.md 中统计审稿人的身份审查 output/paper-demo/fig_auto_01，按 CRITICAL、MAJOR、MINOR 分级列出问题。` |
+| 论文初查 | `按 Nature Medicine 标准对 manuscript.docx 运行 evifig paper，逐条解释 consistency_report.json 中 NOT_FOUND 的估计值。不要改任何数字。` |
+| 先设计再画图 | `按照 skills/evifig/prompts/architect.md，为 Figure 2（主要结局森林图和 Kaplan–Meier 曲线）写图表契约。先不要写绘图代码。` |
+| 统计审查 | `以 skills/evifig/prompts/scientific-qa.md 中统计审稿人的身份审查 output/paper-demo/fig_auto_01，按 CRITICAL、MAJOR、MINOR 分级列出问题。` |
 | 基金申请书模板 | `申请书模板会把图缩到 157 mm 宽。对 fig1.py 用 placed_width_mm=157 运行 audit_final_size，在不改动数据的前提下修好所有 FAIL。` |
-| 持续集成把关 | `加一个用 --strict 运行 pubfigure paper 的 CI 步骤，让抄错的估计值直接导致构建失败。` |
+| 持续集成把关 | `加一个用 --strict 运行 evifig paper 的 CI 步骤，让抄错的估计值直接导致构建失败。` |
 
 ## 开发
 
@@ -594,16 +594,16 @@ python examples/gallery/make_images.py     # 重新生成 docs/images 中的图�
 
 ## 引用
 
-如果 PubFigure 帮你做了论文或基金申请书里的图，请引用它。GitHub 的 "Cite this repository" 按钮读取的是
+如果 EviFig 帮你做了论文或基金申请书里的图，请引用它。GitHub 的 "Cite this repository" 按钮读取的是
 [`CITATION.cff`](CITATION.cff)。
 
 ```bibtex
-@software{kang_pubfigure,
+@software{kang_evifig,
   author  = {Kang, Sung-Woo},
-  title   = {{PubFigure: an agent-friendly compiler for publication-quality biomedical figures}},
+  title   = {{EviFig: an agent-friendly compiler for publication-quality biomedical figures}},
   year    = {2026},
   version = {0.5.1},
-  url     = {https://github.com/foreverrrree/pubfigure},
+  url     = {https://github.com/foreverrrree/evifig},
   license = {Apache-2.0}
 }
 ```
@@ -615,4 +615,4 @@ Apache License 2.0，见 [`LICENSE`](LICENSE) 和 [`NOTICE`](NOTICE)。
 ## 致谢
 
 画图前先写图表契约的规则，以及在终稿印刷尺寸下检查字号和文字碰撞的习惯，受到了
-[nature-skills](https://github.com/Yuan1z0825/nature-skills)（Apache-2.0）的影响。PubFigure 不包含该项目的任何代码。
+[nature-skills](https://github.com/Yuan1z0825/nature-skills)（Apache-2.0）的影响。EviFig 不包含该项目的任何代码。

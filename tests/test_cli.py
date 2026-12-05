@@ -1,8 +1,8 @@
 import json
-from pubfigure.cli import main
+from evifig.cli import main
 
 def test_doctor_cli(monkeypatch,capsys):
-    monkeypatch.setattr("sys.argv",["pubfigure","doctor"])
+    monkeypatch.setattr("sys.argv",["evifig","doctor"])
     main()
     out=json.loads(capsys.readouterr().out)
     assert out["overall"]=="PASS"

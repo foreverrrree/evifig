@@ -1,7 +1,7 @@
 import matplotlib
 matplotlib.use("Agg")
 import pytest
-from pubfigure.plots.forest import validate_forest_data, forest_table_plot
+from evifig.plots.forest import validate_forest_data, forest_table_plot
 
 def test_validate_forest_rejects_bad_ci():
     with pytest.raises(ValueError):
@@ -27,7 +27,7 @@ def _xtick_labels(ax):
 
 def test_forest_plot_ratio_ticks_are_plain_numbers():
     import matplotlib.pyplot as plt
-    from pubfigure.plots.forest import forest_plot
+    from evifig.plots.forest import forest_plot
     fig, ax = plt.subplots()
     forest_plot(ax, ["Overall", "A", "B"], [1.54, 1.46, 1.72], [1.31, 1.22, 1.20], [1.82, 1.75, 2.46])
     assert _xtick_labels(ax) == ["1", "1.25", "1.5", "2", "2.5"]
@@ -37,7 +37,7 @@ def test_forest_plot_ratio_ticks_are_plain_numbers():
 
 def test_forest_plot_wide_ratio_range_falls_back_without_mathtext():
     import matplotlib.pyplot as plt
-    from pubfigure.plots.forest import forest_plot
+    from evifig.plots.forest import forest_plot
     fig, ax = plt.subplots()
     forest_plot(ax, ["A", "B"], [0.05, 20], [0.01, 5], [0.2, 80])
     labels = _xtick_labels(ax)
@@ -47,7 +47,7 @@ def test_forest_plot_wide_ratio_range_falls_back_without_mathtext():
 
 def test_forest_table_keeps_xlabel_inside_short_figures():
     import matplotlib.pyplot as plt
-    from pubfigure.qa import audit_final_size
+    from evifig.qa import audit_final_size
     args = (["Overall", "A", "B"], [1.54, 1.46, 1.72], [1.31, 1.22, 1.20], [1.82, 1.75, 2.46])
     short, axes = forest_table_plot(*args, xlabel="Risk ratio (95% CI)", figsize=(120 / 25.4, 40 / 25.4))
     assert not any(f["check"] == "clipped" for f in audit_final_size(short)["findings"])

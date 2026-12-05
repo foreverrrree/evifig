@@ -1,10 +1,10 @@
 """Protocol schematic drawn in millimetres, checked at the width a grant
 template will place it (157 mm). No data: the trend sketch has no y scale."""
-from pubfigure.export import export_figure
-from pubfigure.journal import load_profile
-from pubfigure.plots import arrow, box, inset_mm, mini_trend, mm_canvas, panel_label
-from pubfigure.qa import require_final_size
-from pubfigure.styles import apply_style
+from evifig.export import export_figure
+from evifig.journal import load_profile
+from evifig.plots import arrow, box, inset_mm, mini_trend, mm_canvas, panel_label
+from evifig.qa import require_final_size
+from evifig.styles import apply_style
 
 colors = apply_style(load_profile("nature"))
 blue, grey = colors["intervention"], colors["control"]

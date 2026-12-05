@@ -4,11 +4,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from pubfigure.export import export_figure
-from pubfigure.journal import load_profile
-from pubfigure.plots import forest_plot, kaplan_meier_plot, label_panels, roc_plot
-from pubfigure.qa import require_final_size, run_qa
-from pubfigure.styles import apply_style, mm_to_inch
+from evifig.export import export_figure
+from evifig.journal import load_profile
+from evifig.plots import forest_plot, kaplan_meier_plot, label_panels, roc_plot
+from evifig.qa import require_final_size, run_qa
+from evifig.styles import apply_style, mm_to_inch
 
 profile = load_profile("nature")
 colors = apply_style(profile)

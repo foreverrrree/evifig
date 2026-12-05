@@ -16,7 +16,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from pubfigure.paper import run_paper_pipeline  # noqa: E402
+from evifig.paper import run_paper_pipeline  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 DOCS = HERE.parents[1] / "docs" / "images"

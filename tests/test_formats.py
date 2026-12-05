@@ -3,9 +3,9 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 
-from pubfigure.paper.pipeline import discover_result_inputs
-from pubfigure.paper.results import load_table
-from pubfigure.render import render_contract
+from evifig.paper.pipeline import discover_result_inputs
+from evifig.paper.results import load_table
+from evifig.render import render_contract
 
 def test_autodiscover_conventional_subdir(tmp_path):
     manuscript=tmp_path/"paper.txt"

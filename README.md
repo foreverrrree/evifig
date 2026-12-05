@@ -1,13 +1,13 @@
 <div align="center">
 
-# PubFigure
+# EviFig
 
 Publication figures compiled from a biomedical manuscript and its result files,
 with each reported estimate traced to a source row.
 
 English | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-[![tests](https://github.com/foreverrrree/pubfigure/actions/workflows/tests.yml/badge.svg)](https://github.com/foreverrrree/pubfigure/actions/workflows/tests.yml)
+[![tests](https://github.com/foreverrrree/evifig/actions/workflows/tests.yml/badge.svg)](https://github.com/foreverrrree/evifig/actions/workflows/tests.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![Cite](https://img.shields.io/badge/cite-CITATION.cff-2ea44f.svg)](CITATION.cff)
@@ -15,10 +15,10 @@ English | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | [日本�
 </div>
 
 <p align="center">
-  <img src="docs/images/overview.png" width="100%" alt="PubFigure pipeline: the manuscript and result files are read, reported estimates are cross-checked against source rows, a figure contract is written, the figure is rendered to PDF, SVG and PNG, QA runs, and everything goes to review.">
+  <img src="docs/images/overview.png" width="100%" alt="EviFig pipeline: the manuscript and result files are read, reported estimates are cross-checked against source rows, a figure contract is written, the figure is rendered to PDF, SVG and PNG, QA runs, and everything goes to review.">
 </p>
 
-PubFigure reads a manuscript (DOCX, PDF, TXT or Markdown) together with the result tables that sit
+EviFig reads a manuscript (DOCX, PDF, TXT or Markdown) together with the result tables that sit
 beside it. It returns figures a co-author or reviewer can check: vector PDF and SVG with editable
 text, a YAML contract stating what each panel shows and which file its numbers came from, a QA
 report, and a list of the effect estimates in your Results section with the source row each one
@@ -27,9 +27,9 @@ meta-analysis, network meta-analysis, diagnostic accuracy) and for the protocol 
 timelines that grant applications ask for.
 
 It does not run your statistics. When a number in the text cannot be found in your result files,
-PubFigure reports it and leaves it alone.
+EviFig reports it and leaves it alone.
 
-The diagram above was drawn with PubFigure's own schematic functions
+The diagram above was drawn with EviFig's own schematic functions
 ([examples/gallery/overview.py](examples/gallery/overview.py)) and passed its final-size audit.
 
 ## Contents
@@ -41,21 +41,21 @@ The diagram above was drawn with PubFigure's own schematic functions
 - [Figure contracts](#figure-contracts)
 - [Journal profiles](#journal-profiles)
 - [Trust model](#trust-model)
-- [Using PubFigure with a coding agent](#using-pubfigure-with-a-coding-agent)
+- [Using EviFig with a coding agent](#using-evifig-with-a-coding-agent)
 - [Development](#development)
 - [Citation](#citation)
 
 ## Installation
 
 ```bash
-git clone https://github.com/foreverrrree/pubfigure.git
-cd pubfigure
+git clone https://github.com/foreverrrree/evifig.git
+cd evifig
 pip install -e ".[dev]"
 
-pubfigure doctor
+evifig doctor
 ```
 
-PubFigure needs Python 3.10 or newer. `pubfigure doctor` checks the seven runtime dependencies
+EviFig needs Python 3.10 or newer. `evifig doctor` checks the seven runtime dependencies
 (matplotlib, numpy, pandas, PyYAML, python-docx, pypdf, openpyxl) and prints `"overall": "PASS"`
 when they are all importable.
 
@@ -66,10 +66,10 @@ on macOS). Nothing else needs them.
 ## Quick start: manuscript to figures
 
 ```bash
-pubfigure paper /path/to/manuscript.docx --journal nature_medicine
+evifig paper /path/to/manuscript.docx --journal nature_medicine
 ```
 
-That is the default workflow, and you do not write any YAML for it. PubFigure will:
+That is the default workflow, and you do not write any YAML for it. EviFig will:
 
 1. read the DOCX, PDF, TXT or Markdown manuscript;
 2. detect the study family (RCT, cohort, systematic review or meta-analysis, NMA, diagnostic);
@@ -96,7 +96,7 @@ examples/paper/
 ```
 
 ```bash
-pubfigure paper examples/paper/manuscript.md --journal nature --output output/paper-demo
+evifig paper examples/paper/manuscript.md --journal nature --output output/paper-demo
 ```
 
 It prints a summary (shortened here):
@@ -133,20 +133,20 @@ In CI, add `--strict`. The command then exits with status 2 when any figure fail
 estimate is `NOT_FOUND` or `AMBIGUOUS`:
 
 ```bash
-pubfigure paper examples/paper/manuscript.md --journal nature --output output/paper-demo --strict
+evifig paper examples/paper/manuscript.md --journal nature --output output/paper-demo --strict
 echo $?    # 2
 ```
 
-### Pointing PubFigure at your result files
+### Pointing EviFig at your result files
 
 ```bash
-pubfigure paper manuscript.docx \
+evifig paper manuscript.docx \
   --results analysis/ tables/ supplementary_results.xlsx \
   --journal jama \
-  --output pubfigure-paper
+  --output evifig-paper
 ```
 
-Without `--results`, PubFigure looks at files beside the manuscript and inside folders named
+Without `--results`, EviFig looks at files beside the manuscript and inside folders named
 `analysis`, `analyses`, `results`, `result`, `tables`, `data`, `outputs` or `output`.
 
 ### How tables are recognised
@@ -184,7 +184,7 @@ generic `estimate` column is drawn as a ratio, so negative mean differences in i
 
 ### What the reader extracts from the manuscript
 
-PubFigure looks for `RR`, `OR`, `HR`, `MD`, `SMD` or `AUC`, a number, and optionally
+EviFig looks for `RR`, `OR`, `HR`, `MD`, `SMD` or `AUC`, a number, and optionally
 `95% CI a–b` (a hyphen, en dash, em dash, `to` or comma between the limits). It reads only the
 Results section, which starts at a `Results` heading and stops at `Discussion` or `Conclusion`.
 The heading can be a line holding just the word, a Markdown heading such as `## Results`, or a line
@@ -195,7 +195,7 @@ An estimate is `MATCHED` when exactly one row in a column for the same measure h
 estimate and the same reported limits, each within 0.005 absolute or 0.5% relative. Two or more
 such rows give `AMBIGUOUS`; none gives `NOT_FOUND`.
 
-If no result table is recognised, PubFigure can still assemble the manuscript's own
+If no result table is recognised, EviFig can still assemble the manuscript's own
 estimates into a review-only forest plot (`source_mode: manuscript_claims`). Those figures are never
 treated as source data.
 
@@ -255,8 +255,8 @@ Every example starts the same way: load a journal profile and apply it. That set
 line widths and colours, and keeps text as text in PDF and SVG.
 
 ```python
-from pubfigure.journal import load_profile
-from pubfigure.styles import apply_style, mm_to_inch
+from evifig.journal import load_profile
+from evifig.styles import apply_style, mm_to_inch
 
 colors = apply_style(load_profile("nature"))   # returns the semantic palette
 ```
@@ -269,11 +269,11 @@ The data are [`examples/demo/results.csv`](examples/demo/results.csv), a four-co
 ```python
 import pandas as pd
 
-from pubfigure.export import export_figure
-from pubfigure.journal import load_profile
-from pubfigure.plots import forest_table_plot
-from pubfigure.qa import require_final_size
-from pubfigure.styles import apply_style, mm_to_inch
+from evifig.export import export_figure
+from evifig.journal import load_profile
+from evifig.plots import forest_table_plot
+from evifig.qa import require_final_size
+from evifig.styles import apply_style, mm_to_inch
 
 apply_style(load_profile("nature"))
 df = pd.read_csv("examples/demo/results.csv")  # columns: label, estimate, lower, upper
@@ -486,14 +486,14 @@ icons touching text, and warns when a figure uses more than six distinct hues.
 
 | Module | Functions |
 | --- | --- |
-| `pubfigure.plots` | `forest_plot`, `forest_table_plot`, `kaplan_meier_plot`, `roc_plot`, `longitudinal_plot`, `distribution_plot`, `heatmap_plot`, `label_panels`, `gantt_plot` |
-| `pubfigure.plots` (schematic) | `mm_canvas`, `box`, `arrow`, `panel_label`, `icon`, `image_panel`, `inset_mm`, `mini_trend` |
-| `pubfigure.qa` | `run_qa` (font floor, clipping, height, editable SVG text, PDF), `audit_final_size`, `require_final_size` |
-| `pubfigure.journal` | `load_profile("nature" \| "nature_medicine" \| "jama" \| "nejm" \| "generic_biomedical")` |
-| `pubfigure.styles` | `apply_style`, `mm_to_inch`, `SEMANTIC_COLORS` |
-| `pubfigure.export` | `export_figure(fig, stem)` writes PDF, SVG and PNG |
-| `pubfigure.assets` | `IconLibrary` (licence-checked icons), `rasterize_svg` |
-| `pubfigure.paper` | `run_paper_pipeline`, the Python form of `pubfigure paper` |
+| `evifig.plots` | `forest_plot`, `forest_table_plot`, `kaplan_meier_plot`, `roc_plot`, `longitudinal_plot`, `distribution_plot`, `heatmap_plot`, `label_panels`, `gantt_plot` |
+| `evifig.plots` (schematic) | `mm_canvas`, `box`, `arrow`, `panel_label`, `icon`, `image_panel`, `inset_mm`, `mini_trend` |
+| `evifig.qa` | `run_qa` (font floor, clipping, height, editable SVG text, PDF), `audit_final_size`, `require_final_size` |
+| `evifig.journal` | `load_profile("nature" \| "nature_medicine" \| "jama" \| "nejm" \| "generic_biomedical")` |
+| `evifig.styles` | `apply_style`, `mm_to_inch`, `SEMANTIC_COLORS` |
+| `evifig.export` | `export_figure(fig, stem)` writes PDF, SVG and PNG |
+| `evifig.assets` | `IconLibrary` (licence-checked icons), `rasterize_svg` |
+| `evifig.paper` | `run_paper_pipeline`, the Python form of `evifig paper` |
 
 `IconLibrary` reads a manifest that lists each icon's file, licence, author and source. It refuses
 anything other than CC0, MIT or public domain, and `used()` returns the icons a figure drew, for
@@ -544,16 +544,16 @@ output:
 ```
 
 ```bash
-pubfigure plan  examples/demo/figure.yaml   # validate and print the contract
-pubfigure qa    examples/demo/figure.yaml   # render and print the QA report
-pubfigure build examples/demo/figure.yaml   # render, QA, and write provenance
+evifig plan  examples/demo/figure.yaml   # validate and print the contract
+evifig qa    examples/demo/figure.yaml   # render and print the QA report
+evifig build examples/demo/figure.yaml   # render, QA, and write provenance
 ```
 
 `build` writes `fig_demo.pdf`, `.svg`, `.png`, `fig_demo_qa.json` and `fig_demo_provenance.json`
 under `examples/demo/output/`. To start a new contract from a template:
 
 ```bash
-pubfigure new fig2 --journal jama --type rct    # writes fig2.yaml
+evifig new fig2 --journal jama --type rct    # writes fig2.yaml
 ```
 
 Validation fails when the claim statement, study type, journal target, or a panel's `role` or
@@ -570,7 +570,7 @@ Validation fails when the claim statement, study type, journal target, or a pane
 | `nejm` | 89 / 178 | 180 | at least 7 pt | partly official, checked 2026-09-19; dimensions are internal defaults |
 | `generic_biomedical` | 90 / 180 | 180 | at least 5 pt | internal default |
 
-Each YAML file in [`pubfigure/journal/`](pubfigure/journal) records the official URLs it was
+Each YAML file in [`evifig/journal/`](evifig/journal) records the official URLs it was
 built from and the date they were read. Where the official page gives no production dimensions,
 the profile says so and the numbers are labelled as conservative defaults rather than journal
 requirements. Check the journal's current instructions before final submission.
@@ -579,7 +579,7 @@ requirements. Check the journal's current instructions before final submission.
 
 Every automatically planned figure is marked `review_required`.
 
-PubFigure does not invent missing data, recompute analyses without telling you, or assume that
+EviFig does not invent missing data, recompute analyses without telling you, or assume that
 every detectable result belongs in the main manuscript. An estimate is marked `MATCHED` only when
 it and its reported limits match one unique structured source row within tolerance. Figures built
 from manuscript text alone are labelled as review-only candidates.
@@ -588,28 +588,28 @@ The order of priorities, used for every design decision:
 
 **truth > statistical correctness > reproducibility > interpretability > visual hierarchy > journal compliance > aesthetics**
 
-## Using PubFigure with a coding agent
+## Using EviFig with a coding agent
 
 The repository carries its own instructions for coding agents. [`AGENTS.md`](AGENTS.md) and
 [`CLAUDE.md`](CLAUDE.md) hold ten rules (no plotting before a contract, no invented numbers, render
-and run QA before calling a figure done), and [`skills/pubfigure/`](skills/pubfigure) is an agent
+and run QA before calling a figure done), and [`skills/evifig/`](skills/evifig) is an agent
 skill with four role prompts: figure architect, skeptical statistical reviewer, graphics editor
 and reviser. Agents that read `AGENTS.md` pick the rules up when they work in this repository. For
 Claude Code in other projects, copy the skill:
 
 ```bash
-cp -r skills/pubfigure ~/.claude/skills/
+cp -r skills/evifig ~/.claude/skills/
 ```
 
 Prompts that work well:
 
 | Goal | Prompt |
 | --- | --- |
-| First pass on a paper | `Run pubfigure paper on manuscript.docx for Nature Medicine and explain every NOT_FOUND estimate in consistency_report.json. Do not change any number.` |
-| Plan before plotting | `Using skills/pubfigure/prompts/architect.md, write a figure contract for Figure 2 (primary outcome forest plot and Kaplan–Meier curve). No plotting code yet.` |
-| Statistical review | `Review output/paper-demo/fig_auto_01 as the skeptical statistical reviewer in skills/pubfigure/prompts/scientific-qa.md and list CRITICAL, MAJOR and MINOR findings.` |
+| First pass on a paper | `Run evifig paper on manuscript.docx for Nature Medicine and explain every NOT_FOUND estimate in consistency_report.json. Do not change any number.` |
+| Plan before plotting | `Using skills/evifig/prompts/architect.md, write a figure contract for Figure 2 (primary outcome forest plot and Kaplan–Meier curve). No plotting code yet.` |
+| Statistical review | `Review output/paper-demo/fig_auto_01 as the skeptical statistical reviewer in skills/evifig/prompts/scientific-qa.md and list CRITICAL, MAJOR and MINOR findings.` |
 | Grant template | `The grant template places figures at 157 mm. Run audit_final_size on fig1.py with placed_width_mm=157 and fix every FAIL without touching the data.` |
-| CI gate | `Add a CI step that runs pubfigure paper with --strict so a mistyped estimate fails the build.` |
+| CI gate | `Add a CI step that runs evifig paper with --strict so a mistyped estimate fails the build.` |
 
 ## Development
 
@@ -623,16 +623,16 @@ README is tested on every push.
 
 ## Citation
 
-If PubFigure helped you make figures for a paper or a grant, please cite it. GitHub's
+If EviFig helped you make figures for a paper or a grant, please cite it. GitHub's
 "Cite this repository" button reads [`CITATION.cff`](CITATION.cff).
 
 ```bibtex
-@software{kang_pubfigure,
+@software{kang_evifig,
   author  = {Kang, Sung-Woo},
-  title   = {{PubFigure: an agent-friendly compiler for publication-quality biomedical figures}},
+  title   = {{EviFig: an agent-friendly compiler for publication-quality biomedical figures}},
   year    = {2026},
   version = {0.5.1},
-  url     = {https://github.com/foreverrrree/pubfigure},
+  url     = {https://github.com/foreverrrree/evifig},
   license = {Apache-2.0}
 }
 ```
@@ -645,5 +645,5 @@ Apache License 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
 
 The rule of writing a figure contract before plotting, and the habit of checking glyph size and
 collisions at final print size, were shaped by
-[nature-skills](https://github.com/Yuan1z0825/nature-skills) (Apache-2.0). PubFigure contains no
+[nature-skills](https://github.com/Yuan1z0825/nature-skills) (Apache-2.0). EviFig contains no
 code from that project.

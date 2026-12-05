@@ -6,7 +6,7 @@ icons, inset plots, therefore has a size that can be checked against the journal
 glyph floor and line-weight rules without guessing a later scale factor.
 
 Boxes remember the text they hold (``text._pf_container``) so that
-``pubfigure.qa.final_size.audit_final_size`` can fail a figure whose label spills
+``evifig.qa.final_size.audit_final_size`` can fail a figure whose label spills
 out of its box.
 """
 import matplotlib.pyplot as plt

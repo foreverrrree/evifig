@@ -93,14 +93,14 @@ def cmd_doctor(args):
     print(json.dumps(checks,indent=2))
 
 def main():
-    ap=argparse.ArgumentParser(prog="pubfigure",description="Compile publication figures from an existing biomedical manuscript.")
+    ap=argparse.ArgumentParser(prog="evifig",description="Compile publication figures from an existing biomedical manuscript.")
     sub=ap.add_subparsers(required=True)
 
     p=sub.add_parser("paper",help="One-command manuscript-to-figures workflow")
     p.add_argument("manuscript")
     p.add_argument("--results",nargs="+",help="Optional files/directories; otherwise auto-discover beside manuscript")
     p.add_argument("--journal",default="generic_biomedical")
-    p.add_argument("--output",default="pubfigure-paper")
+    p.add_argument("--output",default="evifig-paper")
     p.add_argument("--no-render",action="store_true")
     p.add_argument("--strict",action="store_true",help="Exit non-zero when QA fails or manuscript claims are unresolved")
     p.set_defaults(func=cmd_paper)

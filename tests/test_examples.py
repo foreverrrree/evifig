@@ -9,7 +9,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import pytest  # noqa: E402
 
-from pubfigure.paper import run_paper_pipeline  # noqa: E402
+from evifig.paper import run_paper_pipeline  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 GALLERY = ["overview", "forest_table", "kaplan_meier", "roc", "longitudinal", "distribution",

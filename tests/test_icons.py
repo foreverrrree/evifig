@@ -1,6 +1,6 @@
 import pytest
 
-from pubfigure.assets import IconLibrary, IconLicenseError, SvgRasterError, rasterize_svg
+from evifig.assets import IconLibrary, IconLicenseError, SvgRasterError, rasterize_svg
 
 SVG = """<svg xmlns="http://www.w3.org/2000/svg" width="20" height="40" viewBox="0 0 20 40">
 <rect x="5" y="5" width="10" height="30" fill="#0072B2"/></svg>"""

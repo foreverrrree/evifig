@@ -1,6 +1,6 @@
 """What the final-size audit reports when a 180 mm figure is placed at 157 mm."""
-from pubfigure.plots import box, mm_canvas
-from pubfigure.qa import audit_final_size
+from evifig.plots import box, mm_canvas
+from evifig.qa import audit_final_size
 
 fig, ax = mm_canvas(180, 30)
 box(ax, 2, 8, 40, 14, "Recruitment and consent", size=5.5)

@@ -1,11 +1,11 @@
 """Forest plot with a results table, drawn from examples/demo/results.csv."""
 import pandas as pd
 
-from pubfigure.export import export_figure
-from pubfigure.journal import load_profile
-from pubfigure.plots import forest_table_plot
-from pubfigure.qa import require_final_size
-from pubfigure.styles import apply_style, mm_to_inch
+from evifig.export import export_figure
+from evifig.journal import load_profile
+from evifig.plots import forest_table_plot
+from evifig.qa import require_final_size
+from evifig.styles import apply_style, mm_to_inch
 
 apply_style(load_profile("nature"))
 df = pd.read_csv("examples/demo/results.csv")  # columns: label, estimate, lower, upper

@@ -1,4 +1,4 @@
-from pubfigure.journal import load_profile
+from evifig.journal import load_profile
 
 def test_nature_profile():
     p = load_profile("nature")

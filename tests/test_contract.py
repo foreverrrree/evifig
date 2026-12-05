@@ -1,4 +1,4 @@
-from pubfigure.contract.validator import validate_contract
+from evifig.contract.validator import validate_contract
 
 def test_contract_validation():
     c = {

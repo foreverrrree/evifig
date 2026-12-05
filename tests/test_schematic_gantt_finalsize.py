@@ -5,9 +5,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pytest  # noqa: E402
 
-from pubfigure.plots.schematic import mm_canvas, box, arrow, panel_label, inset_mm, mini_trend, icon  # noqa: E402
-from pubfigure.plots.gantt import gantt_plot, text_on, validate_tasks  # noqa: E402
-from pubfigure.qa.final_size import audit_final_size, require_final_size  # noqa: E402
+from evifig.plots.schematic import mm_canvas, box, arrow, panel_label, inset_mm, mini_trend, icon  # noqa: E402
+from evifig.plots.gantt import gantt_plot, text_on, validate_tasks  # noqa: E402
+from evifig.qa.final_size import audit_final_size, require_final_size  # noqa: E402
 
 
 def test_canvas_units_are_millimetres():

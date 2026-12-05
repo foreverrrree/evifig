@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Renamed from PubFigure to EviFig. The PyPI name `pubfigure` belongs to an unrelated project that
+  also installs a top-level `pubfigure` module, so the two could not be installed side by side.
+  Install with `pip install evifig` and write `import evifig`; the command is `evifig`, the
+  default output folder is `evifig-paper/`, the project folder is `.evifig/`, and
+  `source_manifest.json` records `evifig_version`. The skill moved to `skills/evifig/`.
+
 ## 0.5.1 (2026-12-05)
 
 - `audit_final_size` no longer reports tick labels that matplotlib keeps beyond the view limits

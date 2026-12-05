@@ -1,13 +1,13 @@
 <div align="center">
 
-# PubFigure
+# EviFig
 
 의생명 논문 원고와 결과 파일로 투고용 그림을 만들고,
 본문에 적힌 추정치를 원본 표의 행과 하나씩 대조합니다.
 
 [English](README.md) | 한국어 | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-[![tests](https://github.com/foreverrrree/pubfigure/actions/workflows/tests.yml/badge.svg)](https://github.com/foreverrrree/pubfigure/actions/workflows/tests.yml)
+[![tests](https://github.com/foreverrrree/evifig/actions/workflows/tests.yml/badge.svg)](https://github.com/foreverrrree/evifig/actions/workflows/tests.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![Cite](https://img.shields.io/badge/cite-CITATION.cff-2ea44f.svg)](CITATION.cff)
@@ -17,10 +17,10 @@
 > 이 문서는 영문 [README](README.md)의 한국어판입니다. 두 문서의 내용이 다르면 영문을 따릅니다.
 
 <p align="center">
-  <img src="docs/images/overview.png" width="100%" alt="PubFigure 처리 과정: 원고와 결과 파일을 읽고, 본문 추정치를 원본 행과 대조하고, 그림 계약서를 쓰고, PDF, SVG, PNG로 그린 뒤 QA를 거쳐 검토로 넘깁니다.">
+  <img src="docs/images/overview.png" width="100%" alt="EviFig 처리 과정: 원고와 결과 파일을 읽고, 본문 추정치를 원본 행과 대조하고, 그림 계약서를 쓰고, PDF, SVG, PNG로 그린 뒤 QA를 거쳐 검토로 넘깁니다.">
 </p>
 
-PubFigure는 원고(DOCX, PDF, TXT, Markdown)와 그 옆에 있는 결과 표를 함께 읽고, 공저자나 심사자가
+EviFig는 원고(DOCX, PDF, TXT, Markdown)와 그 옆에 있는 결과 표를 함께 읽고, 공저자나 심사자가
 직접 확인할 수 있는 그림을 만듭니다. 결과물은 글자를 고칠 수 있는 벡터 PDF와 SVG, 패널마다 무엇을
 보여 주고 숫자를 어느 파일에서 가져왔는지 적은 YAML 계약서, QA 보고서, 그리고 Results 절에 나온
 효과 추정치 목록입니다. 목록에는 추정치마다 맞아떨어진 원본 행이 함께 적힙니다.
@@ -31,7 +31,7 @@ PubFigure는 원고(DOCX, PDF, TXT, Markdown)와 그 옆에 있는 결과 표를
 통계 분석은 하지 않습니다. 본문의 숫자를 결과 파일에서 찾지 못하면 그 사실을 보고할 뿐, 숫자를
 고치지 않습니다.
 
-위 그림도 PubFigure의 schematic 함수로 그렸고([examples/gallery/overview.py](examples/gallery/overview.py)),
+위 그림도 EviFig의 schematic 함수로 그렸고([examples/gallery/overview.py](examples/gallery/overview.py)),
 최종 크기 검사를 통과했습니다.
 
 ## 목차
@@ -50,14 +50,14 @@ PubFigure는 원고(DOCX, PDF, TXT, Markdown)와 그 옆에 있는 결과 표를
 ## 설치
 
 ```bash
-git clone https://github.com/foreverrrree/pubfigure.git
-cd pubfigure
+git clone https://github.com/foreverrrree/evifig.git
+cd evifig
 pip install -e ".[dev]"
 
-pubfigure doctor
+evifig doctor
 ```
 
-Python 3.10 이상이 필요합니다. `pubfigure doctor`는 실행에 필요한 패키지 일곱 개(matplotlib, numpy,
+Python 3.10 이상이 필요합니다. `evifig doctor`는 실행에 필요한 패키지 일곱 개(matplotlib, numpy,
 pandas, PyYAML, python-docx, pypdf, openpyxl)를 확인하고, 모두 불러올 수 있으면 `"overall": "PASS"`를
 출력합니다.
 
@@ -67,10 +67,10 @@ schematic에 아이콘을 넣을 때만 시스템 라이브러리 librsvg와 cai
 ## 빠른 시작: 원고에서 그림까지
 
 ```bash
-pubfigure paper /path/to/manuscript.docx --journal nature_medicine
+evifig paper /path/to/manuscript.docx --journal nature_medicine
 ```
 
-기본 사용법은 이 한 줄이고, YAML을 직접 쓸 필요는 없습니다. PubFigure는 다음 순서로 일합니다.
+기본 사용법은 이 한 줄이고, YAML을 직접 쓸 필요는 없습니다. EviFig는 다음 순서로 일합니다.
 
 1. DOCX, PDF, TXT, Markdown 원고를 읽습니다.
 2. 연구 유형을 판별합니다(RCT, 코호트, 체계적 문헌고찰 또는 메타분석, NMA, 진단 연구).
@@ -96,7 +96,7 @@ examples/paper/
 ```
 
 ```bash
-pubfigure paper examples/paper/manuscript.md --journal nature --output output/paper-demo
+evifig paper examples/paper/manuscript.md --journal nature --output output/paper-demo
 ```
 
 실행하면 아래와 같은 요약이 나옵니다(일부 생략).
@@ -133,17 +133,17 @@ GitHub Actions 같은 자동 빌드에서는 `--strict`를 붙이세요. QA를 �
 `AMBIGUOUS`인 추정치가 하나라도 있으면 종료 코드 2로 끝납니다.
 
 ```bash
-pubfigure paper examples/paper/manuscript.md --journal nature --output output/paper-demo --strict
+evifig paper examples/paper/manuscript.md --journal nature --output output/paper-demo --strict
 echo $?    # 2
 ```
 
 ### 결과 파일 위치 지정하기
 
 ```bash
-pubfigure paper manuscript.docx \
+evifig paper manuscript.docx \
   --results analysis/ tables/ supplementary_results.xlsx \
   --journal jama \
-  --output pubfigure-paper
+  --output evifig-paper
 ```
 
 `--results`를 주지 않으면 원고와 같은 폴더의 파일, 그리고 `analysis`, `analyses`, `results`, `result`,
@@ -255,8 +255,8 @@ output/paper-demo/
 PDF와 SVG에서 글자가 글자로 남습니다(윤곽선으로 바뀌지 않습니다).
 
 ```python
-from pubfigure.journal import load_profile
-from pubfigure.styles import apply_style, mm_to_inch
+from evifig.journal import load_profile
+from evifig.styles import apply_style, mm_to_inch
 
 colors = apply_style(load_profile("nature"))   # returns the semantic palette
 ```
@@ -269,11 +269,11 @@ colors = apply_style(load_profile("nature"))   # returns the semantic palette
 ```python
 import pandas as pd
 
-from pubfigure.export import export_figure
-from pubfigure.journal import load_profile
-from pubfigure.plots import forest_table_plot
-from pubfigure.qa import require_final_size
-from pubfigure.styles import apply_style, mm_to_inch
+from evifig.export import export_figure
+from evifig.journal import load_profile
+from evifig.plots import forest_table_plot
+from evifig.qa import require_final_size
+from evifig.styles import apply_style, mm_to_inch
 
 apply_style(load_profile("nature"))
 df = pd.read_csv("examples/demo/results.csv")  # columns: label, estimate, lower, upper
@@ -487,14 +487,14 @@ for width in (180, 157):
 
 | 모듈 | 함수 |
 | --- | --- |
-| `pubfigure.plots` | `forest_plot`, `forest_table_plot`, `kaplan_meier_plot`, `roc_plot`, `longitudinal_plot`, `distribution_plot`, `heatmap_plot`, `label_panels`, `gantt_plot` |
-| `pubfigure.plots` (schematic) | `mm_canvas`, `box`, `arrow`, `panel_label`, `icon`, `image_panel`, `inset_mm`, `mini_trend` |
-| `pubfigure.qa` | `run_qa` (최소 글자 크기, 잘림, 높이, SVG 글자 편집 가능 여부, PDF), `audit_final_size`, `require_final_size` |
-| `pubfigure.journal` | `load_profile("nature" \| "nature_medicine" \| "jama" \| "nejm" \| "generic_biomedical")` |
-| `pubfigure.styles` | `apply_style`, `mm_to_inch`, `SEMANTIC_COLORS` |
-| `pubfigure.export` | `export_figure(fig, stem)`: PDF, SVG, PNG 저장 |
-| `pubfigure.assets` | `IconLibrary` (라이선스를 확인하는 아이콘 목록), `rasterize_svg` |
-| `pubfigure.paper` | `run_paper_pipeline`: `pubfigure paper`의 Python 버전 |
+| `evifig.plots` | `forest_plot`, `forest_table_plot`, `kaplan_meier_plot`, `roc_plot`, `longitudinal_plot`, `distribution_plot`, `heatmap_plot`, `label_panels`, `gantt_plot` |
+| `evifig.plots` (schematic) | `mm_canvas`, `box`, `arrow`, `panel_label`, `icon`, `image_panel`, `inset_mm`, `mini_trend` |
+| `evifig.qa` | `run_qa` (최소 글자 크기, 잘림, 높이, SVG 글자 편집 가능 여부, PDF), `audit_final_size`, `require_final_size` |
+| `evifig.journal` | `load_profile("nature" \| "nature_medicine" \| "jama" \| "nejm" \| "generic_biomedical")` |
+| `evifig.styles` | `apply_style`, `mm_to_inch`, `SEMANTIC_COLORS` |
+| `evifig.export` | `export_figure(fig, stem)`: PDF, SVG, PNG 저장 |
+| `evifig.assets` | `IconLibrary` (라이선스를 확인하는 아이콘 목록), `rasterize_svg` |
+| `evifig.paper` | `run_paper_pipeline`: `evifig paper`의 Python 버전 |
 
 `IconLibrary`는 아이콘마다 파일, 라이선스, 저작자, 출처를 적은 목록 파일(manifest)을 읽습니다. CC0, MIT,
 퍼블릭 도메인이 아니면 거부하고, `used()`는 그림에 실제로 쓴 아이콘을 돌려주어 출처 기록에 남길 수 있게
@@ -545,16 +545,16 @@ output:
 ```
 
 ```bash
-pubfigure plan  examples/demo/figure.yaml   # 검증하고 계약서를 출력
-pubfigure qa    examples/demo/figure.yaml   # 렌더링하고 QA 보고서를 출력
-pubfigure build examples/demo/figure.yaml   # 렌더링, QA, 출처 기록 저장까지
+evifig plan  examples/demo/figure.yaml   # 검증하고 계약서를 출력
+evifig qa    examples/demo/figure.yaml   # 렌더링하고 QA 보고서를 출력
+evifig build examples/demo/figure.yaml   # 렌더링, QA, 출처 기록 저장까지
 ```
 
 `build`는 `examples/demo/output/` 아래에 `fig_demo.pdf`, `.svg`, `.png`, `fig_demo_qa.json`,
 `fig_demo_provenance.json`을 씁니다. 새 계약서는 틀에서 시작할 수 있습니다.
 
 ```bash
-pubfigure new fig2 --journal jama --type rct    # fig2.yaml 생성
+evifig new fig2 --journal jama --type rct    # fig2.yaml 생성
 ```
 
 주장 문장, 연구 유형, 대상 저널, 패널의 `role`이나 `plot` 중 하나라도 빠지면 검증에서 실패합니다.
@@ -571,7 +571,7 @@ pubfigure new fig2 --journal jama --type rct    # fig2.yaml 생성
 | `nejm` | 89 / 178 | 180 | 7 pt 이상 | 일부만 공식 확인(2026-09-19), 치수는 내부 기본값 |
 | `generic_biomedical` | 90 / 180 | 180 | 5 pt 이상 | 내부 기본값 |
 
-[`pubfigure/journal/`](pubfigure/journal)의 YAML 파일마다 근거로 삼은 공식 URL과 확인한 날짜가 적혀
+[`evifig/journal/`](evifig/journal)의 YAML 파일마다 근거로 삼은 공식 URL과 확인한 날짜가 적혀
 있습니다. 공식 페이지에 제작용 치수가 없으면 프로필에 그렇게 밝히고, 숫자는 저널 요구 사항이 아니라
 보수적으로 잡은 기본값으로 표시합니다. 최종 투고 전에는 저널의 현재 투고 규정을 다시 확인하세요.
 
@@ -579,7 +579,7 @@ pubfigure new fig2 --journal jama --type rct    # fig2.yaml 생성
 
 자동으로 계획한 그림에는 모두 `review_required`가 붙습니다.
 
-PubFigure는 빠진 데이터를 만들어 내지 않고, 알리지 않은 채 분석을 다시 계산하지 않으며, 찾아낸 결과가
+EviFig는 빠진 데이터를 만들어 내지 않고, 알리지 않은 채 분석을 다시 계산하지 않으며, 찾아낸 결과가
 모두 본문에 들어가야 한다고 가정하지도 않습니다. 추정치와 본문에 적힌 신뢰구간 한계가 원본 표의 한
 행과 허용 오차 안에서 맞을 때만 `MATCHED`로 표시합니다. 원고 본문만으로 만든 그림은 검토용 후보로
 표시합니다.
@@ -594,23 +594,23 @@ PubFigure는 빠진 데이터를 만들어 내지 않고, 알리지 않은 채 �
 
 저장소에는 코딩 에이전트용 지침이 들어 있습니다. [`AGENTS.md`](AGENTS.md)와 [`CLAUDE.md`](CLAUDE.md)에
 규칙 열 개가 있고(계약서 없이 그리지 않는다, 숫자를 지어내지 않는다, 렌더링과 QA를 마치기 전에는 끝났다고
-하지 않는다 등), [`skills/pubfigure/`](skills/pubfigure)는 역할 프롬프트 네 개(그림 설계자, 깐깐한 통계
+하지 않는다 등), [`skills/evifig/`](skills/evifig)는 역할 프롬프트 네 개(그림 설계자, 깐깐한 통계
 심사자, 그래픽 편집자, 수정 담당)를 담은 에이전트 스킬입니다. `AGENTS.md`를 읽는 에이전트는 이 저장소에서
 일할 때 규칙을 자동으로 따릅니다. 다른 프로젝트에서 Claude Code로 쓰려면 스킬을 복사하세요.
 
 ```bash
-cp -r skills/pubfigure ~/.claude/skills/
+cp -r skills/evifig ~/.claude/skills/
 ```
 
 이런 식으로 요청하면 잘 통합니다.
 
 | 목적 | 프롬프트 |
 | --- | --- |
-| 논문 첫 점검 | `manuscript.docx에 Nature Medicine 기준으로 pubfigure paper를 돌리고, consistency_report.json에서 NOT_FOUND인 추정치를 하나씩 설명해 줘. 숫자는 고치지 마.` |
-| 그리기 전에 설계 | `skills/pubfigure/prompts/architect.md를 따라 Figure 2(주요 결과 forest plot과 Kaplan–Meier 곡선)의 그림 계약서를 써 줘. 그리는 코드는 아직 쓰지 마.` |
-| 통계 검토 | `skills/pubfigure/prompts/scientific-qa.md의 통계 심사자 역할로 output/paper-demo/fig_auto_01을 검토하고, CRITICAL, MAJOR, MINOR로 나눠 적어 줘.` |
+| 논문 첫 점검 | `manuscript.docx에 Nature Medicine 기준으로 evifig paper를 돌리고, consistency_report.json에서 NOT_FOUND인 추정치를 하나씩 설명해 줘. 숫자는 고치지 마.` |
+| 그리기 전에 설계 | `skills/evifig/prompts/architect.md를 따라 Figure 2(주요 결과 forest plot과 Kaplan–Meier 곡선)의 그림 계약서를 써 줘. 그리는 코드는 아직 쓰지 마.` |
+| 통계 검토 | `skills/evifig/prompts/scientific-qa.md의 통계 심사자 역할로 output/paper-demo/fig_auto_01을 검토하고, CRITICAL, MAJOR, MINOR로 나눠 적어 줘.` |
 | 과제 신청서 서식 | `신청서 서식이 그림을 157 mm 폭으로 넣어. fig1.py에 placed_width_mm=157로 audit_final_size를 돌리고, 데이터는 건드리지 말고 FAIL을 모두 고쳐 줘.` |
-| 자동 빌드 관문 | `pubfigure paper를 --strict로 돌리는 CI 단계를 추가해서, 추정치를 잘못 옮겨 적으면 빌드가 실패하게 해 줘.` |
+| 자동 빌드 관문 | `evifig paper를 --strict로 돌리는 CI 단계를 추가해서, 추정치를 잘못 옮겨 적으면 빌드가 실패하게 해 줘.` |
 
 ## 개발
 
@@ -624,16 +624,16 @@ python examples/gallery/make_images.py     # docs/images의 그림 다시 만들
 
 ## 인용
 
-논문이나 과제 신청서의 그림을 만드는 데 PubFigure가 도움이 되었다면 인용해 주세요. GitHub의
+논문이나 과제 신청서의 그림을 만드는 데 EviFig가 도움이 되었다면 인용해 주세요. GitHub의
 "Cite this repository" 버튼은 [`CITATION.cff`](CITATION.cff)를 읽습니다.
 
 ```bibtex
-@software{kang_pubfigure,
+@software{kang_evifig,
   author  = {Kang, Sung-Woo},
-  title   = {{PubFigure: an agent-friendly compiler for publication-quality biomedical figures}},
+  title   = {{EviFig: an agent-friendly compiler for publication-quality biomedical figures}},
   year    = {2026},
   version = {0.5.1},
-  url     = {https://github.com/foreverrrree/pubfigure},
+  url     = {https://github.com/foreverrrree/evifig},
   license = {Apache-2.0}
 }
 ```
@@ -645,5 +645,5 @@ Apache License 2.0입니다. [`LICENSE`](LICENSE)와 [`NOTICE`](NOTICE)를 보�
 ## 감사의 글
 
 그리기 전에 그림 계약서를 먼저 쓰는 규칙, 그리고 최종 인쇄 크기에서 글자 크기와 겹침을 확인하는 습관은
-[nature-skills](https://github.com/Yuan1z0825/nature-skills)(Apache-2.0)에서 영향을 받았습니다. PubFigure에는
+[nature-skills](https://github.com/Yuan1z0825/nature-skills)(Apache-2.0)에서 영향을 받았습니다. EviFig에는
 그 프로젝트의 코드가 들어 있지 않습니다.

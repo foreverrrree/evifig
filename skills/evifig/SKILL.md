@@ -1,12 +1,12 @@
 ---
-name: pubfigure
+name: evifig
 description: >
   Design, generate, audit, and package publication-quality scientific figures for
   biomedical and scientific journals. Always define the scientific claim and evidence
   architecture before plotting.
 ---
 
-# PubFigure
+# EviFig
 
 A scientific figure is an evidence-bearing component of a manuscript, not decoration.
 

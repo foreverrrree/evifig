@@ -1,13 +1,13 @@
 <div align="center">
 
-# PubFigure
+# EviFig
 
 生物医学論文の原稿と結果ファイルから投稿用の図を作り、
 本文に書かれた推定値を元の結果表の行と一つずつ照合します。
 
 [English](README.md) | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | 日本語
 
-[![tests](https://github.com/foreverrrree/pubfigure/actions/workflows/tests.yml/badge.svg)](https://github.com/foreverrrree/pubfigure/actions/workflows/tests.yml)
+[![tests](https://github.com/foreverrrree/evifig/actions/workflows/tests.yml/badge.svg)](https://github.com/foreverrrree/evifig/actions/workflows/tests.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![Cite](https://img.shields.io/badge/cite-CITATION.cff-2ea44f.svg)](CITATION.cff)
@@ -17,10 +17,10 @@
 > この文書は英語版 [README](README.md) の日本語版です。内容が食い違う場合は英語版に従ってください。
 
 <p align="center">
-  <img src="docs/images/overview.png" width="100%" alt="PubFigure の処理の流れ：原稿と結果ファイルを読み、本文の推定値を元の行と照合し、図の契約書を書き、PDF、SVG、PNG に描画して QA を行い、人のレビューに回します。">
+  <img src="docs/images/overview.png" width="100%" alt="EviFig の処理の流れ：原稿と結果ファイルを読み、本文の推定値を元の行と照合し、図の契約書を書き、PDF、SVG、PNG に描画して QA を行い、人のレビューに回します。">
 </p>
 
-PubFigure は論文原稿（DOCX、PDF、TXT、Markdown）と、その横に置かれた結果表を一緒に読み込み、共著者や査読者が
+EviFig は論文原稿（DOCX、PDF、TXT、Markdown）と、その横に置かれた結果表を一緒に読み込み、共著者や査読者が
 自分で確かめられる図を作ります。出力は、文字を編集できるベクター形式の PDF と SVG、各パネルが何を示し数値をどの
 ファイルから取ったかを書いた YAML の契約書、QA レポート、そして Results の節に出てくる効果推定値の一覧です。
 一覧の推定値には、それぞれ一致した元の行が書き添えられます。
@@ -30,7 +30,7 @@ PubFigure は論文原稿（DOCX、PDF、TXT、Markdown）と、その横に置�
 
 統計解析は行いません。本文の数値が結果ファイルに見つからなければ、そのことを報告するだけで、数値には手を加えません。
 
-上の流れ図も PubFigure の schematic 関数で描いたもので（[examples/gallery/overview.py](examples/gallery/overview.py)）、
+上の流れ図も EviFig の schematic 関数で描いたもので（[examples/gallery/overview.py](examples/gallery/overview.py)）、
 最終サイズ検査を通っています。
 
 ## 目次
@@ -49,14 +49,14 @@ PubFigure は論文原稿（DOCX、PDF、TXT、Markdown）と、その横に置�
 ## インストール
 
 ```bash
-git clone https://github.com/foreverrrree/pubfigure.git
-cd pubfigure
+git clone https://github.com/foreverrrree/evifig.git
+cd evifig
 pip install -e ".[dev]"
 
-pubfigure doctor
+evifig doctor
 ```
 
-Python 3.10 以上が必要です。`pubfigure doctor` は実行に必要な七つのパッケージ（matplotlib、numpy、pandas、PyYAML、
+Python 3.10 以上が必要です。`evifig doctor` は実行に必要な七つのパッケージ（matplotlib、numpy、pandas、PyYAML、
 python-docx、pypdf、openpyxl）を確認し、すべて読み込めれば `"overall": "PASS"` を出力します。
 
 schematic にアイコンを入れる場合に限り、システムライブラリの librsvg と cairo が必要です（Debian と Ubuntu は
@@ -65,10 +65,10 @@ schematic にアイコンを入れる場合に限り、システムライブラ�
 ## クイックスタート：原稿から図まで
 
 ```bash
-pubfigure paper /path/to/manuscript.docx --journal nature_medicine
+evifig paper /path/to/manuscript.docx --journal nature_medicine
 ```
 
-基本の使い方はこの一行で、YAML を書く必要はありません。PubFigure は次の順に処理します。
+基本の使い方はこの一行で、YAML を書く必要はありません。EviFig は次の順に処理します。
 
 1. DOCX、PDF、TXT、Markdown の原稿を読む。
 2. 研究の種類を判定する（RCT、コホート、システマティックレビューまたはメタアナリシス、NMA、診断研究）。
@@ -94,7 +94,7 @@ examples/paper/
 ```
 
 ```bash
-pubfigure paper examples/paper/manuscript.md --journal nature --output output/paper-demo
+evifig paper examples/paper/manuscript.md --journal nature --output output/paper-demo
 ```
 
 実行すると次のような要約が出ます（一部省略）。
@@ -130,17 +130,17 @@ GitHub Actions などの継続的インテグレーションでは `--strict` �
 `NOT_FOUND` や `AMBIGUOUS` の推定値が一つでもあれば、終了コード 2 で終わります。
 
 ```bash
-pubfigure paper examples/paper/manuscript.md --journal nature --output output/paper-demo --strict
+evifig paper examples/paper/manuscript.md --journal nature --output output/paper-demo --strict
 echo $?    # 2
 ```
 
 ### 結果ファイルの場所を指定する
 
 ```bash
-pubfigure paper manuscript.docx \
+evifig paper manuscript.docx \
   --results analysis/ tables/ supplementary_results.xlsx \
   --journal jama \
-  --output pubfigure-paper
+  --output evifig-paper
 ```
 
 `--results` を指定しないと、原稿と同じフォルダのファイルと、`analysis`、`analyses`、`results`、`result`、`tables`、
@@ -251,8 +251,8 @@ output/paper-demo/
 PDF と SVG の文字がアウトライン化されずに文字のまま残ります。
 
 ```python
-from pubfigure.journal import load_profile
-from pubfigure.styles import apply_style, mm_to_inch
+from evifig.journal import load_profile
+from evifig.styles import apply_style, mm_to_inch
 
 colors = apply_style(load_profile("nature"))   # returns the semantic palette
 ```
@@ -265,11 +265,11 @@ colors = apply_style(load_profile("nature"))   # returns the semantic palette
 ```python
 import pandas as pd
 
-from pubfigure.export import export_figure
-from pubfigure.journal import load_profile
-from pubfigure.plots import forest_table_plot
-from pubfigure.qa import require_final_size
-from pubfigure.styles import apply_style, mm_to_inch
+from evifig.export import export_figure
+from evifig.journal import load_profile
+from evifig.plots import forest_table_plot
+from evifig.qa import require_final_size
+from evifig.styles import apply_style, mm_to_inch
 
 apply_style(load_profile("nature"))
 df = pd.read_csv("examples/demo/results.csv")  # columns: label, estimate, lower, upper
@@ -479,14 +479,14 @@ for width in (180, 157):
 
 | モジュール | 関数 |
 | --- | --- |
-| `pubfigure.plots` | `forest_plot`, `forest_table_plot`, `kaplan_meier_plot`, `roc_plot`, `longitudinal_plot`, `distribution_plot`, `heatmap_plot`, `label_panels`, `gantt_plot` |
-| `pubfigure.plots`（schematic） | `mm_canvas`, `box`, `arrow`, `panel_label`, `icon`, `image_panel`, `inset_mm`, `mini_trend` |
-| `pubfigure.qa` | `run_qa`（最小文字サイズ、はみ出し、高さ、SVG 文字の編集可否、PDF）、`audit_final_size`、`require_final_size` |
-| `pubfigure.journal` | `load_profile("nature" \| "nature_medicine" \| "jama" \| "nejm" \| "generic_biomedical")` |
-| `pubfigure.styles` | `apply_style`, `mm_to_inch`, `SEMANTIC_COLORS` |
-| `pubfigure.export` | `export_figure(fig, stem)`：PDF、SVG、PNG を保存 |
-| `pubfigure.assets` | `IconLibrary`（ライセンスを確認するアイコン集）、`rasterize_svg` |
-| `pubfigure.paper` | `run_paper_pipeline`：`pubfigure paper` の Python 版 |
+| `evifig.plots` | `forest_plot`, `forest_table_plot`, `kaplan_meier_plot`, `roc_plot`, `longitudinal_plot`, `distribution_plot`, `heatmap_plot`, `label_panels`, `gantt_plot` |
+| `evifig.plots`（schematic） | `mm_canvas`, `box`, `arrow`, `panel_label`, `icon`, `image_panel`, `inset_mm`, `mini_trend` |
+| `evifig.qa` | `run_qa`（最小文字サイズ、はみ出し、高さ、SVG 文字の編集可否、PDF）、`audit_final_size`、`require_final_size` |
+| `evifig.journal` | `load_profile("nature" \| "nature_medicine" \| "jama" \| "nejm" \| "generic_biomedical")` |
+| `evifig.styles` | `apply_style`, `mm_to_inch`, `SEMANTIC_COLORS` |
+| `evifig.export` | `export_figure(fig, stem)`：PDF、SVG、PNG を保存 |
+| `evifig.assets` | `IconLibrary`（ライセンスを確認するアイコン集）、`rasterize_svg` |
+| `evifig.paper` | `run_paper_pipeline`：`evifig paper` の Python 版 |
 
 `IconLibrary` は、アイコンごとにファイル、ライセンス、作者、出典を記した一覧ファイル（manifest）を読みます。CC0、MIT、
 パブリックドメイン以外は拒否し、`used()` は図で実際に使ったアイコンを返すので、出典の記録に残せます。アイコンのファイルは同梱していません。
@@ -535,16 +535,16 @@ output:
 ```
 
 ```bash
-pubfigure plan  examples/demo/figure.yaml   # 検証して契約書を表示
-pubfigure qa    examples/demo/figure.yaml   # 描画して QA レポートを表示
-pubfigure build examples/demo/figure.yaml   # 描画、QA、出典の記録まで保存
+evifig plan  examples/demo/figure.yaml   # 検証して契約書を表示
+evifig qa    examples/demo/figure.yaml   # 描画して QA レポートを表示
+evifig build examples/demo/figure.yaml   # 描画、QA、出典の記録まで保存
 ```
 
 `build` は `examples/demo/output/` に `fig_demo.pdf`、`.svg`、`.png`、`fig_demo_qa.json`、`fig_demo_provenance.json` を
 書き出します。新しい契約書はひな形から始められます。
 
 ```bash
-pubfigure new fig2 --journal jama --type rct    # fig2.yaml を作成
+evifig new fig2 --journal jama --type rct    # fig2.yaml を作成
 ```
 
 主張の文、研究の種類、投稿先ジャーナル、パネルの `role` か `plot` のどれかが欠けていると検証で落ちます。
@@ -560,7 +560,7 @@ pubfigure new fig2 --journal jama --type rct    # fig2.yaml を作成
 | `nejm` | 89 / 178 | 180 | 7 pt 以上 | 一部のみ公式で確認（2026-09-19）、寸法は内部の既定値 |
 | `generic_biomedical` | 90 / 180 | 180 | 5 pt 以上 | 内部の既定値 |
 
-[`pubfigure/journal/`](pubfigure/journal) の YAML ファイルには、根拠にした公式 URL と確認した日付が書かれています。
+[`evifig/journal/`](evifig/journal) の YAML ファイルには、根拠にした公式 URL と確認した日付が書かれています。
 公式ページに制作用の寸法がない場合はプロファイルにそう明記し、数値はジャーナルの要件ではなく控えめに取った既定値として示します。
 最終投稿の前には、ジャーナルの最新の投稿規定を確認してください。
 
@@ -568,7 +568,7 @@ pubfigure new fig2 --journal jama --type rct    # fig2.yaml を作成
 
 自動で計画した図にはすべて `review_required` が付きます。
 
-PubFigure は欠けたデータを作り出さず、知らせずに解析をやり直すこともなく、見つかった結果がすべて本文に入るべきだとも考えません。
+EviFig は欠けたデータを作り出さず、知らせずに解析をやり直すこともなく、見つかった結果がすべて本文に入るべきだとも考えません。
 推定値と本文に書かれた限界値が、許容誤差の範囲で元の表のただ一行と一致したときだけ `MATCHED` とします。原稿の本文だけから作った図は
 レビュー用の候補として扱います。
 
@@ -582,23 +582,23 @@ PubFigure は欠けたデータを作り出さず、知らせずに解析をや�
 
 リポジトリにはコーディングエージェント向けの指示が入っています。[`AGENTS.md`](AGENTS.md) と [`CLAUDE.md`](CLAUDE.md) には
 十の規則があり（契約書なしに描かない、数値をでっち上げない、描画と QA を終えるまで完了としない、など）、
-[`skills/pubfigure/`](skills/pubfigure) は四つの役割プロンプト（図の設計者、懐疑的な統計査読者、グラフィック編集者、修正担当）
+[`skills/evifig/`](skills/evifig) は四つの役割プロンプト（図の設計者、懐疑的な統計査読者、グラフィック編集者、修正担当）
 を持つエージェントスキルです。`AGENTS.md` を読むエージェントは、このリポジトリで作業するときに規則に従います。
 ほかのプロジェクトで Claude Code と使うには、スキルをコピーしてください。
 
 ```bash
-cp -r skills/pubfigure ~/.claude/skills/
+cp -r skills/evifig ~/.claude/skills/
 ```
 
 次のように頼むとうまくいきます。
 
 | 目的 | プロンプト |
 | --- | --- |
-| 論文の最初の確認 | `manuscript.docx に Nature Medicine 向けで pubfigure paper を実行し、consistency_report.json の NOT_FOUND の推定値を一つずつ説明して。数値は変えないで。` |
-| 描く前の設計 | `skills/pubfigure/prompts/architect.md に従って、Figure 2（主要評価項目のフォレストプロットと Kaplan–Meier 曲線）の図の契約書を書いて。描画コードはまだ書かないで。` |
-| 統計の確認 | `skills/pubfigure/prompts/scientific-qa.md の統計査読者として output/paper-demo/fig_auto_01 を確認し、CRITICAL、MAJOR、MINOR に分けて挙げて。` |
+| 論文の最初の確認 | `manuscript.docx に Nature Medicine 向けで evifig paper を実行し、consistency_report.json の NOT_FOUND の推定値を一つずつ説明して。数値は変えないで。` |
+| 描く前の設計 | `skills/evifig/prompts/architect.md に従って、Figure 2（主要評価項目のフォレストプロットと Kaplan–Meier 曲線）の図の契約書を書いて。描画コードはまだ書かないで。` |
+| 統計の確認 | `skills/evifig/prompts/scientific-qa.md の統計査読者として output/paper-demo/fig_auto_01 を確認し、CRITICAL、MAJOR、MINOR に分けて挙げて。` |
 | 申請書の様式 | `申請書の様式は図を 157 mm 幅で貼る。fig1.py に placed_width_mm=157 で audit_final_size をかけて、データには触れずに FAIL をすべて直して。` |
-| CI での歯止め | `pubfigure paper を --strict で動かす CI のステップを追加して、推定値の転記ミスがあればビルドが失敗するようにして。` |
+| CI での歯止め | `evifig paper を --strict で動かす CI のステップを追加して、推定値の転記ミスがあればビルドが失敗するようにして。` |
 
 ## 開発
 
@@ -611,16 +611,16 @@ python examples/gallery/make_images.py     # docs/images の画像を作り直�
 
 ## 引用
 
-論文や申請書の図を作るのに PubFigure が役立ったら、引用をお願いします。GitHub の "Cite this repository" ボタンは
+論文や申請書の図を作るのに EviFig が役立ったら、引用をお願いします。GitHub の "Cite this repository" ボタンは
 [`CITATION.cff`](CITATION.cff) を読みます。
 
 ```bibtex
-@software{kang_pubfigure,
+@software{kang_evifig,
   author  = {Kang, Sung-Woo},
-  title   = {{PubFigure: an agent-friendly compiler for publication-quality biomedical figures}},
+  title   = {{EviFig: an agent-friendly compiler for publication-quality biomedical figures}},
   year    = {2026},
   version = {0.5.1},
-  url     = {https://github.com/foreverrrree/pubfigure},
+  url     = {https://github.com/foreverrrree/evifig},
   license = {Apache-2.0}
 }
 ```
@@ -633,4 +633,4 @@ Apache License 2.0 です。[`LICENSE`](LICENSE) と [`NOTICE`](NOTICE) を参�
 
 描く前に図の契約書を書くという規則と、最終的な印刷サイズで文字の大きさと重なりを確かめる習慣は、
 [nature-skills](https://github.com/Yuan1z0825/nature-skills)（Apache-2.0）から影響を受けています。
-PubFigure にはそのプロジェクトのコードは含まれていません。
+EviFig にはそのプロジェクトのコードは含まれていません。

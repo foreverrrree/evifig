@@ -1,4 +1,4 @@
-"""PubFigure public API."""
+"""EviFig public API."""
 from .contract.schema import load_contract
 from .contract.validator import validate_contract
 

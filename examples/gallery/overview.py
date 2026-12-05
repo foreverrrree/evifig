@@ -1,9 +1,9 @@
-"""The README overview diagram, drawn with PubFigure's own schematic API."""
-from pubfigure.export import export_figure
-from pubfigure.journal import load_profile
-from pubfigure.plots import arrow, box, mm_canvas
-from pubfigure.qa import require_final_size
-from pubfigure.styles import apply_style
+"""The README overview diagram, drawn with EviFig's own schematic API."""
+from evifig.export import export_figure
+from evifig.journal import load_profile
+from evifig.plots import arrow, box, mm_canvas
+from evifig.qa import require_final_size
+from evifig.styles import apply_style
 
 colors = apply_style(load_profile("nature"))
 blue, green, grey = colors["intervention"], colors["benefit"], colors["control"]

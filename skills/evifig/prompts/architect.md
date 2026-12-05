@@ -12,5 +12,5 @@ Determine:
 9. redundant panels
 10. misleading visual encodings
 
-Return a valid PubFigure contract YAML.
+Return a valid EviFig contract YAML.
 Every panel must answer a distinct scientific question.

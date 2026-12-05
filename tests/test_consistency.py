@@ -1,4 +1,4 @@
-from pubfigure.consistency import crosscheck_claims
+from evifig.consistency import crosscheck_claims
 
 def test_crosscheck_unique_match(tmp_path):
     p=tmp_path/"r.csv"

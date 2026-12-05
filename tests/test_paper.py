@@ -1,9 +1,9 @@
 from pathlib import Path
 import pytest
 import pandas as pd
-from pubfigure.paper.claims import detect_study_type, extract_numeric_claims
-from pubfigure.paper.results import classify_table
-from pubfigure.paper.pipeline import run_paper_pipeline
+from evifig.paper.claims import detect_study_type, extract_numeric_claims
+from evifig.paper.results import classify_table
+from evifig.paper.pipeline import run_paper_pipeline
 
 def test_claim_and_study_detection():
     text = """Results

@@ -1,7 +1,7 @@
-Example manuscript for PubFigure
+Example manuscript for EviFig
 ================================
 
-This is a fictional manuscript written to demonstrate `pubfigure paper`. It reports no real study.
+This is a fictional manuscript written to demonstrate `evifig paper`. It reports no real study.
 The estimates are copied from `examples/demo/results.csv`, and one confidence limit in the last
 sentence of Results was mistyped on purpose (2.64 instead of 2.46) so that the cross-check has
 something to find.
