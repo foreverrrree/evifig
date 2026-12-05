@@ -602,7 +602,7 @@ python examples/gallery/make_images.py     # 重新生成 docs/images 中的图�
   author  = {Kang, Sung-Woo},
   title   = {{PubFigure: an agent-friendly compiler for publication-quality biomedical figures}},
   year    = {2026},
-  version = {0.5.0},
+  version = {0.5.1},
   url     = {https://github.com/foreverrrree/pubfigure},
   license = {Apache-2.0}
 }

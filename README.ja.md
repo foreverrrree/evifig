@@ -619,7 +619,7 @@ python examples/gallery/make_images.py     # docs/images の画像を作り直�
   author  = {Kang, Sung-Woo},
   title   = {{PubFigure: an agent-friendly compiler for publication-quality biomedical figures}},
   year    = {2026},
-  version = {0.5.0},
+  version = {0.5.1},
   url     = {https://github.com/foreverrrree/pubfigure},
   license = {Apache-2.0}
 }

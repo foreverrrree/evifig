@@ -1,14 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.5.1 (2026-12-05)
 
 - `audit_final_size` no longer reports tick labels that matplotlib keeps beyond the view limits
   but never draws (40 on an axis that ends at 37.7). Ordinary plots with axes used to fail as
   `clipped` because of them.
 - `forest_plot` labels its log axis 1, 1.25, 1.5, 2, 2.5 like `forest_table_plot`, instead of
   10^0 and 2 x 10^0. Contract-built forest panels change the same way.
-- `pubfigure.__version__` is 0.5.0, so `source_manifest.json` records the installed version
-  (it said 0.4.0). A test keeps it equal to `pyproject.toml`.
+- `pubfigure.__version__` matches the package version (0.5.0 reported 0.4.0), so
+  `source_manifest.json` records the version that made the figure. A test keeps it equal to
+  `pyproject.toml`.
 - `forest_table_plot` raises its bottom margin when the tick labels and x label would come within
   1 mm of the canvas edge. At 45 mm tall the x label was cut off by up to 0.35 mm, depending on
   the matplotlib version. Figures with room to spare are unchanged.
