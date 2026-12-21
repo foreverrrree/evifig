@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.6.0 (2026-12-05)
+## 0.6.0 (2026-12-21)
 
 - Renamed from PubFigure to EviFig. The PyPI name `pubfigure` belongs to an unrelated project that
   also installs a top-level `pubfigure` module, so the two could not be installed side by side.
